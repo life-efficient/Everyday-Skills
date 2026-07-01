@@ -1,6 +1,6 @@
 ---
 name: in-parallel
-description: Dispatch independent work to one or more background Codex threads and quickly return to the current chat. Use when the user wants a task or several independent tasks handled elsewhere so this thread can continue.
+description: Fire-and-forget dispatch of independent work to one or more background Codex threads, then immediately return to the current chat. Use when the user wants quick or substantial tasks handled elsewhere so this thread stays focused.
 ---
 
 # In Parallel
@@ -14,10 +14,15 @@ when the tool surface supports it, report the thread IDs, and then quickly
 return control to the current chat.
 
 This skill is primarily for getting independent work out of the current thread
-so the user can keep talking here. Do not turn a single local edit, one browser
-comment, or one shared-file implementation into worker coordination just
-because `$in-parallel` was mentioned. If the current request is not a good fit
-for background dispatch, say so briefly and handle it in the current thread.
+so the user can keep talking here. It can be used for quick tasks as well as
+large tasks. For example, if the user notices three unrelated UI issues while
+working on a larger feature, dispatch each issue to its own thread and return
+here immediately.
+
+Do not monitor worker progress, wait for completion, or merge worker output back
+into this thread by default. The worker threads are user-visible and own their
+own follow-up. Only coordinate or merge if the user explicitly asks for that in
+the current request.
 
 Each new Codex thread starts without the current chat context. Before creating
 any worker thread, write a self-contained work spec that carries forward every
@@ -35,6 +40,8 @@ Use this skill for genuinely independent dispatchable work:
 
 - Multiple unrelated tasks that can proceed without shared intermediate state.
 - Independent code investigations, reviews, research tracks, or implementation areas.
+- Quick self-contained fixes the user wants handled elsewhere, such as separate
+  UI issues noticed during unrelated work.
 - A self-contained task the user wants handled elsewhere while this thread
   continues.
 - Several independent tasks that each have their own clear output, owner thread,
@@ -42,12 +49,11 @@ Use this skill for genuinely independent dispatchable work:
 
 Do not create parallel threads when the work must be done sequentially, depends
 on one shared mutable file or database lock, requires one interactive browser
-session, needs a single coherent authorial voice before any delegation, or is a
-small concrete fix that is faster and safer to complete in the current thread.
+session, or needs one coherent authorial voice before any delegation.
 
 If the user asks for `$in-parallel` alongside an ordinary current-thread task,
-first decide whether there is genuinely independent work to hand off. If not,
-respond that it is not a parallel-dispatch fit and continue locally.
+first identify what should be handed off and what should stay here. If there is
+no independent handoff unit, say so briefly and continue locally.
 
 ## Workflow
 
@@ -55,9 +61,10 @@ respond that it is not a parallel-dispatch fit and continue locally.
    - Use dispatch only for tasks that can make progress without the current
      chat's next interaction.
    - Prefer one worker thread per independent task or workstream.
-   - Do not create worker threads for multiple investigations into the same
-     small code change unless the user explicitly asks for coordinated
-     parallel review.
+   - Quick tasks are valid dispatch targets when they are independent and the
+     user wants them out of this thread.
+   - Do not create multiple workers for the same tiny issue. Create one worker
+     per independent issue or task.
    - If the task is not dispatchable, say why in one sentence and continue in
      the current thread.
 2. Identify the independent units of work.
@@ -71,15 +78,18 @@ respond that it is not a parallel-dispatch fit and continue locally.
    - Name which tools to use or discover when that matters, including MCP or app tools mentioned by the user.
    - Include constraints such as "read-only", "do not commit", "use this skill", "avoid screenshots", or "verify with tests".
    - Include current assumptions, decisions already made, known blockers, and any user preferences that affect the packet.
-   - Include the handoff contract: what the worker must report back, such as findings, changed files, commands run, thread blockers, links, or next-step recommendations.
+   - Include the worker's own closeout contract: what it should tell the user
+     in its thread, such as changed files, commands run, blockers, links, or
+     next-step recommendations.
 4. Discover the Codex thread tool before concluding it is unavailable.
    - Call `tool_search` for `create_thread`.
    - Use `codex_app.create_thread` when exposed.
    - Pass a self-contained prompt and the correct target:
      - `projectless` for general work or work that does not belong to one repo.
      - A specific project target for repo-bound work when the tool supports it.
-   - Also discover `read_thread`, `send_message_to_thread`, and related tools
-     if the main thread needs to monitor or coordinate worker results.
+   - Do not discover or use monitoring tools such as `read_thread` or
+     `send_message_to_thread` unless the user explicitly asks this thread to
+     monitor, coordinate, or merge worker results.
    - Use subagents only when the user explicitly asks for subagents/local
      workers, when `codex_app.create_thread` is genuinely unavailable after
      targeted discovery, or when creating sidebar-visible user-owned threads
@@ -92,7 +102,8 @@ respond that it is not a parallel-dispatch fit and continue locally.
    - Include the goal, relevant paths or URLs, constraints, expected output, and any verification requested by the user.
    - Do not rely on "as discussed above", "the current repo", "this file", or other context that only exists in the parent chat.
    - Tell workers not to edit shared files unless their packet explicitly requires it.
-   - Tell workers to report findings, changed files, commands run, and blockers.
+   - Tell workers to report findings, changed files, commands run, and blockers
+     in their own thread.
 6. Start workers only after the packets are clear.
    - Use separate Codex threads for independent packets by default.
    - Avoid sending multiple workers into the same file unless the task is read-only.
@@ -101,11 +112,10 @@ respond that it is not a parallel-dispatch fit and continue locally.
 7. Return to the current chat.
    - Report the dispatched packet name(s), created thread ID(s), and what each
      worker is expected to do.
-   - Do not wait for worker completion unless the user asked for a coordinated
-     final synthesis, the current task cannot continue without the worker
-     result, or the user explicitly asks you to monitor them.
+   - Do not wait for worker completion.
+   - Do not read worker results back into this thread.
    - Continue the current conversation or current local task after dispatch.
-8. Merge only when requested or needed.
+8. Merge only when explicitly requested.
    - If the user asks for a final integrated result, read worker results,
      reconcile conflicts, and verify in the main thread.
    - If workers are simply handling independent tasks, leave them to report in
@@ -117,8 +127,8 @@ respond that it is not a parallel-dispatch fit and continue locally.
   `multi_tool_use.parallel` only; `$in-parallel` means create parallel Codex
   threads when the tool is available.
 - Do not interpret `$in-parallel` as permission to create helper threads for a
-  small current-thread fix. It means dispatch independent background work and
-  return to the current chat.
+  local coordination exercise. It means dispatch independent background work
+  and return to the current chat.
 - Do not skip `tool_search` for `create_thread` just because the tool is not
   initially visible; Codex thread tools are often lazy-loaded.
 - Do not create a new thread with a thin prompt that depends on the current
