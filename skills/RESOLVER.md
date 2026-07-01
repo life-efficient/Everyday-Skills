@@ -3,6 +3,7 @@
 | Intent | Skill |
 | --- | --- |
 | Add or authenticate a hosted MCP server in Codex | `skills/add-mcp/SKILL.md` |
+| Dispatch separable work across parallel Codex threads | `skills/dispatch/SKILL.md` |
 | Fan out root-level local project TODO items into Codex threads with handoff prompts | `skills/fanout-local-tasks/SKILL.md` |
 | Split separable work across parallel Codex threads or subagents | `skills/in-parallel/SKILL.md` |
 | Summarize root-level local project TODO items as a numbered what's-next snapshot split by inferred execution mode | `skills/local-whats-next/SKILL.md` |

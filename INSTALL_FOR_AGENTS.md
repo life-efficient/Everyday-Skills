@@ -10,6 +10,7 @@ skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 
 mkdir -p "$skills_dir"
 ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
+ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"

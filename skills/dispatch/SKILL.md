@@ -7,8 +7,8 @@ description: Fire-and-forget dispatch of independent work to one or more backgro
 
 ## Contract
 
-When invoked with `$Dispatch` or an explicit request to run work in
-parallel, treat the request as a dispatch request: identify one or more
+When invoked with `$Dispatch`, `$dispatch`, or an explicit request to run work
+in parallel, treat the request as a dispatch request: identify one or more
 independent tasks that can run in separate Codex threads, start those threads
 when the tool surface supports it, report the thread IDs, and then quickly
 return control to the current chat.
@@ -51,9 +51,10 @@ Do not create parallel threads when the work must be done sequentially, depends
 on one shared mutable file or database lock, requires one interactive browser
 session, or needs one coherent authorial voice before any delegation.
 
-If the user asks for `$Dispatch` alongside an ordinary current-thread task,
-first identify what should be handed off and what should stay here. If there is
-no independent handoff unit, say so briefly and continue locally.
+If the user asks for `$Dispatch` or `$dispatch` alongside an ordinary
+current-thread task, first identify what should be handed off and what should
+stay here. If there is no independent handoff unit, say so briefly and continue
+locally.
 
 ## Workflow
 
@@ -123,12 +124,12 @@ no independent handoff unit, say so briefly and continue locally.
 
 ## Guardrails
 
-- Do not interpret `$Dispatch` as local shell-command parallelism or
-  `multi_tool_use.parallel` only; `$Dispatch` means create parallel Codex
-  threads when the tool is available.
-- Do not interpret `$Dispatch` as permission to create helper threads for a
-  local coordination exercise. It means dispatch independent background work
-  and return to the current chat.
+- Do not interpret `$Dispatch` or `$dispatch` as local shell-command
+  parallelism or `multi_tool_use.parallel` only; Dispatch means create parallel
+  Codex threads when the tool is available.
+- Do not interpret `$Dispatch` or `$dispatch` as permission to create helper
+  threads for a local coordination exercise. It means dispatch independent
+  background work and return to the current chat.
 - Do not skip `tool_search` for `create_thread` just because the tool is not
   initially visible; Codex thread tools are often lazy-loaded.
 - Do not create a new thread with a thin prompt that depends on the current

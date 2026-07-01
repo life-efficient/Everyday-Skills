@@ -13,6 +13,7 @@ single product or knowledge base.
 
 - `add-mcp`: Add a hosted MCP server to Codex using `~/.codex/config.toml`,
   authenticate it when needed, and verify the tools are callable.
+- `dispatch`: Dispatch separable work across parallel Codex threads.
 - `fanout-local-tasks`: Fan out root-level local project TODO items into Codex
   threads with concise handoff prompts.
 - `in-parallel`: Split separable work across parallel Codex threads or subagents,
@@ -40,6 +41,7 @@ skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 
 mkdir -p "$skills_dir"
 ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
+ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"
