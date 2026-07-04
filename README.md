@@ -21,6 +21,8 @@ single product or knowledge base.
 - `local-whats-next`: Summarize root-level local project TODO items as a
   concise numbered what's-next snapshot split by inferred execution mode before
   optional fanout.
+- `reportify`: Create branded reports, briefing decks, and reusable report
+  template systems from modular brand packs, layout patterns, and recipes.
 - `roadmap-local-tasks`: Ask focused roadmap questions to choose local project
   priorities, evidence-backed next TODOs, and next-step options.
 - `skillify`: Turn a repeated workflow into a concise, testable Codex skill.
@@ -45,6 +47,7 @@ ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"
+ln -sfn "$repo_root/skills/reportify" "$skills_dir/reportify"
 ln -sfn "$repo_root/skills/roadmap-local-tasks" "$skills_dir/roadmap-local-tasks"
 ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
 ln -sfn "$repo_root/skills/skill-testing" "$skills_dir/skill-testing"

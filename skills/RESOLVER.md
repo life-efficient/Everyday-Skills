@@ -7,6 +7,7 @@
 | Fan out root-level local project TODO items into Codex threads with handoff prompts | `skills/fanout-local-tasks/SKILL.md` |
 | Split separable work across parallel Codex threads or subagents | `skills/in-parallel/SKILL.md` |
 | Summarize root-level local project TODO items as a numbered what's-next snapshot split by inferred execution mode | `skills/local-whats-next/SKILL.md` |
+| Create branded reports, briefing decks, or report-template systems from modular brand packs and recipes | `skills/reportify/SKILL.md` |
 | Gather roadmap input, project-focus choices, and evidence-backed next TODOs | `skills/roadmap-local-tasks/SKILL.md` |
 | Create or improve a reusable Codex skill contract | `skills/skillify/SKILL.md` |
 | Test one Codex skill for structure, anti-patterns, and task fitness | `skills/skill-testing/SKILL.md` |
