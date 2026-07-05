@@ -59,6 +59,11 @@ Check in this order:
 2. Choose the brand:
    - apply the Brand Selection rules above
    - keep brand-specific wording, logos, and rules inside the chosen brand pack
+   - load the chosen brand's `brand.json`, then resolve referenced files
+     relative to that brand folder
+   - read the brand's `rules.md`, `lessons.md`, `components/typography.json`,
+     `components/chips.json`, and `components/primitives.md` or equivalent
+     component notes when present before composing slides
 3. Choose or create the deck recipe:
    - map the user's requested deck to an existing recipe when possible
    - create a new recipe when the requested structure is repeatable
@@ -67,9 +72,11 @@ Check in this order:
 4. Pick layouts by purpose:
    - use functional pattern names such as `executive-summary`, `kpi-strip`,
      `commitments-table`, `timeline`, `initiative-card`, and `section-divider`
-   - read each candidate template's metadata before selecting it, including
-     broad `selection_guidance` about use case, placement, repeatability, and
-     important avoid cases
+   - read each candidate template's own `metadata.json` before selecting it,
+     including broad `selection_guidance` about use case, placement,
+     repeatability, and important avoid cases
+   - treat per-template `metadata.json` files as the source of truth when they
+     differ from duplicated summaries in `brand.json` or notes files
    - treat selection guidance as a helpful planning signal, not a brittle
      classifier; adapt the closest strong template unless a genuine placement
      or frequency rule applies, such as title-first-only or contents-once
@@ -89,6 +96,9 @@ Check in this order:
    - for each new slide, choose the closest reusable template PPTX, copy it as
      the slide starting point, then edit the copied slide to fit the target
      content and narrative
+   - when populating open regions, use the brand pack's typography roles,
+     chip/badge definitions, card/list/table/data-row primitive notes, and
+     layout tokens instead of inventing generic UI elements
    - use HTML preview templates as the lightweight inspection layer, not as a
      replacement for PPTX output when the user needs slides
    - replace hardcoded company names in generic layouts with brand tokens or
