@@ -36,6 +36,10 @@ and exporting a final PPTX. It does not replace visual judgment: agents must
 still select templates visually, preserve template geometry, review rendered
 slides, and iterate when the output drifts from the selected template.
 
+Use `$perfect-slide` for each delegated slide worker's render-review-iterate
+loop. Deckify should orchestrate the deck; `$perfect-slide` should own the
+per-slide perfection loop.
+
 ## Inputs
 
 Use the user's supplied files and existing project artifacts in this order:
@@ -72,8 +76,13 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - give each worker only the relevant slide-content `.txt` section, the
      template-pack path, brand-pack path, and output requirements
    - require each worker to build or revise just one slide
-   - require each worker to report the template used, visual review result, and
-     any content tradeoffs
+   - require each worker to use `$perfect-slide`
+   - require each worker to display or link the starting template render before
+     editing
+   - require each worker to display or link the current rendered slide state
+     before each review
+   - require each worker to loop render-review-iterate until all checks pass
+     before reporting the slide back to the master thread
 4. For each slide, choose the template visually:
    - render or inspect previews/contact sheets of the PPTX template pack
    - choose the closest template by structure, density, chrome, and content job
@@ -107,6 +116,9 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
      primitives when the visual review fails
    - rerender after the revision
    - do not mark a slide complete until it passes visual review
+   - when a slide is delegated, this step must happen inside the `$perfect-slide`
+     worker and the worker must not return until all checks pass or it reports a
+     concrete blocker
 8. Assemble and validate the full deck:
    - combine the completed slide instances into one PPTX
    - render a contact sheet for the full deck
@@ -185,7 +197,7 @@ Report only what helps the user approve the result:
 
 - final PPTX path
 - slide-content `.txt` path
-- template mapping/review ledger path
+- slide worker outputs and final rendered slide paths
 - rendered contact sheet path
 - validation checks run
 - unresolved content or design decisions
