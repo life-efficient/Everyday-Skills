@@ -53,11 +53,16 @@ For each slide:
    - remove, blank, or replace source-specific text and data
    - keep the template's visual frame and edit inside its intended content
      regions
+   - when the template already provides a card, panel, table canvas, list
+     surface, or image/content frame, populate that surface directly; do not
+     place a new opaque card or panel on top of it
    - add brand primitives only as extensions to the copied slide, not as a
      substitute for the slide's native geometry
 4. Review the rendered result:
    - compare the edited slide to the selected source/template render
    - confirm it does not stray wildly from the selected template
+   - confirm it does not contain card-on-card or panel-on-panel artifacts where
+     new UI has been slapped over the template's intended content surface
    - confirm it is tasteful, legible, useful, and on-brand
    - fix visible drift before moving on
 
@@ -145,6 +150,9 @@ Check in this order:
    - when populating open regions, use the brand pack's typography roles,
      chip/badge definitions, card/list/table/data-row primitive notes, and
      layout tokens instead of inventing generic UI elements
+   - when populating an existing card, panel, table, or list region, treat the
+     region as the container; add text, rows, chips, icons, and data marks
+     inside it instead of adding a second full-card surface over it
    - use HTML preview templates as the lightweight inspection layer, not as a
      replacement for PPTX output when the user needs slides
    - replace hardcoded company names in generic layouts with brand tokens or
@@ -165,6 +173,10 @@ Check in this order:
    - render or preview the deck when the local toolchain supports it
    - compare rendered output against the selected template/reference for color,
      font, layout, chrome, spacing, alignment, and overflow regressions
+   - inspect populated slides for redundant overlays: if a provided background
+     card, panel, table canvas, or list surface is visible underneath a new
+     opaque card, remove the new card and rebuild the content inside the
+     provided surface
    - inspect every rendered slide at contact-sheet level and inspect dense,
      title, section-divider, and closing slides full-size
    - verify every slide has useful content at the level expected by the source
@@ -224,6 +236,10 @@ organization-specific deck recipes.
 - Do not treat templates as simple variable forms. A selected template is a
   design starting point to edit: move, add, delete, resize, rewrite, and adapt
   elements as needed for the target content.
+- Do not place a new opaque card, white box, table shell, or panel over a
+  template-provided card, panel, table canvas, list surface, or image/content
+  frame. This card-on-card/panel-on-panel pattern makes the slide look created
+  from scratch and breaks the template's designed depth and spacing.
 - Do not split every deck type into a separate skill by default; prefer recipes
   until the workflow itself diverges.
 - Do not invent, redraw, or approximate real logos and lockups when assets are
