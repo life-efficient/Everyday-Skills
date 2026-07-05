@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Brand From Website"
+  short_description: "Extract brand systems from rendered websites."
+  default_prompt: "Use $extract-brand-from-website to extract a reusable brand pack from this website using computed styles, screenshots, assets, fonts, source-derived primitives, and visual validation."

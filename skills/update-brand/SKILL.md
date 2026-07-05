@@ -54,8 +54,11 @@ A complete brand pack can include:
 
 Extract brand evidence from the best available reference source:
 
-- Website: inspect live pages, website names/domains, or local app routes for
-  tokens, typography, components, imagery, spacing, state styles, and tone.
+- Website: route the detailed extraction pass through
+  `$extract-brand-from-website`. Do this before populating final brand tokens
+  or preview components. The website extraction must use browser-rendered
+  evidence, computed styles, loaded fonts, screenshots, source assets, and
+  visual comparison; HTML text extraction is not enough.
 - PPTX or slide bundle: extract logos, backgrounds, screenshots, colors,
   typography, layout chrome, page structure, and repeated patterns. When
   reusable slide templates are in scope, route the deck-template work through
@@ -73,11 +76,12 @@ and vector/source assets over raster approximations.
 
 If the user provides a website name, company website, or bare domain such as
 `example.com` as the reference, resolve it into a canonical URL before
-extracting. Prefer the official homepage and obvious brand-bearing pages such
-as About, Services, Contact, News/Insights, team/profile pages, and language
-variants when available. Record the inspected URL(s), date, and any access
-limitations. If a site blocks text extraction but works in a browser, use
-browser rendering, screenshots, computed CSS, downloaded public assets, and
+extracting, then use `$extract-brand-from-website`. Prefer the official
+homepage and obvious brand-bearing pages such as About, Services, Contact,
+News/Insights, team/profile pages, styleguide pages, product pages, and
+language variants when available. Record the inspected URL(s), date, and any
+access limitations. If a site blocks text extraction but works in a browser,
+use browser rendering, screenshots, computed CSS, downloaded public assets, and
 visible page text as evidence.
 
 The objective is not to recreate the reference artifact. The objective is to
@@ -251,7 +255,7 @@ Every brand pack should define these fields or explicitly mark them unknown:
   "preview": {
     "entry": "preview/index.html",
     "serve": "./scripts/serve-brand-preview.sh brands/brand-id 8765",
-    "url": "http://127.0.0.1:8765/preview/"
+    "url": "http://127.0.0.1:8765/brand-id/"
   },
   "guardrails": [],
   "unknowns": []
@@ -382,8 +386,9 @@ a simple static server, for example:
 ```
 
 The server should scan installed local `./brands/*` folders, write a local
-ignored brand list for the `/preview/` switcher, and hot reload open preview
-pages when brand preview files, assets, or generated renders change. The
+ignored brand list for the preview switcher, serve brand pages at
+`/<brand-id>/`, and hot reload open preview pages when brand preview files,
+assets, or generated renders change. The
 switcher should include public starter brands and private ignored project
 brands without committing the private brand names or assets.
 
@@ -537,9 +542,10 @@ update or use.
 2. Inspect sources:
    - read local files directly when provided
    - browse websites when the user asks to extract from a live site, domain,
-     or website name; resolve bare domains/company website names to official
-     URLs first, then capture inspected pages, computed styles, screenshots,
-     and downloadable public assets as evidence
+     website name, or local app route; resolve bare domains/company website
+     names to official URLs first, then invoke `$extract-brand-from-website`
+     and consume its computed-style JSON, screenshots, font evidence, asset
+     evidence, and primitive notes before writing the final pack
    - for PPTX/PDF/image sources, extract assets and sample only what can be
      justified from the source
    - collect primitive-specific evidence crops or notes for cards, chips,
@@ -632,6 +638,10 @@ update or use.
      scan for unrelated web UI patterns and invented shape language
    - brand-owned primitive styling and data render without missing CSS/assets
      when previewed through the shared renderer
+   - for website-sourced packs, source and preview screenshots have been
+     visually compared; non-system fonts used in typography tokens are actually
+     loaded or bundled by the preview; and `computed-styles.json` or equivalent
+     browser evidence exists under `assets/reference/website/`
    - styleguide preview loads with no missing local CSS/assets
    - run `python3 scripts/check-brand-preview.py brands/<brand-id>` and fix
      missing required preview sections before considering the brand update done
