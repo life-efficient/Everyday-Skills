@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      background: #f8fafc;
+      color: #111827;
+      font-family: Inter, Arial, sans-serif;
+    }
+    .toolbar {
+      align-items: center;
+      background: #ffffff;
+      border-bottom: 1px solid #d8dee8;
+      display: flex;
+      gap: 12px;
+      height: 56px;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .label {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .controls {
+      align-items: center;
+      display: flex;
+      gap: 10px;
+    }
+    select {
+      background: #ffffff;
+      border: 1px solid #d8dee8;
+      border-radius: 8px;
+      color: #111827;
+      font: inherit;
+      min-width: 180px;
+      padding: 8px 10px;
+    }
+    .open-link {
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    iframe {
+      border: 0;
+      display: block;
+      height: calc(100vh - 56px);
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div>
+      <div class="label">Brand Styleguide</div>
+    </div>
+    <div class="controls">
+      <select id="brandSelect" aria-label="Brand"></select>
+      <a class="open-link" id="openLink" href="#" target="_blank" rel="noreferrer">Open</a>
+    </div>
+  </header>
+  <iframe id="previewFrame" title="Brand preview"></iframe>
+  <script src="/preview/brands.js"></script>
+  <script src="/preview/switcher.js"></script>
+</body>
+</html>

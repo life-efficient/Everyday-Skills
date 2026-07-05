@@ -165,6 +165,11 @@ Every brand pack should include a lightweight styleguide preview at
 ./scripts/serve-brand-preview.sh brands/<brand-id> 8765
 ```
 
+The server should scan installed local `./brands/*` folders at startup and
+write a local ignored brand list for the `/preview/` switcher. The switcher
+should include public starter brands and private ignored project brands without
+committing the private brand names or assets.
+
 The preview must show, at minimum:
 
 - color tokens

@@ -26,6 +26,9 @@ Preview the starter brand styleguide with:
 ./scripts/serve-brand-preview.sh brands/plain 8765
 ```
 
+The preview server scans local `./brands/*` folders at startup and exposes a
+dropdown at `/preview/`, including private ignored brand packs on that machine.
+
 ## Included skills
 
 - `add-mcp`: Add a hosted MCP server to Codex using `~/.codex/config.toml`,
