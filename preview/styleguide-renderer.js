@@ -143,6 +143,25 @@
     ]);
   }
 
+  function renderBrandSwitcher(brand) {
+    const brands = window.BRAND_PREVIEW_BRANDS || [];
+    if (!brands.length) return null;
+    const currentId = brand.id || document.body.dataset.brandId || "";
+    const current = brands.find((item) => item.id === currentId) || brands[0];
+    const bar = el("nav", { className: "brand-switcher", "aria-label": "Brand preview switcher" }, [
+      el("label", { className: "brand-switcher-label", for: "brandSwitcherSelect" }, "Brand"),
+      el("select", { className: "brand-switcher-select", id: "brandSwitcherSelect" },
+        brands.map((item) => el("option", { value: item.id, selected: item.id === current.id }, item.name))
+      )
+    ]);
+    const select = bar.querySelector("select");
+    select.addEventListener("change", () => {
+      const target = brands.find((item) => item.id === select.value);
+      if (target?.path) window.location.href = target.path;
+    });
+    return bar;
+  }
+
   function renderHero(brand, content) {
     const mark = content.heroMark || brand.assets?.mark?.gold || brand.assets?.logo?.mark_gold;
     const hero = el("header", { className: `hero brand-typeset${mark ? " has-mark" : ""}` });
@@ -426,6 +445,8 @@
     document.title = `${brand.name || "Brand"} Brand Preview`;
 
     const main = el("main", { className: "page", "data-shared-styleguide": "true", "data-styleguide-sections": SECTION_ORDER.join(",") });
+    const switcher = renderBrandSwitcher(brand);
+    if (switcher) main.append(switcher);
     main.append(
       renderHero(brand, content),
       renderColors(brand),

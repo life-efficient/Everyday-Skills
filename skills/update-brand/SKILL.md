@@ -411,8 +411,10 @@ When extracting visuals from a PPTX, keep two separate sets when possible:
 
 Every brand pack should include a lightweight styleguide preview entry at
 `preview/index.html`. This file should be a thin loader for the shared preview
-renderer, not a hand-built page with its own section order. It should work with
-a simple static server, for example:
+renderer, not a hand-built page with its own section order. Load
+`/preview/brands.js` before `/preview/styleguide-renderer.js` so direct
+`/<brand-id>/` preview pages include the top brand selector. It should work
+with a simple static server, for example:
 
 ```bash
 ./scripts/serve-brand-preview.sh brands/<brand-id> 8765
@@ -803,7 +805,8 @@ update or use.
      throughout every component
 5. Add or refresh the preview:
    - create or preserve a thin `preview/index.html` loader for the shared
-     styleguide renderer
+     styleguide renderer, including `/preview/brands.js` before the renderer so
+     the top brand selector works on direct brand routes
    - do not hand-code a brand-specific page structure; the shared renderer owns
      machine-checkable `data-brand-section` sections for colors, assets,
      typeset, chips, lists, data rows, cards, deck slide templates, and report

@@ -10,6 +10,29 @@ body {
   max-width: 1180px;
   padding: 40px 24px 64px;
 }
+.brand-switcher {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.brand-switcher-label {
+  color: var(--text-muted, #64748b);
+  font: 700 11px/1.2 var(--font-body, Arial, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.brand-switcher-select {
+  appearance: none;
+  background: var(--canvas, #ffffff);
+  border: 1px solid var(--border, #d8dee8);
+  border-radius: 999px;
+  color: var(--text-heading, #111827);
+  font: 700 12px/1.2 var(--font-body, Arial, sans-serif);
+  min-width: 140px;
+  padding: 7px 28px 7px 12px;
+}
 .hero {
   border-bottom: 1px solid var(--border, #d8dee8);
   margin-bottom: 28px;
