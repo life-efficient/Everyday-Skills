@@ -62,6 +62,52 @@ only, contents slides usually appearing once after the title, and section
 dividers separating major sections. Avoid overly specific exclusions that would
 cause deck generation to reject a useful starting point.
 
+## Template Granularity
+
+Strike a careful balance between preserving proven design work and creating an
+infinite template library. Do not extract a new slide template for every
+possible internal card arrangement, table body, chart composition, or bespoke
+example inside a specifically designed page. A deck template should capture the
+stable slide-level frame that is worth reusing; lower-level content structures
+should usually become primitives, guidance, or blank editable regions.
+
+Use these categories:
+
+- Slide-level template: stable chrome, title placement, background treatment,
+  section framing, hero image region, bordered canvas, page furniture, or a
+  strongly repeated overall composition. Extract these as `.pptx` templates.
+- Flexible canvas template: a slide where the useful reusable design is the
+  frame, image treatment, title, blank panel, or open page structure. Leave the
+  content area blank or lightly indicated, and state that deckify should
+  populate it with brand-guideline text and primitives as needed.
+- Primitive: reusable lower-level patterns inside a page, such as cards,
+  chips, stats, lists, data rows, callouts, table rows, diagrams, timeline
+  segments, or chart frames. Capture these in the brand primitive library and
+  use them inside flexible canvases rather than creating one template per
+  arrangement.
+- Source-specific composition: content whose layout exists because of one
+  report's exact narrative, data, stakeholder map, screenshot, or project
+  claim. Treat it as evidence only; do not preserve it as a reusable template
+  unless the same structure appears as a stable repeated pattern.
+
+When deciding whether an internal structure belongs in a template, ask:
+
+- Would this exact structure still be useful if the number of items, text
+  length, evidence type, or narrative changes substantially?
+- Is the value in the whole slide frame, or only in a lower-level treatment
+  such as the card style, row style, label, or separator?
+- Does the deck show this as a repeated pattern across different content, or is
+  it a bespoke layout for one page?
+- Would preserving this structure force deckify into a brittle variable-fill
+  workflow instead of allowing the slide to be adapted creatively?
+- Can the same design intent be better served by a blank canvas plus brand
+  primitives?
+
+If the answer points to flexibility, keep the stable frame as a template and
+make the internal content area blank, open, or minimally indicated. In
+`metadata.json`, explicitly say the blank area should be populated with
+brand-guideline elements and text as needed.
+
 ## Workflow
 
 1. Render and inspect the source deck:
@@ -74,6 +120,13 @@ cause deck generation to reject a useful starting point.
    - avoid duplicate templates for repeated subsection intros, repeated content
      pages, or the same layout with different text
    - keep variants only when the visual system or usage differs meaningfully
+   - distinguish slide-level frames from lower-level internal compositions;
+     extract the frame as a template and route repeated internal treatments to
+     brand primitives when the arrangement would otherwise over-prescribe
+     content
+   - prefer flexible canvas templates when the source page has a valuable
+     frame, title, image, panel, or page treatment but the internal content area
+     should vary widely by use case
    - produce an approved template-target list before creating templates; each
      target should include template id, source slide numbers, purpose, and why
      it is distinct
@@ -94,6 +147,12 @@ cause deck generation to reject a useful starting point.
    - reusable: backgrounds, rules, logo placement, text styles, card systems,
      dividers, label treatments, image frames, charts, icons, and structural
      layout
+   - flexible: open canvases, bordered panels, blank body areas, image regions,
+     and editable areas intended to be populated later with brand-guideline
+     text and primitives
+   - primitive-level: card interiors, stat blocks, chips, list rows, data rows,
+     timeline items, table rows, callouts, and other reusable elements that can
+     be recomposed inside a flexible template
    - source-specific: client logos, project names, report titles, people,
      dates, bespoke screenshots, one-off images, page content, confidential
      claims, and deck-specific numbering
@@ -107,6 +166,12 @@ cause deck generation to reject a useful starting point.
      Goes Here`, `Supporting body copy goes here`
    - placeholders are allowed for data-bound regions, but do not make the
      whole template a fixed variable-substitution surface
+   - for flexible canvas templates, remove over-specific internal tables,
+     cards, timelines, charts, or body layouts and leave the reusable canvas
+     blank or lightly indicated
+   - describe in metadata which brand primitives can be used to populate the
+     open area, such as cards, chips, lists, data rows, stats, tables, callouts,
+     diagrams, or text blocks
 6. Create the template:
    - create one editable one-slide PPTX per distinct template
    - preserve source geometry, colors, font choices, spacing, and layering
@@ -145,8 +210,14 @@ cause deck generation to reject a useful starting point.
 
 - Distinct template: this pattern is not a duplicate of another extracted
   template.
+- Right granularity: slide-level chrome and flexible canvases are preserved,
+  while over-specific internal arrangements are demoted to primitives or
+  removed from the template.
 - Reusable vs specific: project/client-specific content has been removed or
   replaced, while brand-owned reusable elements remain.
+- Flexibility: open body regions explicitly leave room for deckify to compose
+  content using brand-guideline primitives instead of forcing one exact
+  structure.
 - Neutral content: text is generic and reviewable, not copied from the source.
 - Fidelity: colors, fonts, layout, spacing, alignment, and visual hierarchy
   match the reference as closely as possible.
@@ -172,6 +243,10 @@ finalizing the deck.
 ## Guardrails
 
 - Do not extract every slide as a template; extract distinct reusable patterns.
+- Do not create a separate template for every card layout, table body, chart
+  arrangement, or internal content example inside a page.
+- Do not preserve an overly specific internal layout when a blank canvas plus
+  brand primitives would better support varied future content.
 - Do not delegate template creation before the main agent has approved the
   distinct template-target list.
 - Do not keep source report titles, project names, client logos, or bespoke
