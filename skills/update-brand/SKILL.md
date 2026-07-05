@@ -433,10 +433,10 @@ right files and sections exist.
   pill chips, or button-like treatments unless the source shows them.
 - Composition: list rows, data rows, cards, stats, and callouts have deliberate
   alignment, spacing, and hierarchy at both thumbnail and full-size preview.
-- Primitive fit: list specimens remain simple list/bullet treatments, and data
-  rows remain compact structured rows; do not turn either section into
-  over-boxed cards, forms, or chip-heavy UI unless the source media proves that
-  pattern.
+- Primitive fit: list specimens remain true numbered/bullet list treatments,
+  not table-like row components; data rows remain compact structured rows. Do
+  not turn either section into over-boxed cards, forms, or chip-heavy UI unless
+  the source media proves that pattern.
 - Content neutrality: sample copy is generic and reusable, while source project
   names, report titles, client logos, dates, and confidential claims are absent.
 - Target fit: deck/report/video brand packs do not include web controls such as
@@ -592,10 +592,11 @@ update or use.
     and media treatments; these should be product-neutral but visually traceable
     to the reference source
   - keep the purpose of each primitive section clear: the lists section should
-    show how numbered lists and bullets are styled, not a comprehensive boxed
-    row component; the data-row section should show compact structured rows
-    that reflect source table/list examples, with small inline metadata rather
-    than chip-style boxes unless the source explicitly uses them
+    show actual numbered-list and bullet-list treatments, not a comprehensive
+    boxed row component or table; the data-row section should show compact
+    structured rows that reflect source table/list examples, with small inline
+    metadata rather than chip-style boxes unless the source explicitly uses
+    them
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
   - ensure the preview can be served and hot reloaded by the lightweight
