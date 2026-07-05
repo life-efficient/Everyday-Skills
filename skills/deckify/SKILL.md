@@ -90,12 +90,14 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - load the selected template's metadata from the brand pack
 4. Delegate each slide to a subagent running
    [$perfect-slide](/Users/hq/projects/Everyday-Skills/skills/perfect-slide/SKILL.md):
+   - first run `scripts/build_slide_delegation_context.py` with the brand pack,
+     selected template metadata, slide id, and project anti-pattern files to
+     generate the anti-pattern context block deterministically
    - provide only the assigned slide-content `.txt` section
    - provide the selected template path and selected template metadata path
    - provide the brand-pack path, final single-slide PPTX path, preview/output
      folder, and review-log path
-   - provide deck-run global anti-patterns and any content-specific per-slide
-     anti-patterns
+   - provide the generated anti-pattern context block
    - tell the worker to return the final single-slide PPTX, final PNG, review
      log, iteration count, and any blocker or residual risk
    - when a delegated slide appears stuck, inspect its review log before
@@ -153,6 +155,33 @@ For each slide, record:
 - deck-run global anti-patterns checked
 - content-specific per-slide anti-patterns checked
 - whether the worker converged, blocked, or required a master-thread decision
+
+## Delegation Context Helper
+
+Use the helper to generate the anti-pattern block for each slide worker:
+
+```bash
+python3 skills/deckify/scripts/build_slide_delegation_context.py \
+  --brand-pack /path/to/brands/batic \
+  --template-metadata /path/to/brands/batic/components/pptx/templates/<template>/metadata.json \
+  --slide-id 03 \
+  --project-root /path/to/deck/project
+```
+
+Optional project files are loaded deterministically when present:
+
+- `anti-patterns/global.txt`
+- `anti-patterns/project.txt`
+- `anti-patterns/slide-03.txt`
+- `anti-patterns/slides/slide-03.txt`
+- `work/anti-patterns/global.txt`
+- `work/anti-patterns/project.txt`
+- `work/anti-patterns/slide-03.txt`
+- `work/anti-patterns/slides/slide-03.txt`
+
+Explicit `--deck-global`, `--project-antipatterns`, and
+`--slide-antipatterns` paths override the defaults. The generated text should be
+pasted into the subagent prompt unchanged.
 
 ## Guardrails
 
