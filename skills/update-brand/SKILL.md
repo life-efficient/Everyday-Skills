@@ -47,6 +47,9 @@ A complete brand pack can include:
    - a lightweight browser preview under `preview/index.html`
    - sections for color tokens, typography/typeset, chips, cards, stats,
      report/PDF blocks, video overlays, and deck slide templates
+   - content-neutral specimen text only; do not include the source's offer,
+     program, business model, customer type, campaign copy, or artifact-specific
+     claims in the default preview
    - a local server command that can preview the brand without a full app
 6. Validation:
    - required-field checks
@@ -112,7 +115,9 @@ For every reference, classify findings into these schema categories:
 Keep source-specific content only as evidence in `source_refs`, `lessons.md`,
 or separate reference renders. Do not expose it as a reusable primitive,
 template, or default preview unless the user explicitly asks to reproduce the
-source artifact.
+source artifact. The preview may show the brand name and asset labels, but its
+primitive examples should use neutral specimen labels such as "Primary card
+title", "Structured row", "Status", and "Reference media treatment".
 
 When adding colors from a new reference, merge them into the comprehensive
 role-based palette schema instead of naming them after the source. For example,
@@ -181,6 +186,10 @@ For each primitive family:
    - use neutral sample content that demonstrates the primitive without copying
      project-specific titles, client names, people, confidential claims, or
      bespoke report content
+   - remove source-specific business details from default preview examples,
+     including offers, program structures, target audiences, value
+     propositions, customer segments, delivery models, and business-model
+     language
    - make examples realistic enough for visual review; avoid placeholder-only
      boxes that hide wrapping, alignment, or hierarchy failures
    - keep web-app controls out of deck/report brand packs unless the source is
@@ -641,6 +650,8 @@ update or use.
    - render source-derived examples for lists, cards, data rows, stats,
      callouts, and media treatments; these should be product-neutral but
      visually traceable to the reference source
+   - do not use preview specimen text to describe the source company's offer,
+     program, audience, business model, client work, or strategic positioning
    - when a brand provides `components/html/brand-preview-components.js`, let it
      render the complex primitive sections while the shared renderer keeps the
      global section order, token rendering, and structural checks

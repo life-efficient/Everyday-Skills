@@ -24,7 +24,9 @@ Produce or update these artifacts in the target brand pack:
 - `components/html/brand-components.css` that loads or bundles the proven fonts
   when they are not system fonts
 - `components/primitives.md` with source evidence and mistakes to avoid
-- preview data that renders source-derived, product-neutral examples
+- preview data that renders source-derived, content-neutral visual specimens
+  without copying or describing the source site's offer, program, customer
+  segment, business model, campaign copy, or artifact-specific claims
 - `deckFallback: false` and `reportFallback: false` in preview data unless a
   deck, PDF, document, or source report proves those artifact-specific
   templates or blocks
@@ -79,8 +81,9 @@ actually rendered.
      visible.
 6. Build primitives:
    - Derive primitives from observed evidence, not generic UI defaults.
-   - Keep examples product-neutral while preserving source shape, density,
-     type hierarchy, radius, border, shadow, and spacing.
+   - Keep examples content-neutral while preserving source shape, density,
+     type hierarchy, radius, border, shadow, and spacing. The preview should
+     demonstrate visual structure, not summarize the source business.
    - Mark inferred primitives as inference with a reason when source evidence is
      weak.
    - Keep fundamentals in JSON, but implement complex primitives as components.
@@ -114,6 +117,9 @@ actually rendered.
   renderers that approximate the source.
 - **Visual check:** browser screenshot of the final preview is inspected. Schema
   validation alone is not enough.
+- **Preview content check:** default preview specimens use neutral labels and
+  placeholder-like artifact copy; they do not mention the source offer,
+  program, audience, business model, client work, or positioning.
 - **Artifact-source check:** do not show generic PDF/report/deck examples for a
   website-only extraction. Leave those sections empty with a registered-empty
   message unless a deck, PDF, document, or source report was actually used.
