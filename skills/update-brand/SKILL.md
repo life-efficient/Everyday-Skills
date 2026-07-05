@@ -127,7 +127,8 @@ Every brand pack should define these fields or explicitly mark them unknown:
   "chrome": {},
   "components": {},
   "style_sources": {
-    "typography": "components/typography.json"
+    "typography": "components/typography.json",
+    "chips": "components/chips.json"
   },
   "templates": {
     "pptx": {
@@ -169,6 +170,7 @@ brands/<brand-id>/
     reference/
   components/
     typography.json
+    chips.json
     react/
       README.md
     html/
@@ -349,6 +351,10 @@ update or use.
    - create `components/typography.json` as the source of truth for type roles
      before building the preview; include font family, weight, size, line
      height, letter spacing, and where each role should be applied
+   - create `components/chips.json` as the source of truth for chip/badge
+     variants; include neutral, success, warning, info, error, and disabled
+     variants, each with a `typographyRole`, colors, border, radius, padding,
+     and usage guidance
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
    - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
@@ -372,6 +378,9 @@ update or use.
     defining font names, weights, sizes, and usage rules only in preview markup;
     include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`,
     `small`, and `link`
+  - render chip specimens from `components/chips.json` and apply their
+    referenced typography role from `components/typography.json`; do not define
+    all chip variants as the same visual style in preview-only markup
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
   - ensure the preview can be served and hot reloaded by the lightweight

@@ -77,7 +77,8 @@
     "pptx": "components/pptx/slide-templates.md",
     "pdf": "components/pdf/report.css",
     "video": "components/video/overlays.md",
-    "typography": "components/typography.json"
+    "typography": "components/typography.json",
+    "chips": "components/chips.json"
   },
   "preview": {
     "entry": "preview/index.html",
@@ -92,6 +93,7 @@
     "No official logo, lockup, imagery, or bespoke typography is defined."
   ],
   "style_sources": {
-    "typography": "components/typography.json"
+    "typography": "components/typography.json",
+    "chips": "components/chips.json"
   }
 }

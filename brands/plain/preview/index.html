@@ -447,13 +447,7 @@
 
     <section data-brand-section="chips">
       <h2>Chips</h2>
-      <div class="chip-row">
-        <span class="brand-chip">Neutral</span>
-        <span class="brand-chip">Success</span>
-        <span class="brand-chip">Warning</span>
-        <span class="brand-chip">Info</span>
-        <span class="brand-chip">Error</span>
-        <span class="brand-chip" aria-disabled="true">Disabled</span>
+      <div class="chip-row" id="chipSpecimens">
       </div>
     </section>
 
@@ -694,6 +688,37 @@
             target.appendChild(item);
           }
         });
+    })();
+    (() => {
+      const order = ["neutral", "success", "warning", "info", "error", "disabled"];
+      const target = document.getElementById("chipSpecimens");
+      if (!target) return;
+      Promise.all([
+        fetch("../components/chips.json").then((response) => response.json()),
+        fetch("../components/typography.json").then((response) => response.json())
+      ]).then(([chips, typography]) => {
+        for (const variant of order) {
+          const token = chips.variants && chips.variants[variant];
+          const type = token && typography.roles && typography.roles[token.typographyRole];
+          if (!token || !type) continue;
+          const chip = document.createElement("span");
+          chip.className = "brand-chip";
+          chip.dataset.chipVariant = variant;
+          if (variant === "disabled") chip.setAttribute("aria-disabled", "true");
+          chip.textContent = token.label;
+          chip.style.background = token.background;
+          chip.style.color = token.color;
+          chip.style.borderColor = token.borderColor;
+          chip.style.borderRadius = token.radius;
+          chip.style.padding = token.padding;
+          chip.style.fontFamily = type.fontFamily;
+          chip.style.fontWeight = type.fontWeight;
+          chip.style.fontSize = type.fontSize;
+          chip.style.lineHeight = type.lineHeight;
+          chip.title = token.appliesTo;
+          target.appendChild(chip);
+        }
+      });
     })();
   </script>
 </body>

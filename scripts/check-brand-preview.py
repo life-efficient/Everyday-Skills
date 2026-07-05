@@ -54,6 +54,26 @@ TYPESET_FIELDS = {
     "appliesTo",
 }
 
+CHIP_VARIANTS = {
+    "neutral",
+    "success",
+    "warning",
+    "info",
+    "error",
+    "disabled",
+}
+
+CHIP_FIELDS = {
+    "label",
+    "typographyRole",
+    "background",
+    "color",
+    "borderColor",
+    "radius",
+    "padding",
+    "appliesTo",
+}
+
 
 class PreviewParser(HTMLParser):
     def __init__(self) -> None:
@@ -109,6 +129,12 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
         )
         if typography_ref != "components/typography.json":
             failures.append(f"{brand_dir}: brand.json should reference components/typography.json")
+        chips_ref = (
+            brand_data.get("style_sources", {}).get("chips")
+            or brand_data.get("components", {}).get("chips")
+        )
+        if chips_ref != "components/chips.json":
+            failures.append(f"{brand_dir}: brand.json should reference components/chips.json")
     else:
         failures.append(f"{brand_dir}: missing brand.json")
 
@@ -133,6 +159,39 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
             missing_fields = sorted(field for field in TYPESET_FIELDS if not role_data.get(field))
             if missing_fields:
                 failures.append(f"{brand_dir}: typography role {role} missing fields: {', '.join(missing_fields)}")
+
+    chips = brand_dir / "components" / "chips.json"
+    if not chips.exists():
+        failures.append(f"{brand_dir}: missing components/chips.json source file")
+    else:
+        try:
+            chips_data = json.loads(chips.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            failures.append(f"{brand_dir}: invalid components/chips.json: {error}")
+            chips_data = {}
+        variants = chips_data.get("variants", {})
+        missing_chips = sorted(CHIP_VARIANTS - set(variants))
+        if missing_chips:
+            failures.append(f"{brand_dir}: incomplete chips source, missing variants: {', '.join(missing_chips)}")
+        signatures: set[tuple[str, str, str]] = set()
+        for variant in sorted(CHIP_VARIANTS & set(variants)):
+            variant_data = variants.get(variant)
+            if not isinstance(variant_data, dict):
+                failures.append(f"{brand_dir}: chip variant {variant} should be an object")
+                continue
+            missing_fields = sorted(field for field in CHIP_FIELDS if not variant_data.get(field))
+            if missing_fields:
+                failures.append(f"{brand_dir}: chip variant {variant} missing fields: {', '.join(missing_fields)}")
+            typography_role = variant_data.get("typographyRole")
+            if typography_role not in TYPESET_STYLES:
+                failures.append(f"{brand_dir}: chip variant {variant} uses unknown typographyRole {typography_role!r}")
+            signatures.add((
+                str(variant_data.get("background", "")),
+                str(variant_data.get("color", "")),
+                str(variant_data.get("borderColor", "")),
+            ))
+        if len(signatures) < 4:
+            failures.append(f"{brand_dir}: chip variants should have at least four distinct visual treatments")
 
     missing_core = sorted(CORE_SECTIONS - parser.sections)
     if missing_core:
