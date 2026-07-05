@@ -33,6 +33,10 @@ A complete brand pack can include:
    - every primitive must be visually derived from source evidence; do not
      satisfy this requirement with generic component-library defaults that only
      reuse the brand colors
+   - structured values should define fundamental tokens and metadata; complex
+     primitives whose fidelity depends on layered CSS, gradients, masks, glass,
+     pseudo-elements, responsive geometry, or motion must be implemented as
+     brand-owned components rather than encoded entirely as JSON
    - brand-owned primitive styles and content examples for the predefined
      preview/rendering infrastructure
    - PPTX-ready deck primitives when the final output is a presentation
@@ -282,8 +286,10 @@ brands/<brand-id>/
     primitives.md
     react/
       README.md
+      BrandPrimitives.tsx
     html/
       brand-components.css
+      brand-preview-components.js
       card.html
       chip.html
       typeset.html
@@ -307,17 +313,35 @@ brands/<brand-id>/
 ```
 
 The rendering infrastructure is predefined by the consuming skillpack. The
-update-brand skill should not decide whether the styleguide is React, static
-HTML, Remotion, or another framework. Its job is to populate the brand schema,
-assets, tokens, metadata, and brand-owned styling/content inputs that the
-predefined infrastructure consumes.
+update-brand skill should not decide whether downstream outputs use React,
+static HTML, Remotion, or another framework. Its job is to populate the brand
+schema, assets, fundamental tokens, metadata, and brand-owned component sources
+that the predefined infrastructure consumes.
+
+Use this boundary:
+
+- Structured JSON: fundamentals such as color roles, type roles, spacing,
+  radii, motion timings, asset references, component ids, usage guidance, and
+  source evidence.
+- Brand components: cards, glass panels, nav treatments, complex chips, stat
+  blocks, data rows, callouts, media frames, lower thirds, and any primitive
+  whose fidelity depends on composition, layering, gradients, masks, alpha
+  surfaces, responsive geometry, or motion.
+- Preview adapters: if the shared static preview cannot import the downstream
+  React component directly, provide `components/html/brand-preview-components.js`
+  as a faithful static adapter that renders the same primitive families using
+  the brand CSS.
 
 Use the established target folders without changing the infrastructure:
 
 - Use PPTX-ready templates for final slide deck output.
 - Use PDF-ready CSS/components for final report output.
-- Use `components/html/brand-components.css` and preview data files for the
+- Use `components/html/brand-components.css`, optional
+  `components/html/brand-preview-components.js`, and preview data files for the
   shared styleguide preview primitives.
+- Use `components/react/BrandPrimitives.tsx` or equivalent files for
+  downstream React-capable consumers when source fidelity requires real
+  components rather than scalar configuration.
 - Use video-safe metadata and styling inputs when the fixed video pipeline
   consumes them.
 
@@ -583,9 +607,14 @@ update or use.
      callouts, media frames, or overlays
    - create brand-owned primitive styling and content examples for cards,
      chips, typeset blocks, stats, callouts, media cards, and other supported
-     primitives; derive their
-     shape language, hierarchy, density, borders, radii, and label treatments
-     from source evidence instead of from generic web component defaults
+     primitives; derive their shape language, hierarchy, density, borders,
+     radii, and label treatments from source evidence instead of from generic
+     web component defaults
+   - for complex primitives, create real component source under
+     `components/react/` and a matching static preview adapter under
+     `components/html/brand-preview-components.js`; do not try to express glass,
+     layered gradients, masks, or rich responsive composition entirely through
+     JSON values
    - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
      template files when decks are in scope, preferably one file per template
      with metadata
@@ -595,37 +624,40 @@ update or use.
    - keep shared token values centralized rather than duplicating hex values
      throughout every component
 5. Add or refresh the preview:
-  - create or preserve a thin `preview/index.html` loader for the shared
-    styleguide renderer
-  - do not hand-code a brand-specific page structure; the shared renderer owns
-    machine-checkable `data-brand-section` sections for colors, assets,
-    typeset, chips, lists, data rows, cards, deck slide templates, and report
-    blocks
-  - render typeset specimens from `components/typography.json` rather than
-    defining font names, weights, sizes, and usage rules only in preview markup;
-    include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`,
-    `small`, and `link`
-  - render chip specimens from `components/chips.json` and apply their
-    referenced typography role from `components/typography.json`; do not define
-    all chip variants as the same visual style in preview-only markup, and do
-    not place the chip row inside a card or explanatory container
-  - render source-derived examples for lists, cards, data rows, stats, callouts,
-    and media treatments; these should be product-neutral but visually traceable
-    to the reference source
-  - do not show generic PDF/report or deck examples for website-only brand
-    packs; set the relevant fallback flag to false and show only the empty
-    registered-state message unless a deck, PDF, document, or report source
-    proves those artifact-specific blocks
-  - keep the purpose of each primitive section clear: the lists section should
-    show actual numbered-list and bullet-list treatments, not a comprehensive
-    boxed row component or table; the data-row section should show compact
-    structured rows that reflect source table/list examples, with small inline
-    metadata rather than chip-style boxes unless the source explicitly uses
-    them
-  - show reusable brand primitives and generated editable templates, not
-    source-specific artifact content
-  - ensure the preview can be served and hot reloaded by the lightweight
-    preview server helper
+   - create or preserve a thin `preview/index.html` loader for the shared
+     styleguide renderer
+   - do not hand-code a brand-specific page structure; the shared renderer owns
+     machine-checkable `data-brand-section` sections for colors, assets,
+     typeset, chips, lists, data rows, cards, deck slide templates, and report
+     blocks
+   - render typeset specimens from `components/typography.json` rather than
+     defining font names, weights, sizes, and usage rules only in preview
+     markup; include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`,
+     `meta`, `small`, and `link`
+   - render chip specimens from `components/chips.json` and apply their
+     referenced typography role from `components/typography.json`; do not define
+     all chip variants as the same visual style in preview-only markup, and do
+     not place the chip row inside a card or explanatory container
+   - render source-derived examples for lists, cards, data rows, stats,
+     callouts, and media treatments; these should be product-neutral but
+     visually traceable to the reference source
+   - when a brand provides `components/html/brand-preview-components.js`, let it
+     render the complex primitive sections while the shared renderer keeps the
+     global section order, token rendering, and structural checks
+   - do not show generic PDF/report or deck examples for website-only brand
+     packs; set the relevant fallback flag to false and show only the empty
+     registered-state message unless a deck, PDF, document, or report source
+     proves those artifact-specific blocks
+   - keep the purpose of each primitive section clear: the lists section should
+     show actual numbered-list and bullet-list treatments, not a comprehensive
+     boxed row component or table; the data-row section should show compact
+     structured rows that reflect source table/list examples, with small inline
+     metadata rather than chip-style boxes unless the source explicitly uses
+     them
+   - show reusable brand primitives and generated editable templates, not
+     source-specific artifact content
+   - ensure the preview can be served and hot reloaded by the lightweight
+     preview server helper
 6. Validate:
    - required fields exist or are listed in `unknowns`
    - asset paths resolve

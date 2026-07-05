@@ -20,6 +20,16 @@ The tracked `brands/.gitignore` ignores all brand folders except `plain` so
 private logos, extracted assets, and proprietary styleguide components do not
 enter this public skills repo by accident.
 
+Brand packs should keep structured JSON focused on fundamentals and metadata:
+role-based colors, typography, spacing, motion, asset references, component
+ids, usage guidance, and source evidence. Non-fundamental primitives such as
+cards, glass panels, nav treatments, complex chips, data rows, callouts, media
+frames, and lower thirds should live as brand-owned components under
+`components/react/` with a static preview adapter under
+`components/html/brand-preview-components.js` when needed. Do not encode rich
+glass, gradients, masks, pseudo-elements, or responsive composition entirely as
+JSON.
+
 Preview the starter brand styleguide with:
 
 ```bash
@@ -27,9 +37,10 @@ Preview the starter brand styleguide with:
 ```
 
 The preview server scans local `./brands/*` folders and exposes a dropdown at
-`/preview/`, including private ignored brand packs on that machine. It also
-hot reloads open preview pages when brand preview files, assets, or generated
-renders change.
+`/preview/`, including private ignored brand packs on that machine. Direct
+brand previews are served at `/<brand-id>/`, for example `/plain/`. The server
+also hot reloads open preview pages when brand preview files, assets, or
+generated renders change.
 
 ## Included skills
 
@@ -38,6 +49,9 @@ renders change.
 - `deckify`: Create branded briefing decks and reusable deck template systems
   from modular brand packs, slide patterns, and deck recipes.
 - `dispatch`: Dispatch separable work across parallel Codex threads.
+- `extract-brand-from-website`: Extract brand systems from rendered websites
+  using computed styles, loaded fonts, screenshots, assets, and component
+  primitives.
 - `fanout-local-tasks`: Fan out root-level local project TODO items into Codex
   threads with concise handoff prompts.
 - `in-parallel`: Split separable work across parallel Codex threads or subagents,
@@ -71,6 +85,7 @@ mkdir -p "$skills_dir"
 ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
 ln -sfn "$repo_root/skills/deckify" "$skills_dir/deckify"
 ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
+ln -sfn "$repo_root/skills/extract-brand-from-website" "$skills_dir/extract-brand-from-website"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"

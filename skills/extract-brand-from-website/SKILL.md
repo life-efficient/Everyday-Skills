@@ -28,6 +28,13 @@ Produce or update these artifacts in the target brand pack:
 - `deckFallback: false` and `reportFallback: false` in preview data unless a
   deck, PDF, document, or source report proves those artifact-specific
   templates or blocks
+- `components/react/BrandPrimitives.tsx` or equivalent source for cards, glass
+  panels, nav treatments, complex chips, data rows, callouts, media frames, and
+  other non-fundamental primitives whose fidelity depends on composition rather
+  than scalar tokens
+- `components/html/brand-preview-components.js` as a static preview adapter
+  when the shared styleguide cannot render those primitives from JSON without
+  losing fidelity
 
 Do not call the extraction complete unless the preview visually matches the
 source at a brand-system level and the browser confirms the intended fonts are
@@ -76,6 +83,11 @@ actually rendered.
      type hierarchy, radius, border, shadow, and spacing.
    - Mark inferred primitives as inference with a reason when source evidence is
      weak.
+   - Keep fundamentals in JSON, but implement complex primitives as components.
+     Do not encode glass cards, layered gradients, masks, rich shadows,
+     pseudo-elements, or responsive composition as a pile of structured values.
+     Store component ids and usage metadata in JSON/Markdown; store the actual
+     primitive implementation in component files.
 7. Render and compare:
    - Serve the brand preview.
    - Capture preview screenshots at the same desktop and mobile widths as the
@@ -97,6 +109,9 @@ actually rendered.
   role-based tokens.
 - **Primitive evidence check:** each preview primitive has a source screenshot,
   crop, source CSS/component file, or explicit inference note.
+- **Component boundary check:** complex primitives are rendered from
+  brand-owned component source or a faithful preview adapter, not generic JSON
+  renderers that approximate the source.
 - **Visual check:** browser screenshot of the final preview is inspected. Schema
   validation alone is not enough.
 - **Artifact-source check:** do not show generic PDF/report/deck examples for a

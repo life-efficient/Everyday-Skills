@@ -113,6 +113,17 @@
     }
   }
 
+  function loadOptionalScript(path) {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = pathFor(path);
+      script.async = false;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.head.append(script);
+    });
+  }
+
   function mergeContent(data) {
     return {
       ...DEFAULT_CONTENT,
@@ -208,7 +219,12 @@
     return section("typeset", "Typeset", target);
   }
 
-  function renderChips(chips, typography, content) {
+  function componentHelpers() {
+    return { el, pathFor, section, titleCase };
+  }
+
+  function renderChips(chips, typography, content, components) {
+    if (components.renderChips) return section("chips", "Chips", components.renderChips({ chips, typography, content, helpers: componentHelpers() }));
     const row = el("div", { className: "chip-row" });
     const variants = chips.variants || {};
     const roles = typography.roles || {};
@@ -245,6 +261,8 @@
   }
 
   function renderLists(content) {
+    const components = window.BrandPreviewComponents || {};
+    if (components.renderLists) return section("lists", "Lists", components.renderLists({ content, helpers: componentHelpers() }));
     return section("lists", "Lists", el("div", { className: "list-showcase" }, [
       el("div", { className: "list-panel" }, [
         el("h3", {}, content.lists.numberedTitle),
@@ -257,7 +275,8 @@
     ]));
   }
 
-  function renderDataRows(content) {
+  function renderDataRows(content, components) {
+    if (components.renderDataRows) return section("data-rows", "Data Rows", components.renderDataRows({ content, helpers: componentHelpers() }));
     return section("data-rows", "Data Rows", el("div", { className: "data-table" }, content.dataRows.map((row) =>
       el("div", { className: "data-row" }, [
         el("span", { className: "row-number" }, row.number),
@@ -270,7 +289,8 @@
     )));
   }
 
-  function renderCards(content) {
+  function renderCards(content, components) {
+    if (components.renderCards) return section("cards", "Cards And Media", components.renderCards({ content, helpers: componentHelpers() }));
     return section("cards", "Cards And Media", el("div", { className: "grid" }, content.cards.map((card) =>
       el("article", { className: `primitive-card ${card.className || ""}` }, [
         card.stat ? el("strong", {}, card.stat) : null,
@@ -393,6 +413,11 @@
       fetchJson("preview/styleguide-data.json", {})
     ]);
     const content = mergeContent(rawContent);
+    window.BrandPreviewComponents = undefined;
+    if (content.componentPreviewScript !== false) {
+      await loadOptionalScript(content.componentPreviewScript || "components/html/brand-preview-components.js");
+    }
+    const components = window.BrandPreviewComponents || {};
     document.documentElement.lang = content.lang || "en";
     document.documentElement.dir = content.dir || "ltr";
     document.body.dataset.brandId = brand.id || "";
@@ -404,10 +429,10 @@
       renderColors(brand),
       renderAssets(brand, content),
       renderTypeset(typography, content),
-      renderChips(chips, typography, content),
+      renderChips(chips, typography, content, components),
       renderLists(content),
-      renderDataRows(content),
-      renderCards(content),
+      renderDataRows(content, components),
+      renderCards(content, components),
       await renderDeckTemplates(brand, content),
       renderReport(content)
     );
