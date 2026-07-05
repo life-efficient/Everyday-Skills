@@ -17,7 +17,7 @@ Separate the work into four layers:
    - color tokens, typography, spacing, and chrome rules
    - brand-specific hard rules and known mistakes
 2. Layout system:
-   - generic slide patterns named by function, not by company
+   - generic PPTX-oriented slide patterns named by function, not by company
    - shared primitives such as KPI strips, timelines, cards, tables, dividers,
      footers, page numbers, lower thirds, and cover frames
 3. Deck recipe:
@@ -72,6 +72,10 @@ Check in this order:
 5. Generate or restructure:
    - keep source files, brand packs, recipes, layout patterns, previews, and
      generated exports in separate folders
+   - treat PPTX as the final presentation target when a deck deliverable is
+     requested
+   - use HTML preview templates as the lightweight inspection layer, not as a
+     replacement for PPTX output when the user needs slides
    - replace hardcoded company names in generic layouts with brand tokens or
      content fields
    - leave real brand assets as linked files rather than redrawing marks
@@ -106,10 +110,12 @@ deck-system/
       chrome.css
       components/
   layouts/
-    <format>/
+    pptx/
       primitives/
       patterns/
       validators/
+    html-preview/
+      index.html
   recipes/
     <deck-type>/
       recipe.md
@@ -134,6 +140,9 @@ organization-specific deck recipes.
 - Do not skip validation when the source bundle already contains contradictory
   instructions or stale pattern files.
 - Do not use this skill for long-form PDF reports; use `$reportify` for that.
+- Do not treat React as the default deck format. Use React only for app or
+  Remotion pipelines; use PPTX-oriented templates for final decks and HTML for
+  previews.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
   the user explicitly asks to publish them.

@@ -27,8 +27,12 @@ A complete brand pack can include:
 4. Component primitives:
    - cards, chips/badges, typography blocks, buttons, icon buttons, lists,
      stats/KPIs, tables, timeline items, callouts, media cards, and captions
-   - React components when the target stack supports React
-   - static HTML/CSS equivalents when the renderer is slide/PDF/video oriented
+   - HTML/CSS primitives as the portable default for previews, PDF/report
+     rendering, browser-rendered decks, and cross-output inspection
+   - PPTX-ready deck primitives when the final output is a presentation
+   - PDF-ready report primitives when the final output is a report
+   - React components only when the target stack supports React, such as an app
+     styleguide or Remotion video pipeline
    - video-safe variants for lower thirds, title cards, overlays, labels,
      captions, and motion graphics
 5. Styleguide preview:
@@ -118,12 +122,7 @@ brands/<brand-id>/
   assets/
   components/
     react/
-      Card.tsx
-      Chip.tsx
-      Typeset.tsx
-      Stat.tsx
-      Callout.tsx
-      LowerThird.tsx
+      README.md
     html/
       brand-components.css
       card.html
@@ -131,6 +130,12 @@ brands/<brand-id>/
       typeset.html
       stat.html
       lower-third.html
+    pptx/
+      slide-templates.md
+      layout-tokens.json
+    pdf/
+      report.css
+      report-blocks.html
     video/
       overlays.md
       motion-tokens.json
@@ -140,12 +145,13 @@ brands/<brand-id>/
 
 Choose the component target from the destination:
 
+- Use PPTX-ready templates for final slide deck output.
+- Use PDF-ready CSS/components for final report output.
+- Use HTML/CSS as the default preview and intermediate component layer because
+  it is lightweight, inspectable, and can inform PPTX, PDF, and video renderers.
 - Use React/TSX when the consuming project is a React app, Remotion video, or
   another React-based renderer.
-- Use HTML/CSS when the consuming project is static slides, PDF generation,
-  browser-rendered decks, or a non-React document pipeline.
-- Include both when the brand pack is intended to serve presentations and video
-  graphics.
+- Include multiple targets only when the brand pack must serve those outputs.
 
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
@@ -169,6 +175,10 @@ The preview must show, at minimum:
 - video overlay primitives when available
 - deck slide templates such as cover, divider, summary, content, KPI/stat, and
   closing slides when available
+
+The color token section should be compact and role-based by default, with
+groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
+inline token values instead of large color blocks.
 
 Prefer a static HTML preview when the brand pack must serve decks, reports, and
 videos. Add React previews only when the consuming project already has a React
@@ -214,8 +224,12 @@ update or use.
    - add `rules.md` for usage rules and `lessons.md` for mistakes to avoid
    - store source assets under `assets/` with clear filenames
 4. Add components:
-   - create React and/or HTML primitives for cards, chips, typeset blocks,
-     stats, callouts, media cards, and video overlays as requested or implied
+   - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
+     media cards, and video overlays as the portable default
+   - create PPTX-ready deck template notes/tokens when decks are in scope
+   - create PDF-ready report CSS/blocks when reports are in scope
+   - create React primitives only when a React app, Remotion video, or similar
+     renderer is in scope
    - keep shared token values centralized rather than duplicating hex values
      throughout every component
 5. Add or refresh the preview:
@@ -251,6 +265,8 @@ update or use.
   the source includes logos, cover treatments, or repeated layouts.
 - Do not create React components for a static-only pipeline unless there is a
   clear future need; HTML/CSS may be the better portable target.
+- Do not treat React components as the canonical deck/report primitive when the
+  final output is PPTX or PDF.
 - Do not create HTML-only primitives for a React or Remotion pipeline when TSX
   components would be directly reusable.
 - Do not mix multiple companies into one brand pack. Use separate

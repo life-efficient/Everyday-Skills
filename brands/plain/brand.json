@@ -74,6 +74,8 @@
   "components": {
     "html": "components/html/brand-components.css",
     "react": "components/react/README.md",
+    "pptx": "components/pptx/slide-templates.md",
+    "pdf": "components/pdf/report.css",
     "video": "components/video/overlays.md"
   },
   "preview": {

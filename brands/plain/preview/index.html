@@ -62,17 +62,46 @@
       gap: 16px;
       grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
     }
-    .swatch {
+    .palette-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    }
+    .palette-card {
+      background: var(--canvas);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      overflow: hidden;
+      padding: 10px;
     }
-    .swatch-color {
-      height: 72px;
+    .palette-title {
+      color: var(--text-heading);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
-    .swatch-body {
-      background: var(--canvas);
-      padding: 12px;
+    .token-row {
+      align-items: center;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 18px 1fr auto;
+      min-height: 24px;
+    }
+    .token-swatch {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      height: 18px;
+      width: 18px;
+    }
+    .token-name {
+      color: var(--text-body);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .token-value {
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 11px;
+      white-space: nowrap;
     }
     .meta {
       color: var(--text-muted);
@@ -197,11 +226,37 @@
 
     <section>
       <h2>Color Tokens</h2>
-      <div class="grid">
-        <div class="swatch"><div class="swatch-color" style="background:#1f2937"></div><div class="swatch-body"><strong>Brand Primary</strong><div class="meta">#1f2937</div></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#2563eb"></div><div class="swatch-body"><strong>Brand Accent</strong><div class="meta">#2563eb</div></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#f8fafc"></div><div class="swatch-body"><strong>Background</strong><div class="meta">#f8fafc</div></div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#64748b"></div><div class="swatch-body"><strong>Muted Text</strong><div class="meta">#64748b</div></div></div>
+      <div class="palette-grid">
+        <div class="palette-card">
+          <div class="palette-title">Brand</div>
+          <div class="token-row"><span class="token-swatch" style="background:#1f2937"></span><span class="token-name">Primary</span><span class="token-value">#1f2937</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#2563eb"></span><span class="token-name">Accent</span><span class="token-value">#2563eb</span></div>
+        </div>
+        <div class="palette-card">
+          <div class="palette-title">Neutral</div>
+          <div class="token-row"><span class="token-swatch" style="background:#ffffff"></span><span class="token-name">Canvas</span><span class="token-value">#ffffff</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#f8fafc"></span><span class="token-name">Background</span><span class="token-value">#f8fafc</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#d8dee8"></span><span class="token-name">Border</span><span class="token-value">#d8dee8</span></div>
+        </div>
+        <div class="palette-card">
+          <div class="palette-title">Text</div>
+          <div class="token-row"><span class="token-swatch" style="background:#111827"></span><span class="token-name">Heading</span><span class="token-value">#111827</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#1f2937"></span><span class="token-name">Body</span><span class="token-value">#1f2937</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#64748b"></span><span class="token-name">Muted</span><span class="token-value">#64748b</span></div>
+        </div>
+        <div class="palette-card">
+          <div class="palette-title">Surface</div>
+          <div class="token-row"><span class="token-swatch" style="background:#ffffff"></span><span class="token-name">Card</span><span class="token-value">#ffffff</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#f1f5f9"></span><span class="token-name">Raised</span><span class="token-value">#f1f5f9</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#e2e8f0"></span><span class="token-name">Rule</span><span class="token-value">#e2e8f0</span></div>
+        </div>
+        <div class="palette-card">
+          <div class="palette-title">Semantic</div>
+          <div class="token-row"><span class="token-swatch" style="background:#15803d"></span><span class="token-name">Success</span><span class="token-value">#15803d</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#b45309"></span><span class="token-name">Warning</span><span class="token-value">#b45309</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#2563eb"></span><span class="token-name">Info</span><span class="token-value">#2563eb</span></div>
+          <div class="token-row"><span class="token-swatch" style="background:#b91c1c"></span><span class="token-name">Error</span><span class="token-value">#b91c1c</span></div>
+        </div>
       </div>
     </section>
 

@@ -83,6 +83,9 @@ order:
    - preserve exact names, dates, figures, URLs, and requested wording
 6. Apply layout and render:
    - use brand tokens and report components rather than ad hoc styling
+   - treat PDF as the final report target when a report deliverable is requested
+   - use HTML/CSS as the preferred intermediate and preview layer for PDF
+     rendering
    - render to PDF when possible
    - keep source and rendered PDF together in the requested output location
 7. Validate:
@@ -139,6 +142,9 @@ deliverables in the designated outputs folder and keep scratch files separate.
   review-ready, final, or blocked by missing inputs.
 - Do not over-brand a report by copying deck chrome that harms readability.
   Reports need PDF-safe typography, page flow, margins, tables, and citations.
+- Do not treat React as the default report format. Use React only for app or
+  Remotion pipelines; use HTML/CSS or document tooling as the report source and
+  PDF as the final deliverable.
 - Do not bury the decision, recommendation, or conclusion after long background
   sections unless the user explicitly asks for a reference report.
 - Do not use private or confidential context outside the requested scope.

@@ -1,0 +1,17 @@
+{
+  "canvas": {
+    "width": 13.333,
+    "height": 7.5,
+    "unit": "in",
+    "aspect_ratio": "16:9"
+  },
+  "margins": {
+    "x": 0.55,
+    "top": 0.45,
+    "bottom": 0.35
+  },
+  "footer": {
+    "height": 0.25,
+    "page_number": "bottom-right"
+  }
+}

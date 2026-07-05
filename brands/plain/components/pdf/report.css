@@ -1,0 +1,26 @@
+@import url("../html/brand-components.css");
+
+@page {
+  margin: 0.7in;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+.report-cover {
+  border-bottom: 4px solid var(--brand-accent);
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+}
+
+.report-callout {
+  background: var(--surface-raised);
+  border-left: 4px solid var(--brand-accent);
+  border-radius: var(--radius-md);
+  margin: 18px 0;
+  padding: 14px 16px;
+}
