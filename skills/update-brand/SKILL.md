@@ -95,6 +95,36 @@ or separate reference renders. Do not expose it as a reusable primitive,
 template, or default preview unless the user explicitly asks to reproduce the
 source artifact.
 
+## Content-Agnostic Template Extraction
+
+When extracting templates or brand primitives from examples, separate the
+source's reusable design pattern from the source example's topic. A template
+should not inherit a hardlined use case just because the reference slide used
+that layout for one case study, sport profile, timeline, table, stakeholder
+map, or project section.
+
+Name and describe extracted templates by their reusable layout role:
+
+- use names like `Blank Canvas`, `Image Anchor Canvas`, `Analysis Table
+  Canvas`, `Section Divider`, or `Image Card Canvas`
+- avoid names that imply a narrow content type unless the pattern is genuinely
+  constrained by deck position or repeated source usage, such as `Cover Title`
+  or `Contents List`
+- mention source-specific uses only as examples among broader valid uses, not
+  as the primary selector when the layout can support other content
+
+During extraction, ask whether the reusable value is the slide frame, image
+treatment, bordered card, open body region, table treatment, or primitive
+style. If the internal content can vary substantially, keep the stable frame
+and leave the body as an open editable area for deck/report/video generation to
+populate with brand-guideline primitives and text.
+
+Selection guidance should remain permissive unless a constraint is truly
+structural. For example, a cover is first-slide only and a contents slide is
+usually once near the front; an image-led page should not be labeled
+case-study-only when the same layout can support a profile, example, concept,
+process, or visual explanation.
+
 ## Source-Derived Primitive Extraction
 
 Non-PPTX primitives must come from the same evidence-driven process as slide
@@ -289,6 +319,13 @@ template deck. Each template should have its own metadata describing name,
 purpose, evidence/source slides, best-use cases, broad selection guidance,
 editable regions, required assets, known constraints, and review notes.
 
+Template metadata should describe the reusable layout intent, not merely the
+source slide's subject matter. If a source slide is a case study, sport
+profile, project timeline, stakeholder matrix, or similar specific example,
+only preserve that specificity when the layout is genuinely unusable for other
+content. Otherwise use a broader name and usage description, and list the
+source-specific use as one possible application.
+
 Selection guidance should help `$deckify` choose a starting point without
 over-filtering. Capture broad usage, placement, and normal frequency: for
 example, a title template is first-slide only and once per deck, a contents
@@ -475,6 +512,9 @@ update or use.
    - for PPTX sources with reusable slide templates, invoke
      `$extract-deck-templates` and consume its generated template folders,
      metadata, renders, and review notes
+   - while consuming extracted templates, check that names and usage guidance
+     describe reusable layout roles instead of the source example's specific
+     topic unless that specificity is a real structural constraint
 3. Populate brand data:
    - fill `brand.json` required fields
    - map extracted evidence into tokens, assets, chrome, primitives,

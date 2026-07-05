@@ -55,12 +55,26 @@ Use stable functional names such as `cover-title`, `section-intro`,
 `contents-list`, `kpi-summary`, `two-column-comparison`, `timeline`, or
 `closing`.
 
+Name templates for the reusable layout pattern, not the source example's
+specific subject. If a slide in the reference deck is about a case study,
+sport, client project, committee, timeline, or stakeholder group, do not name
+or describe the extracted template as if it is only for that subject unless the
+same narrow structure is a repeated, intentional deck pattern. Prefer names
+such as `blank-canvas`, `image-anchor-canvas`, `analysis-table-canvas`, or
+`image-card-canvas` when the layout can carry many content types.
+
 `selection_guidance` should describe broad deck-planning intent, not a narrow
 classifier. Use permissive language for `use_when`; reserve firm constraints
 for genuine placement or frequency rules such as title slides being first-slide
 only, contents slides usually appearing once after the title, and section
 dividers separating major sections. Avoid overly specific exclusions that would
 cause deck generation to reject a useful starting point.
+
+When source-specific use cases are useful context, mention them as examples
+among other likely uses. For example, an image-led layout may support a case
+study, profile, process, concept, topic intro, or visual explanation; it should
+not become a `case-study` template unless the frame itself only works for case
+studies.
 
 ## Template Granularity
 
@@ -89,6 +103,10 @@ Use these categories:
   report's exact narrative, data, stakeholder map, screenshot, or project
   claim. Treat it as evidence only; do not preserve it as a reusable template
   unless the same structure appears as a stable repeated pattern.
+- Source-specific use case: the topic or narrative role the source deck used
+  for a reusable frame, such as a sport case study, project overview, or
+  stakeholder analysis. Treat this as evidence for possible use, not as the
+  template's identity, when the same frame can support broader content.
 
 When deciding whether an internal structure belongs in a template, ask:
 
@@ -102,6 +120,8 @@ When deciding whether an internal structure belongs in a template, ask:
   workflow instead of allowing the slide to be adapted creatively?
 - Can the same design intent be better served by a blank canvas plus brand
   primitives?
+- Is the current name or usage description accidentally hardlining the source
+  slide's topic instead of the reusable frame?
 
 If the answer points to flexibility, keep the stable frame as a template and
 make the internal content area blank, open, or minimally indicated. In
@@ -120,6 +140,10 @@ brand-guideline elements and text as needed.
    - avoid duplicate templates for repeated subsection intros, repeated content
      pages, or the same layout with different text
    - keep variants only when the visual system or usage differs meaningfully
+   - distinguish the reusable layout's purpose from the particular content
+     subject shown in the source deck; do not let a single example turn an open
+     image-led, blank, or panel-based frame into a narrow case-study/profile/
+     timeline-only template
    - distinguish slide-level frames from lower-level internal compositions;
      extract the frame as a template and route repeated internal treatments to
      brand primitives when the arrangement would otherwise over-prescribe
@@ -187,6 +211,10 @@ brand-guideline elements and text as needed.
    - include broad selection guidance covering where the template belongs in a
      deck, how often it should normally appear, and what it should not be used
      for only when that constraint is genuinely important
+   - review the template name, `best_for`, `selection_guidance`, and
+     `generation_guidance` for accidental source-topic specificity; rename or
+     broaden them before rendering if they imply the layout can only be used
+     for the source example's content type
 7. Render and visually review:
    - render each generated `template.pptx` to `render.png`
    - compare against the source render for color, font, layout, chrome,
@@ -218,6 +246,9 @@ brand-guideline elements and text as needed.
 - Flexibility: open body regions explicitly leave room for deckify to compose
   content using brand-guideline primitives instead of forcing one exact
   structure.
+- Content-agnostic guidance: names and usage descriptions describe the
+  reusable layout pattern, with source-specific use cases framed only as
+  optional examples unless they are true structural constraints.
 - Neutral content: text is generic and reviewable, not copied from the source.
 - Fidelity: colors, fonts, layout, spacing, alignment, and visual hierarchy
   match the reference as closely as possible.
@@ -247,6 +278,8 @@ finalizing the deck.
   arrangement, or internal content example inside a page.
 - Do not preserve an overly specific internal layout when a blank canvas plus
   brand primitives would better support varied future content.
+- Do not hardline a template's use case around the source slide's subject when
+  the layout can support broader content.
 - Do not delegate template creation before the main agent has approved the
   distinct template-target list.
 - Do not keep source report titles, project names, client logos, or bespoke
