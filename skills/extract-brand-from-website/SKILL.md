@@ -25,6 +25,9 @@ Produce or update these artifacts in the target brand pack:
   when they are not system fonts
 - `components/primitives.md` with source evidence and mistakes to avoid
 - preview data that renders source-derived, product-neutral examples
+- `deckFallback: false` and `reportFallback: false` in preview data unless a
+  deck, PDF, document, or source report proves those artifact-specific
+  templates or blocks
 
 Do not call the extraction complete unless the preview visually matches the
 source at a brand-system level and the browser confirms the intended fonts are
@@ -96,6 +99,9 @@ actually rendered.
   crop, source CSS/component file, or explicit inference note.
 - **Visual check:** browser screenshot of the final preview is inspected. Schema
   validation alone is not enough.
+- **Artifact-source check:** do not show generic PDF/report/deck examples for a
+  website-only extraction. Leave those sections empty with a registered-empty
+  message unless a deck, PDF, document, or source report was actually used.
 - **Route/wait check:** do not use `networkidle` as the only readiness signal
   for apps with hot reload, SSE, analytics, videos, or long-polling. Wait for a
   stable selector and fonts to be ready.

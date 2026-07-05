@@ -65,7 +65,8 @@
       body: "This preview shows a PDF-safe report page with readable line length, clear hierarchy, and restrained brand application.",
       callout: "Use this treatment for conclusions, risks, evidence notes, or decision prompts."
     },
-    deckFallback: true
+    deckFallback: true,
+    reportFallback: true
   };
 
   function brandRoot() {
@@ -331,6 +332,7 @@
   }
 
   function renderReport(content) {
+    if (!content.reportFallback) return section("report-blocks", "PDF Report Block", el("div", { className: "empty-state" }, "No PDF report blocks registered yet."));
     return section("report-blocks", "PDF Report Block", el("article", { className: "report-page brand-typeset" }, [
       el("div", { className: "eyebrow" }, content.report.eyebrow),
       el("h1", {}, content.report.title),

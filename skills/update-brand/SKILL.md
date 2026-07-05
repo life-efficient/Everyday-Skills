@@ -612,6 +612,10 @@ update or use.
   - render source-derived examples for lists, cards, data rows, stats, callouts,
     and media treatments; these should be product-neutral but visually traceable
     to the reference source
+  - do not show generic PDF/report or deck examples for website-only brand
+    packs; set the relevant fallback flag to false and show only the empty
+    registered-state message unless a deck, PDF, document, or report source
+    proves those artifact-specific blocks
   - keep the purpose of each primitive section clear: the lists section should
     show actual numbered-list and bullet-list treatments, not a comprehensive
     boxed row component or table; the data-row section should show compact
