@@ -98,6 +98,12 @@ Use stable functional names such as `cover-title`, `section-intro`,
    - create one editable one-slide PPTX per distinct template
    - preserve source geometry, colors, font choices, spacing, and layering
    - use extracted assets instead of redrawing marks or patterns when possible
+   - prefer source-derived editing over manual redraws: copy or isolate the
+     source slide, remove unrelated slides, delete source-specific shapes, and
+     replace text in place so native geometry and run/cell formatting survives
+   - when replacing text, preserve existing text-frame, run, and table-cell
+     styling; avoid assigning plain `cell.text` or rebuilding text boxes when
+     it would lose source font, color, wrapping, or alignment
    - write metadata describing usage, evidence, editable regions, reusable
      elements, removed source-specific elements, and constraints
 7. Render and visually review:
@@ -133,6 +139,8 @@ Use stable functional names such as `cover-title`, `section-intro`,
 - Editability: important content regions are editable in PPTX and not flattened
   into a screenshot unless there is a documented reason.
 - Render quality: preview image is a literal render of the generated PPTX.
+- Source-specific scan: generated slide XML no longer contains project/client
+  names, review banners, source report titles, or copied source body text.
 
 ## Integration
 
@@ -153,6 +161,8 @@ finalizing the deck.
 - Do not keep source report titles, project names, client logos, or bespoke
   images inside reusable templates.
 - Do not invent brand chrome that the source does not show.
+- Do not manually redraw a template when the source slide can be safely used as
+  the editable starting point.
 - Do not rely on HTML recreations as PPTX template previews.
 - Do not call a template faithful until a rendered PPTX has been compared
   against the reference slide.
