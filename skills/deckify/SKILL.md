@@ -67,6 +67,12 @@ Check in this order:
 4. Pick layouts by purpose:
    - use functional pattern names such as `executive-summary`, `kpi-strip`,
      `commitments-table`, `timeline`, `initiative-card`, and `section-divider`
+   - read each candidate template's metadata before selecting it, including
+     broad `selection_guidance` about use case, placement, repeatability, and
+     important avoid cases
+   - treat selection guidance as a helpful planning signal, not a brittle
+     classifier; adapt the closest strong template unless a genuine placement
+     or frequency rule applies, such as title-first-only or contents-once
    - copy proven patterns and edit content in place when precise geometry
      matters
    - when deriving reusable templates from a source deck, create faithful

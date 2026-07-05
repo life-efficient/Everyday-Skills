@@ -126,7 +126,21 @@ Every brand pack should define these fields or explicitly mark them unknown:
   },
   "chrome": {},
   "components": {},
-  "templates": {},
+  "templates": {
+    "pptx": {
+      "template_id": {
+        "template": "components/pptx/templates/template-id/template.pptx",
+        "metadata": "components/pptx/templates/template-id/metadata.json",
+        "render": "components/pptx/templates/template-id/render.png",
+        "selection_guidance": {
+          "use_when": [],
+          "placement": "anywhere",
+          "repeatability": "repeatable",
+          "avoid_when": []
+        }
+      }
+    }
+  },
   "preview": {
     "entry": "preview/index.html",
     "serve": "./scripts/serve-brand-preview.sh brands/brand-id 8765",
@@ -201,8 +215,15 @@ rewrite elements when the content demands it.
 
 Prefer one PPTX file per reusable slide template rather than one combined
 template deck. Each template should have its own metadata describing name,
-purpose, evidence/source slides, best-use cases, editable regions, required
-assets, known constraints, and review notes.
+purpose, evidence/source slides, best-use cases, broad selection guidance,
+editable regions, required assets, known constraints, and review notes.
+
+Selection guidance should help `$deckify` choose a starting point without
+over-filtering. Capture broad usage, placement, and normal frequency: for
+example, a title template is first-slide only and once per deck, a contents
+template is usually once after the title, and a section divider separates major
+sections. Avoid narrow negative rules that would create aggressive false
+negatives when a template could be adapted creatively.
 
 Use `$extract-deck-templates` for the detailed PPTX extraction pass:
 identifying distinct template patterns, removing duplicate layouts, separating

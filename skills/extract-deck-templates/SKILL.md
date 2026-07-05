@@ -36,6 +36,12 @@ treatments as closely as the local toolchain permits.
   "render": "render.png",
   "source_evidence": [],
   "best_for": [],
+  "selection_guidance": {
+    "use_when": [],
+    "placement": "anywhere",
+    "repeatability": "repeatable",
+    "avoid_when": []
+  },
   "editable_regions": [],
   "reusable_elements": [],
   "source_specific_elements_removed": [],
@@ -48,6 +54,13 @@ treatments as closely as the local toolchain permits.
 Use stable functional names such as `cover-title`, `section-intro`,
 `contents-list`, `kpi-summary`, `two-column-comparison`, `timeline`, or
 `closing`.
+
+`selection_guidance` should describe broad deck-planning intent, not a narrow
+classifier. Use permissive language for `use_when`; reserve firm constraints
+for genuine placement or frequency rules such as title slides being first-slide
+only, contents slides usually appearing once after the title, and section
+dividers separating major sections. Avoid overly specific exclusions that would
+cause deck generation to reject a useful starting point.
 
 ## Workflow
 
@@ -106,6 +119,9 @@ Use stable functional names such as `cover-title`, `section-intro`,
      it would lose source font, color, wrapping, or alignment
    - write metadata describing usage, evidence, editable regions, reusable
      elements, removed source-specific elements, and constraints
+   - include broad selection guidance covering where the template belongs in a
+     deck, how often it should normally appear, and what it should not be used
+     for only when that constraint is genuinely important
 7. Render and visually review:
    - render each generated `template.pptx` to `render.png`
    - compare against the source render for color, font, layout, chrome,
