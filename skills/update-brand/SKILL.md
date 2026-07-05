@@ -31,7 +31,12 @@ A complete brand pack can include:
    - static HTML/CSS equivalents when the renderer is slide/PDF/video oriented
    - video-safe variants for lower thirds, title cards, overlays, labels,
      captions, and motion graphics
-5. Validation:
+5. Styleguide preview:
+   - a lightweight browser preview under `preview/index.html`
+   - sections for color tokens, typography/typeset, chips, cards, stats,
+     report/PDF blocks, video overlays, and deck slide templates
+   - a local server command that can preview the brand without a full app
+6. Validation:
    - required-field checks
    - asset-path checks
    - contrast and readability checks where feasible
@@ -89,6 +94,11 @@ Every brand pack should define these fields or explicitly mark them unknown:
   },
   "chrome": {},
   "components": {},
+  "preview": {
+    "entry": "preview/index.html",
+    "serve": "./scripts/serve-brand-preview.sh brands/brand-id 8765",
+    "url": "http://127.0.0.1:8765/preview/"
+  },
   "guardrails": [],
   "unknowns": []
 }
@@ -124,6 +134,8 @@ brands/<brand-id>/
     video/
       overlays.md
       motion-tokens.json
+  preview/
+    index.html
 ```
 
 Choose the component target from the destination:
@@ -137,6 +149,30 @@ Choose the component target from the destination:
 
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
+
+## Preview Server
+
+Every brand pack should include a lightweight styleguide preview at
+`preview/index.html`. It should work with a simple static server, for example:
+
+```bash
+./scripts/serve-brand-preview.sh brands/<brand-id> 8765
+```
+
+The preview must show, at minimum:
+
+- color tokens
+- typography/typeset hierarchy
+- chips/badges
+- cards, stats, callouts, and media surfaces
+- report/PDF page blocks
+- video overlay primitives when available
+- deck slide templates such as cover, divider, summary, content, KPI/stat, and
+  closing slides when available
+
+Prefer a static HTML preview when the brand pack must serve decks, reports, and
+videos. Add React previews only when the consuming project already has a React
+or Remotion toolchain.
 
 ## Brand Pack Location
 
@@ -182,18 +218,25 @@ update or use.
      stats, callouts, media cards, and video overlays as requested or implied
    - keep shared token values centralized rather than duplicating hex values
      throughout every component
-5. Validate:
+5. Add or refresh the preview:
+   - create `preview/index.html` for the brand
+   - include sections for typeset, chips, cards, stats, report/PDF blocks,
+     video overlays, and deck slide templates
+   - ensure the preview can be served by the lightweight static server helper
+6. Validate:
    - required fields exist or are listed in `unknowns`
    - asset paths resolve
    - generic components do not contain stale company-specific sample content
    - colors used by components appear in the token map
    - React components typecheck/build when a React project exists
    - HTML primitives render without missing CSS when previewed
-6. Report:
+   - styleguide preview loads with no missing local CSS/assets
+7. Report:
    - sources inspected
    - brand fields populated
    - assets added or changed
    - component targets created
+   - preview path and server command
    - validation performed
    - unknowns needing human approval
 
@@ -217,6 +260,8 @@ update or use.
 - Do not commit private brand packs, logos, client assets, extracted website
   media, or proprietary styleguide components to a public skill repo. Track
   only a neutral `plain` starter unless the user explicitly says otherwise.
+- Do not call a brand pack complete if there is no way to preview its
+  styleguide primitives in a browser.
 
 ## Output
 
@@ -227,5 +272,6 @@ Report:
 - fields populated and fields still unknown
 - assets added or updated
 - component targets produced: React, HTML/CSS, video, or a combination
+- preview path and lightweight server command
 - validation checks and results
 - any decisions requiring brand-owner review

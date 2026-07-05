@@ -76,6 +76,11 @@
     "react": "components/react/README.md",
     "video": "components/video/overlays.md"
   },
+  "preview": {
+    "entry": "preview/index.html",
+    "serve": "./scripts/serve-brand-preview.sh brands/plain 8765",
+    "url": "http://127.0.0.1:8765/preview/"
+  },
   "guardrails": [
     "Use only as a starter or fallback brand.",
     "Replace with a private project brand pack before producing client-facing branded material."

@@ -89,6 +89,8 @@ order:
    - check that all required sections are present
    - check that claims are traceable to provided or cited sources
    - check that brand assets resolve
+   - preview the selected brand styleguide when report/PDF components are being
+     changed
    - inspect the PDF for obvious page breaks, orphan headings, clipped content,
      missing images, unreadable tables, or contrast issues
 8. Report:
@@ -145,6 +147,8 @@ deliverables in the designated outputs folder and keep scratch files separate.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
   the user explicitly asks to publish them.
+- Do not change report/PDF primitives without also updating the brand preview's
+  report block section when a preview exists.
 
 ## Output
 

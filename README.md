@@ -20,6 +20,12 @@ The tracked `brands/.gitignore` ignores all brand folders except `plain` so
 private logos, extracted assets, and proprietary styleguide components do not
 enter this public skills repo by accident.
 
+Preview the starter brand styleguide with:
+
+```bash
+./scripts/serve-brand-preview.sh brands/plain 8765
+```
+
 ## Included skills
 
 - `add-mcp`: Add a hosted MCP server to Codex using `~/.codex/config.toml`,

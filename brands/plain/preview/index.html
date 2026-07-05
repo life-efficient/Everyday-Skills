@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain Brand Preview</title>
+  <link rel="stylesheet" href="../components/html/brand-components.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: var(--background);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      margin: 0;
+    }
+    .page {
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: 40px 24px 64px;
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+    }
+    .eyebrow {
+      color: var(--brand-accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 {
+      color: var(--text-heading);
+      font-family: var(--font-display);
+      margin: 0;
+    }
+    h1 {
+      font-size: 44px;
+      line-height: 1.05;
+      margin-top: 8px;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .lead {
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1.55;
+      max-width: 760px;
+    }
+    section {
+      margin-top: 36px;
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 72px;
+    }
+    .swatch-body {
+      background: var(--canvas);
+      padding: 12px;
+    }
+    .meta {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .report-page {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      min-height: 420px;
+      padding: 32px;
+    }
+    .report-rule {
+      background: var(--brand-accent);
+      height: 4px;
+      margin: 18px 0 22px;
+      width: 72px;
+    }
+    .report-callout {
+      background: var(--surface-raised);
+      border-left: 4px solid var(--brand-accent);
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      padding: 16px;
+    }
+    .slide-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    }
+    .slide {
+      aspect-ratio: 16 / 9;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 22px;
+    }
+    .slide.dark {
+      background: var(--brand-primary);
+      color: var(--text-inverse);
+    }
+    .slide.dark h3,
+    .slide.dark p {
+      color: var(--text-inverse);
+    }
+    .slide-footer {
+      align-items: center;
+      border-top: 1px solid rgba(100, 116, 139, 0.24);
+      color: var(--text-muted);
+      display: flex;
+      font-size: 10px;
+      justify-content: space-between;
+      padding-top: 10px;
+      text-transform: uppercase;
+    }
+    .slide.dark .slide-footer {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .deck-card-row {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .deck-card {
+      background: var(--surface-raised);
+      border-radius: var(--radius-md);
+      min-height: 58px;
+      padding: 10px;
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 34px; }
+      .page { padding: 28px 16px 48px; }
+      .deck-card-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero brand-typeset">
+      <div class="eyebrow">Brand preview</div>
+      <h1>Plain</h1>
+      <p class="lead">A neutral starter brand pack for reports, decks, app surfaces, and video overlays.</p>
+    </header>
+
+    <section>
+      <h2>Color Tokens</h2>
+      <div class="grid">
+        <div class="swatch"><div class="swatch-color" style="background:#1f2937"></div><div class="swatch-body"><strong>Brand Primary</strong><div class="meta">#1f2937</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2563eb"></div><div class="swatch-body"><strong>Brand Accent</strong><div class="meta">#2563eb</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f8fafc"></div><div class="swatch-body"><strong>Background</strong><div class="meta">#f8fafc</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#64748b"></div><div class="swatch-body"><strong>Muted Text</strong><div class="meta">#64748b</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Typeset</h2>
+      <div class="brand-card brand-typeset">
+        <h1>Heading one</h1>
+        <h2>Heading two</h2>
+        <h3>Heading three</h3>
+        <p>Body text should be calm, readable, and suitable for long-form PDF reports as well as compact deck captions.</p>
+        <p class="meta">Metadata and captions use muted text with enough contrast to stay legible.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chips</h2>
+      <div class="chip-row">
+        <span class="brand-chip">Neutral</span>
+        <span class="brand-chip">Status</span>
+        <span class="brand-chip">Evidence</span>
+        <span class="brand-chip">Next step</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cards And Stats</h2>
+      <div class="grid">
+        <article class="brand-card">
+          <h3>Card Surface</h3>
+          <p class="meta">Reusable surface for report callouts, deck cards, and app panels.</p>
+        </article>
+        <article class="brand-card">
+          <div class="stat">42</div>
+          <h3>Stat Block</h3>
+          <p class="meta">Large numeric emphasis with short supporting text.</p>
+        </article>
+        <article class="brand-card">
+          <h3>Media Card</h3>
+          <div style="height:86px;background:var(--surface-raised);border-radius:var(--radius-md);margin-top:10px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>PDF Report Template</h2>
+      <article class="report-page brand-typeset">
+        <div class="eyebrow">Report</div>
+        <h1>Executive Summary</h1>
+        <div class="report-rule"></div>
+        <p>This preview shows a PDF-safe report page: generous margins, readable line length, clear section hierarchy, and restrained brand application.</p>
+        <div class="report-callout">
+          <strong>Callout:</strong> Use this treatment for conclusions, risks, evidence notes, or decision prompts.
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Deck Slide Templates</h2>
+      <div class="slide-grid">
+        <article class="slide dark">
+          <div>
+            <div class="eyebrow">Cover</div>
+            <h3>Briefing Title</h3>
+            <p>Short subtitle for audience and occasion.</p>
+          </div>
+          <div class="slide-footer"><span>Plain</span><span>01</span></div>
+        </article>
+        <article class="slide">
+          <div>
+            <div class="eyebrow">Summary</div>
+            <h3>Three Key Points</h3>
+            <div class="deck-card-row">
+              <div class="deck-card">Point one</div>
+              <div class="deck-card">Point two</div>
+              <div class="deck-card">Point three</div>
+            </div>
+          </div>
+          <div class="slide-footer"><span>Plain</span><span>02</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

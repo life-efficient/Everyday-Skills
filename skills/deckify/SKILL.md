@@ -80,6 +80,8 @@ Check in this order:
    - scan for prohibited redraws, stale company-specific strings in generic
      layouts, broken asset paths, missing page numbers, and missing footer
      chrome
+   - preview the selected brand styleguide when deck slide templates or chrome
+     are being changed
    - render or preview the deck when the local toolchain supports it
 7. Report:
    - state the selected brand and deck recipe
@@ -135,6 +137,8 @@ organization-specific deck recipes.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
   the user explicitly asks to publish them.
+- Do not change deck chrome or slide-template primitives without also updating
+  the brand preview's deck slide template section when a preview exists.
 
 ## Output
 
