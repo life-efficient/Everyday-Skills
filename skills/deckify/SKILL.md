@@ -82,6 +82,9 @@ should be designed.
      body text is a failure unless the template is intentionally a dense table
    - check that the slide contains the correct content from the slide-content
      markdown
+   - report the result of each review check before moving to iteration or
+     marking the slide complete, including template match, spacing/overlap,
+     brand fit, font sizing, and content completeness
 7. Iterate when needed:
    - revise template choice, content density, typography, spacing, or
      primitives when the visual review fails
