@@ -22,6 +22,20 @@ Deckify does not create brand packs. If the brand pack is missing or
 insufficient, pause and route that work to `$update-brand` or the user's
 preferred brand-ingestion workflow.
 
+## Presentation Execution Dependency
+
+Use `$presentations:Presentations` for PowerPoint execution mechanics: workspace
+setup, `@oai/artifact-tool` usage, template-following helpers, slide rendering,
+montage/contact-sheet creation, overflow validation, and final PPTX citation
+conventions.
+
+`@oai/artifact-tool` can help use a PPTX template by importing the template or
+starter deck, duplicating/copying slides, editing inherited shapes/text/images,
+adding allowed content elements, rendering slide previews, inspecting layouts,
+and exporting a final PPTX. It does not replace visual judgment: agents must
+still select templates visually, preserve template geometry, review rendered
+slides, and iterate when the output drifts from the selected template.
+
 ## Inputs
 
 Use the user's supplied files and existing project artifacts in this order:
@@ -33,7 +47,7 @@ Use the user's supplied files and existing project artifacts in this order:
 4. The relevant brand folder, if present.
 
 If slide content has not been prepared, create it first. Following the
-`presentations:Presentations` workspace convention, generated intermediate prose
+`$presentations:Presentations` workspace convention, generated intermediate prose
 artifacts should be `.txt` files. The slide-content `.txt` file may use
 markdown-like headings and bullets for structure, but it must contain only
 content: everything that will be mentioned on each slide, including numbers,
