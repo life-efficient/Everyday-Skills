@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -45,12 +46,19 @@ TYPESET_STYLES = {
     "link",
 }
 
+TYPESET_FIELDS = {
+    "fontFamily",
+    "fontWeight",
+    "fontSize",
+    "lineHeight",
+    "appliesTo",
+}
+
 
 class PreviewParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.sections: set[str] = set()
-        self.typeset_styles: set[str] = set()
         self.controls: dict[str, int] = {
             "button": 0,
             "input": 0,
@@ -65,9 +73,6 @@ class PreviewParser(HTMLParser):
         section = attr_map.get("data-brand-section")
         if section:
             self.sections.add(section)
-        typeset_style = attr_map.get("data-type-style")
-        if typeset_style:
-            self.typeset_styles.add(typeset_style)
         if tag in self.controls:
             self.controls[tag] += 1
         if attr_map.get("aria-label"):
@@ -91,16 +96,50 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
     parser.feed(text)
 
     failures: list[str] = []
+    brand_json = brand_dir / "brand.json"
+    if brand_json.exists():
+        try:
+            brand_data = json.loads(brand_json.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            failures.append(f"{brand_dir}: invalid brand.json: {error}")
+            brand_data = {}
+        typography_ref = (
+            brand_data.get("style_sources", {}).get("typography")
+            or brand_data.get("components", {}).get("typography")
+        )
+        if typography_ref != "components/typography.json":
+            failures.append(f"{brand_dir}: brand.json should reference components/typography.json")
+    else:
+        failures.append(f"{brand_dir}: missing brand.json")
+
+    typography = brand_dir / "components" / "typography.json"
+    if not typography.exists():
+        failures.append(f"{brand_dir}: missing components/typography.json source file")
+    else:
+        try:
+            typography_data = json.loads(typography.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            failures.append(f"{brand_dir}: invalid components/typography.json: {error}")
+            typography_data = {}
+        roles = typography_data.get("roles", {})
+        missing_typeset = sorted(TYPESET_STYLES - set(roles))
+        if missing_typeset:
+            failures.append(f"{brand_dir}: incomplete typography source, missing roles: {', '.join(missing_typeset)}")
+        for role in sorted(TYPESET_STYLES & set(roles)):
+            role_data = roles.get(role)
+            if not isinstance(role_data, dict):
+                failures.append(f"{brand_dir}: typography role {role} should be an object")
+                continue
+            missing_fields = sorted(field for field in TYPESET_FIELDS if not role_data.get(field))
+            if missing_fields:
+                failures.append(f"{brand_dir}: typography role {role} missing fields: {', '.join(missing_fields)}")
+
     missing_core = sorted(CORE_SECTIONS - parser.sections)
     if missing_core:
         failures.append(f"{brand_dir}: missing core preview sections: {', '.join(missing_core)}")
 
     if not (parser.sections & ARTIFACT_SECTIONS):
         failures.append(f"{brand_dir}: missing at least one artifact preview section: {', '.join(sorted(ARTIFACT_SECTIONS))}")
-
-    missing_typeset = sorted(TYPESET_STYLES - parser.typeset_styles)
-    if missing_typeset:
-        failures.append(f"{brand_dir}: incomplete typeset preview, missing: {', '.join(missing_typeset)}")
 
     if parser.controls["button"] < 4:
         failures.append(f"{brand_dir}: preview should include multiple button states")

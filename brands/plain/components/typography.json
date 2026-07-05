@@ -1,0 +1,84 @@
+{
+  "roles": {
+    "display": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 850,
+      "fontSize": "52px",
+      "lineHeight": "1",
+      "letterSpacing": "0",
+      "appliesTo": "Hero titles, opening report titles, and large deck cover headings."
+    },
+    "h1": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 800,
+      "fontSize": "44px",
+      "lineHeight": "1.05",
+      "letterSpacing": "0",
+      "appliesTo": "Top-level page, report, and slide headings."
+    },
+    "h2": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 800,
+      "fontSize": "24px",
+      "lineHeight": "1.2",
+      "letterSpacing": "0",
+      "appliesTo": "Major sections and grouped component headings."
+    },
+    "h3": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 750,
+      "fontSize": "16px",
+      "lineHeight": "1.25",
+      "letterSpacing": "0",
+      "appliesTo": "Card titles, subsection titles, and compact slide labels."
+    },
+    "lead": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "18px",
+      "lineHeight": "1.55",
+      "letterSpacing": "0",
+      "appliesTo": "Introductory paragraphs and executive summary leads."
+    },
+    "body": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 400,
+      "fontSize": "14px",
+      "lineHeight": "1.55",
+      "letterSpacing": "0",
+      "appliesTo": "Default paragraph, table, and report body copy."
+    },
+    "caption": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 500,
+      "fontSize": "12px",
+      "lineHeight": "1.45",
+      "letterSpacing": "0",
+      "appliesTo": "Image captions, chart notes, and slide thumbnail labels."
+    },
+    "meta": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 500,
+      "fontSize": "12px",
+      "lineHeight": "1.45",
+      "letterSpacing": "0",
+      "appliesTo": "Metadata, timestamps, secondary labels, and muted helper text."
+    },
+    "small": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 500,
+      "fontSize": "11px",
+      "lineHeight": "1.35",
+      "letterSpacing": "0",
+      "appliesTo": "Dense supporting text, minor labels, and compact annotations."
+    },
+    "link": {
+      "fontFamily": "Inter, Arial, sans-serif",
+      "fontWeight": 800,
+      "fontSize": "14px",
+      "lineHeight": "1.45",
+      "letterSpacing": "0",
+      "appliesTo": "Inline text links and linked actions."
+    }
+  }
+}

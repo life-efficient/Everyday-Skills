@@ -126,6 +126,9 @@ Every brand pack should define these fields or explicitly mark them unknown:
   },
   "chrome": {},
   "components": {},
+  "style_sources": {
+    "typography": "components/typography.json"
+  },
   "templates": {
     "pptx": {
       "template_id": {
@@ -165,6 +168,7 @@ brands/<brand-id>/
   assets/
     reference/
   components/
+    typography.json
     react/
       README.md
     html/
@@ -342,6 +346,9 @@ update or use.
    - store extracted reusable assets under `assets/` with clear filenames
    - store source/reference renders separately from generated template renders
 4. Add components:
+   - create `components/typography.json` as the source of truth for type roles
+     before building the preview; include font family, weight, size, line
+     height, letter spacing, and where each role should be applied
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
    - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
@@ -361,8 +368,10 @@ update or use.
     controls, forms, labels, selects, data rows, modals, media cards, and any
     relevant artifact targets such as report blocks, video overlays, and deck
     slide templates
-  - mark the typeset specimens with `data-type-style` values for `display`,
-    `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`, `small`, and `link`
+  - render typeset specimens from `components/typography.json` rather than
+    defining font names, weights, sizes, and usage rules only in preview markup;
+    include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`,
+    `small`, and `link`
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
   - ensure the preview can be served and hot reloaded by the lightweight

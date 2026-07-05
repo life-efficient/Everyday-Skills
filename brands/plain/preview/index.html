@@ -48,20 +48,10 @@
       font-size: 16px;
       margin-bottom: 8px;
     }
-    .type-display {
-      color: var(--text-heading);
-      font-family: var(--font-display);
-      font-size: 52px;
-      font-weight: 850;
-      line-height: 1;
-      margin: 0;
-    }
-    .type-link {
-      color: var(--brand-accent);
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    .typeset-specimens { display: grid; gap: 12px; }
+    .type-specimen { display: grid; gap: 3px; }
+    .type-specimen .meta { margin: 0; }
+    .type-link { color: var(--brand-accent); text-decoration: underline; text-underline-offset: 3px; }
     .lead {
       color: var(--text-muted);
       font-size: 18px;
@@ -451,17 +441,7 @@
 
     <section data-brand-section="typeset">
       <h2>Typeset</h2>
-      <div class="brand-card brand-typeset">
-        <p class="type-display" data-type-style="display">Display Title</p>
-        <h1 data-type-style="h1">Heading one</h1>
-        <h2 data-type-style="h2">Heading two</h2>
-        <h3 data-type-style="h3">Heading three</h3>
-        <p class="lead" data-type-style="lead">Lead text introduces a section with a slightly larger size and relaxed line height.</p>
-        <p data-type-style="body">Body text should be calm, readable, and suitable for long-form PDF reports as well as compact deck captions.</p>
-        <p class="meta" data-type-style="caption">Caption text supports images, charts, and slide thumbnails.</p>
-        <p class="meta" data-type-style="meta">Metadata uses muted text with enough contrast to stay legible.</p>
-        <small data-type-style="small">Small text remains readable for timestamps, labels, and compact notes.</small>
-        <p><a class="type-link" data-type-style="link" href="#">Text link</a></p>
+      <div class="brand-card brand-typeset typeset-specimens" id="typesetSpecimens">
       </div>
     </section>
 
@@ -670,6 +650,50 @@
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closeLightbox();
       });
+    })();
+    (() => {
+      const examples = {
+        display: "Display Title",
+        h1: "Heading one",
+        h2: "Heading two",
+        h3: "Heading three",
+        lead: "Lead text introduces a section with a slightly larger size and relaxed line height.",
+        body: "Body text should be calm, readable, and suitable for long-form PDF reports as well as compact deck captions.",
+        caption: "Caption text supports images, charts, and slide thumbnails.",
+        meta: "Metadata uses muted text with enough contrast to stay legible.",
+        small: "Small text remains readable for timestamps, labels, and compact notes.",
+        link: "Text link"
+      };
+      const order = ["display", "h1", "h2", "h3", "lead", "body", "caption", "meta", "small", "link"];
+      const target = document.getElementById("typesetSpecimens");
+      if (!target) return;
+      fetch("../components/typography.json")
+        .then((response) => response.json())
+        .then((data) => {
+          for (const role of order) {
+            const token = data.roles && data.roles[role];
+            if (!token) continue;
+            const item = document.createElement("div");
+            item.className = "type-specimen";
+            item.dataset.typeStyle = role;
+            const sample = role === "link" ? document.createElement("a") : document.createElement("div");
+            if (role === "link") {
+              sample.href = "#";
+              sample.className = "type-link";
+            }
+            sample.textContent = examples[role] || role;
+            sample.style.fontFamily = token.fontFamily;
+            sample.style.fontWeight = token.fontWeight;
+            sample.style.fontSize = token.fontSize;
+            sample.style.lineHeight = token.lineHeight;
+            sample.style.letterSpacing = token.letterSpacing || "0";
+            const meta = document.createElement("p");
+            meta.className = "meta";
+            meta.textContent = `${role} - ${token.appliesTo}`;
+            item.append(sample, meta);
+            target.appendChild(item);
+          }
+        });
     })();
   </script>
 </body>

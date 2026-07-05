@@ -76,7 +76,8 @@
     "react": "components/react/README.md",
     "pptx": "components/pptx/slide-templates.md",
     "pdf": "components/pdf/report.css",
-    "video": "components/video/overlays.md"
+    "video": "components/video/overlays.md",
+    "typography": "components/typography.json"
   },
   "preview": {
     "entry": "preview/index.html",
@@ -89,5 +90,8 @@
   ],
   "unknowns": [
     "No official logo, lockup, imagery, or bespoke typography is defined."
-  ]
+  ],
+  "style_sources": {
+    "typography": "components/typography.json"
+  }
 }
