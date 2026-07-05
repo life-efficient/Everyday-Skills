@@ -53,7 +53,9 @@ Extract brand evidence from the best available reference source:
 - Website: inspect live pages or local app routes for tokens, typography,
   components, imagery, spacing, state styles, and tone.
 - PPTX or slide bundle: extract logos, backgrounds, screenshots, colors,
-  typography, layout chrome, page structure, and repeated patterns.
+  typography, layout chrome, page structure, and repeated patterns. When
+  reusable slide templates are in scope, route the deck-template work through
+  `$extract-deck-templates`.
 - PDF or image assets: sample colors, capture logo/lockup usage, and record
   uncertainty when typography or spacing cannot be reliably inferred.
 - Existing app styleguide: read the implementation and preserve reusable
@@ -202,6 +204,13 @@ template deck. Each template should have its own metadata describing name,
 purpose, evidence/source slides, best-use cases, editable regions, required
 assets, known constraints, and review notes.
 
+Use `$extract-deck-templates` for the detailed PPTX extraction pass:
+identifying distinct template patterns, removing duplicate layouts, separating
+reusable elements from source-specific elements, replacing deck-specific copy
+with neutral sample content, creating one editable PPTX per template, rendering
+each template, visually reviewing fidelity, and iterating until the templates
+are good enough to use as deck-generation starting points.
+
 When extracting visuals from a PPTX, keep two separate sets when possible:
 
 - reference renders: literal renders of the source slides, stored only as
@@ -287,6 +296,9 @@ update or use.
    - browse websites when the user asks to extract from a live site
    - for PPTX/PDF/image sources, extract assets and sample only what can be
      justified from the source
+   - for PPTX sources with reusable slide templates, invoke
+     `$extract-deck-templates` and consume its generated template folders,
+     metadata, renders, and review notes
 3. Populate brand data:
    - fill `brand.json` required fields
    - map extracted evidence into tokens, assets, chrome, primitives,

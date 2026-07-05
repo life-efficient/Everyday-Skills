@@ -1,0 +1,134 @@
+---
+name: extract-deck-templates
+description: Extract faithful reusable PPTX slide templates from a reference deck. Use when a PPTX is provided as evidence for a brand pack or deck system and you need to identify distinct template patterns, remove source-specific content, create one editable PPTX per template with metadata, render previews, and iterate through visual review.
+---
+
+# Extract Deck Templates
+
+Use this skill when a reference PPTX should become a reusable deck-template
+library. The goal is not to reproduce the deck and not to create rigid
+variable-only forms. The goal is to extract faithful editable starting points
+that future deck generation can copy, adapt, and visually correct.
+
+## Output Contract
+
+Create one folder per reusable template:
+
+```text
+components/pptx/templates/<template-id>/
+  template.pptx
+  metadata.json
+  render.png
+```
+
+`template.pptx` should contain a single editable slide. It should preserve the
+reference pattern's proven geometry, colors, typography, chrome, and visual
+treatments as closely as the local toolchain permits.
+
+`metadata.json` should include:
+
+```json
+{
+  "id": "template-id",
+  "name": "Human Name",
+  "kind": "pptx-slide-template",
+  "template": "template.pptx",
+  "render": "render.png",
+  "source_evidence": [],
+  "best_for": [],
+  "editable_regions": [],
+  "reusable_elements": [],
+  "source_specific_elements_removed": [],
+  "generation_guidance": "",
+  "fidelity_status": "draft-needs-reference-review",
+  "review_notes": []
+}
+```
+
+Use stable functional names such as `cover-title`, `section-intro`,
+`contents-list`, `kpi-summary`, `two-column-comparison`, `timeline`, or
+`closing`.
+
+## Workflow
+
+1. Render and inspect the source deck:
+   - render all slides to images
+   - extract embedded assets and inspect slide XML where useful
+   - keep literal source renders as reference evidence, not as reusable
+     templates
+2. Identify distinct template patterns:
+   - group slides by layout, chrome, visual structure, and purpose
+   - avoid duplicate templates for repeated subsection intros, repeated content
+     pages, or the same layout with different text
+   - keep variants only when the visual system or usage differs meaningfully
+3. Classify slide elements:
+   - reusable: backgrounds, rules, logo placement, text styles, card systems,
+     dividers, label treatments, image frames, charts, icons, and structural
+     layout
+   - source-specific: client logos, project names, report titles, people,
+     dates, bespoke screenshots, one-off images, page content, confidential
+     claims, and deck-specific numbering
+   - do not add chrome that is absent in the source; for example, do not invent
+     a footer if the reference deck does not use footers
+4. Replace source content with neutral editable content:
+   - use natural sample copy, not only variables, so the slide can be visually
+     reviewed
+   - examples: `Deck Title Goes Here`, `Short Supporting Subtitle`, `Content
+     Item 1`, `Second Agenda Item`, `Another Third Agenda Item`, `Key Message
+     Goes Here`, `Supporting body copy goes here`
+   - placeholders are allowed for data-bound regions, but do not make the
+     whole template a fixed variable-substitution surface
+5. Create the template:
+   - create one editable one-slide PPTX per distinct template
+   - preserve source geometry, colors, font choices, spacing, and layering
+   - use extracted assets instead of redrawing marks or patterns when possible
+   - write metadata describing usage, evidence, editable regions, reusable
+     elements, removed source-specific elements, and constraints
+6. Render and visually review:
+   - render each generated `template.pptx` to `render.png`
+   - compare against the source render for color, font, layout, chrome,
+     spacing, alignment, hierarchy, and missing/extra elements
+   - check for poor alignment, incorrect fonts or colors, unwanted additions,
+     missing source treatments, overflow, and blurry assets
+7. Iterate:
+   - fix visible failures and render again
+   - keep iterating until the template looks like a faithful reusable starting
+     point
+   - if fidelity remains limited by tooling or missing assets, record the
+     limitation in `metadata.json` and `lessons.md`
+
+## Visual Review Checklist
+
+- Distinct template: this pattern is not a duplicate of another extracted
+  template.
+- Reusable vs specific: project/client-specific content has been removed or
+  replaced, while brand-owned reusable elements remain.
+- Neutral content: text is generic and reviewable, not copied from the source.
+- Fidelity: colors, fonts, layout, spacing, alignment, and visual hierarchy
+  match the reference as closely as possible.
+- Chrome: headers, footers, page numbers, logos, and watermarks match the
+  source; nothing new has been invented.
+- Editability: important content regions are editable in PPTX and not flattened
+  into a screenshot unless there is a documented reason.
+- Render quality: preview image is a literal render of the generated PPTX.
+
+## Integration
+
+When this skill is used inside `$update-brand`, write extracted templates into
+the brand pack under `components/pptx/templates/`, add template paths to
+`brand.json`, and show the generated template renders in the brand preview.
+
+When this skill is used inside `$deckify`, treat the templates as starting
+points. Copy the closest template, edit it creatively for the target message,
+render the result, visually review it, and correct design failures before
+finalizing the deck.
+
+## Guardrails
+
+- Do not extract every slide as a template; extract distinct reusable patterns.
+- Do not keep source report titles, project names, client logos, or bespoke
+  images inside reusable templates.
+- Do not invent brand chrome that the source does not show.
+- Do not rely on HTML recreations as PPTX template previews.
+- Do not call a template faithful until a rendered PPTX has been compared
+  against the reference slide.

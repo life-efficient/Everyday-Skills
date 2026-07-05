@@ -191,3 +191,6 @@ For implementation work, report:
 Use `$update-brand` first when the requested deck depends on a brand pack that
 does not exist yet, needs assets extracted from a reference source, or requires
 reusable React/HTML/video styleguide primitives before generation.
+
+Use `$extract-deck-templates` when the deck work depends on turning a reference
+PPTX into distinct faithful editable starting templates before generation.
