@@ -20,7 +20,7 @@ Produce or update these artifacts in the target brand pack:
   browser computed styles
 - `brand.json` tokens and source refs mapped from evidence
 - `components/typography.json` with exact observed font families, sizes, weights,
-  line heights, tracking, and usage
+  line heights, tracking, colors, transforms, and usage
 - `components/html/brand-components.css` that loads or bundles the proven fonts
   when they are not system fonts
 - `components/primitives.md` with source evidence and mistakes to avoid
@@ -65,6 +65,9 @@ actually rendered.
    - Record the rendered `font-family`, `font-size`, `font-weight`,
      `line-height`, `letter-spacing`, color, background, border, radius,
      shadow, dimensions, and class names.
+   - For typography roles, capture foreground color as a first-class role
+     attribute. Do not assume all type specimens can inherit the preview card's
+     body color.
    - Do not treat a font as captured because the CSS name appears in a token.
      Verify that the font is loaded or bundled in the preview.
 4. Extract assets:
@@ -106,6 +109,10 @@ actually rendered.
   name alone is not enough.
 - **Computed-style check:** source computed styles exist for every typography
   role and every primitive family represented in the preview.
+- **Typeset color check:** every typography role represented in
+  `components/typography.json` has an evidence-backed foreground color, and the
+  preview applies that role color so display, headings, body, captions, meta,
+  and links do not collapse into one muted color.
 - **Asset check:** logo/lockup/mark status is explicit: extracted asset,
   source-derived text lockup, or unknown. Do not silently leave assets empty.
 - **Color check:** top observed colors and alpha surfaces are represented in

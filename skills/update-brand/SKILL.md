@@ -606,7 +606,8 @@ update or use.
 4. Add components:
    - create `components/typography.json` as the source of truth for type roles
      before building the preview; include font family, weight, size, line
-     height, letter spacing, and where each role should be applied
+     height, letter spacing, foreground color, transforms, and where each role
+     should be applied
    - create `components/chips.json` as the source of truth for chip/badge
      variants; include neutral, success, warning, info, error, and disabled
      variants, each with a `typographyRole`, colors, border, radius, padding,
@@ -643,6 +644,9 @@ update or use.
      defining font names, weights, sizes, and usage rules only in preview
      markup; include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`,
      `meta`, `small`, and `link`
+   - apply typography role colors in the preview; do not let every type
+     specimen inherit a muted card body color when the source uses black
+     display/headings, softer body text, and lighter meta labels
    - render chip specimens from `components/chips.json` and apply their
      referenced typography role from `components/typography.json`; do not define
      all chip variants as the same visual style in preview-only markup, and do
@@ -681,6 +685,8 @@ update or use.
      are visually compared against the reference renders for color, type,
      layout, chrome, and spacing fidelity
    - colors used by components appear in the token map
+   - typography role colors are present, evidence-backed, and visible in the
+     typeset preview
    - run the Primitive Visual Review Checklist, including a generic-default
      scan for unrelated web UI patterns and invented shape language
    - brand-owned primitive styling and data render without missing CSS/assets

@@ -208,7 +208,9 @@
         fontWeight: token.fontWeight,
         fontSize: token.fontSize,
         lineHeight: token.lineHeight,
-        letterSpacing: token.letterSpacing || "0"
+        letterSpacing: token.letterSpacing || "0",
+        color: token.color,
+        textTransform: token.textTransform
       });
       target.append(el("div", { className: "type-specimen", "data-type-style": role }, [
         sample,

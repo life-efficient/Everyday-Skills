@@ -42,6 +42,7 @@ TYPESET_FIELDS = {
     "fontWeight",
     "fontSize",
     "lineHeight",
+    "color",
     "appliesTo",
 }
 

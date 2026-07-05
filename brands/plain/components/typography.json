@@ -6,7 +6,8 @@
       "fontSize": "52px",
       "lineHeight": "1",
       "letterSpacing": "0",
-      "appliesTo": "Hero titles, opening report titles, and large deck cover headings."
+      "appliesTo": "Hero titles, opening report titles, and large deck cover headings.",
+      "color": "#111827"
     },
     "h1": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -14,7 +15,8 @@
       "fontSize": "44px",
       "lineHeight": "1.05",
       "letterSpacing": "0",
-      "appliesTo": "Top-level page, report, and slide headings."
+      "appliesTo": "Top-level page, report, and slide headings.",
+      "color": "#111827"
     },
     "h2": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -22,7 +24,8 @@
       "fontSize": "24px",
       "lineHeight": "1.2",
       "letterSpacing": "0",
-      "appliesTo": "Major sections and grouped component headings."
+      "appliesTo": "Major sections and grouped component headings.",
+      "color": "#111827"
     },
     "h3": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -30,7 +33,8 @@
       "fontSize": "16px",
       "lineHeight": "1.25",
       "letterSpacing": "0",
-      "appliesTo": "Card titles, subsection titles, and compact slide labels."
+      "appliesTo": "Card titles, subsection titles, and compact slide labels.",
+      "color": "#111827"
     },
     "lead": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -38,7 +42,8 @@
       "fontSize": "18px",
       "lineHeight": "1.55",
       "letterSpacing": "0",
-      "appliesTo": "Introductory paragraphs and executive summary leads."
+      "appliesTo": "Introductory paragraphs and executive summary leads.",
+      "color": "#334155"
     },
     "body": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -46,7 +51,8 @@
       "fontSize": "14px",
       "lineHeight": "1.55",
       "letterSpacing": "0",
-      "appliesTo": "Default paragraph, table, and report body copy."
+      "appliesTo": "Default paragraph, table, and report body copy.",
+      "color": "#1F2937"
     },
     "caption": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -54,7 +60,8 @@
       "fontSize": "12px",
       "lineHeight": "1.45",
       "letterSpacing": "0",
-      "appliesTo": "Image captions, chart notes, and slide thumbnail labels."
+      "appliesTo": "Image captions, chart notes, and slide thumbnail labels.",
+      "color": "#64748B"
     },
     "meta": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -62,7 +69,8 @@
       "fontSize": "12px",
       "lineHeight": "1.45",
       "letterSpacing": "0",
-      "appliesTo": "Metadata, timestamps, secondary labels, and muted helper text."
+      "appliesTo": "Metadata, timestamps, secondary labels, and muted helper text.",
+      "color": "#64748B"
     },
     "small": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -70,7 +78,8 @@
       "fontSize": "11px",
       "lineHeight": "1.35",
       "letterSpacing": "0",
-      "appliesTo": "Dense supporting text, minor labels, and compact annotations."
+      "appliesTo": "Dense supporting text, minor labels, and compact annotations.",
+      "color": "#64748B"
     },
     "link": {
       "fontFamily": "Inter, Arial, sans-serif",
@@ -78,7 +87,8 @@
       "fontSize": "14px",
       "lineHeight": "1.45",
       "letterSpacing": "0",
-      "appliesTo": "Inline text links and linked actions."
+      "appliesTo": "Inline text links and linked actions.",
+      "color": "#2563EB"
     }
   }
 }
