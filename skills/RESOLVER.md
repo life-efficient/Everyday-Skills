@@ -13,3 +13,4 @@
 | Test one Codex skill for structure, anti-patterns, and task fitness | `skills/skill-testing/SKILL.md` |
 | Audit all skills in this repo before release | `skills/skillpack-check/SKILL.md` |
 | Refresh, prune, or enrich a local project task list against repo evidence | `skills/refresh-local-tasks/SKILL.md` |
+| Create or update a reusable brand pack from websites, decks, PDFs, images, or styleguides | `skills/update-brand/SKILL.md` |

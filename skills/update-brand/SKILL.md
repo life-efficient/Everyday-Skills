@@ -1,0 +1,204 @@
+---
+name: update-brand
+description: Create or update reusable brand packs from reference websites, slide decks, PDFs, images, or existing app styleguides. Use when extracting brand guidelines, adding brand assets, defining design tokens, or building reusable React/HTML styleguide primitives for reports, presentations, apps, and video graphics.
+---
+
+# Update Brand
+
+Use this skill to create or refresh a brand pack that other artifact-generation
+skills can consume. The output should be a reusable brand system, not a one-off
+slide theme.
+
+## Contract
+
+A complete brand pack can include:
+
+1. Brand identity:
+   - brand name, aliases, tone notes, approved short descriptions
+   - logo files, lockups, marks, cover imagery, icons, and media assets
+   - asset usage rules, minimum sizes, clear space, and prohibited redraws
+2. Design tokens:
+   - role-based colors: Brand, Neutral, Text, Surface, Semantic
+   - typography: font families, scale, weights, line heights, tracking rules
+   - spacing, radii, borders, shadows, motion timings, and media treatments
+3. Chrome rules:
+   - headers, footers, page numbers, watermarks, lockup placement
+   - cover, divider, content, closing, lower-third, and overlay treatments
+4. Component primitives:
+   - cards, chips/badges, typography blocks, buttons, icon buttons, lists,
+     stats/KPIs, tables, timeline items, callouts, media cards, and captions
+   - React components when the target stack supports React
+   - static HTML/CSS equivalents when the renderer is slide/PDF/video oriented
+   - video-safe variants for lower thirds, title cards, overlays, labels,
+     captions, and motion graphics
+5. Validation:
+   - required-field checks
+   - asset-path checks
+   - contrast and readability checks where feasible
+   - scans for hardcoded stale company names in generic components
+
+## Source Extraction
+
+Extract brand evidence from the best available reference source:
+
+- Website: inspect live pages or local app routes for tokens, typography,
+  components, imagery, spacing, state styles, and tone.
+- PPTX or slide bundle: extract logos, backgrounds, screenshots, colors,
+  typography, layout chrome, page structure, and repeated patterns.
+- PDF or image assets: sample colors, capture logo/lockup usage, and record
+  uncertainty when typography or spacing cannot be reliably inferred.
+- Existing app styleguide: read the implementation and preserve reusable
+  primitives, state coverage, accessibility behavior, and token taxonomy.
+- Existing brand pack: update the minimum changed fields and avoid replacing
+  proven assets or tokens without evidence.
+
+When sources conflict, preserve evidence in notes and prefer official brand
+guidelines over rendered marketing pages, rendered app pages over screenshots,
+and vector/source assets over raster approximations.
+
+## Required Fields
+
+Every brand pack should define these fields or explicitly mark them unknown:
+
+```json
+{
+  "id": "brand-id",
+  "name": "Brand Name",
+  "source_refs": [],
+  "tokens": {
+    "color": {
+      "brand": {},
+      "neutral": {},
+      "text": {},
+      "surface": {},
+      "semantic": {}
+    },
+    "typography": {},
+    "spacing": {},
+    "radii": {},
+    "shadow": {},
+    "motion": {}
+  },
+  "assets": {
+    "logo": {},
+    "lockup": {},
+    "mark": {},
+    "cover": {},
+    "icons": {},
+    "imagery": {}
+  },
+  "chrome": {},
+  "components": {},
+  "guardrails": [],
+  "unknowns": []
+}
+```
+
+Use `unknowns` instead of guessing when a source does not prove a field.
+
+## Component Library Output
+
+Brand packs can ship component primitives for multiple render targets:
+
+```text
+brands/<brand-id>/
+  brand.json
+  rules.md
+  lessons.md
+  assets/
+  components/
+    react/
+      Card.tsx
+      Chip.tsx
+      Typeset.tsx
+      Stat.tsx
+      Callout.tsx
+      LowerThird.tsx
+    html/
+      brand-components.css
+      card.html
+      chip.html
+      typeset.html
+      stat.html
+      lower-third.html
+    video/
+      overlays.md
+      motion-tokens.json
+```
+
+Choose the component target from the destination:
+
+- Use React/TSX when the consuming project is a React app, Remotion video, or
+  another React-based renderer.
+- Use HTML/CSS when the consuming project is static slides, PDF generation,
+  browser-rendered decks, or a non-React document pipeline.
+- Include both when the brand pack is intended to serve presentations and video
+  graphics.
+
+Component primitives should be brand-owned but product-neutral. They should
+show reusable surfaces and states, not one feature's data model.
+
+## Workflow
+
+1. Locate the brand destination:
+   - find an existing `brands/<brand-id>/` folder when updating
+   - create one only when the user asked to add a brand or no pack exists
+   - keep generated previews and exports outside the source brand pack
+2. Inspect sources:
+   - read local files directly when provided
+   - browse websites when the user asks to extract from a live site
+   - for PPTX/PDF/image sources, extract assets and sample only what can be
+     justified from the source
+3. Populate brand data:
+   - fill `brand.json` required fields
+   - add `rules.md` for usage rules and `lessons.md` for mistakes to avoid
+   - store source assets under `assets/` with clear filenames
+4. Add components:
+   - create React and/or HTML primitives for cards, chips, typeset blocks,
+     stats, callouts, media cards, and video overlays as requested or implied
+   - keep shared token values centralized rather than duplicating hex values
+     throughout every component
+5. Validate:
+   - required fields exist or are listed in `unknowns`
+   - asset paths resolve
+   - generic components do not contain stale company-specific sample content
+   - colors used by components appear in the token map
+   - React components typecheck/build when a React project exists
+   - HTML primitives render without missing CSS when previewed
+6. Report:
+   - sources inspected
+   - brand fields populated
+   - assets added or changed
+   - component targets created
+   - validation performed
+   - unknowns needing human approval
+
+## Guardrails
+
+- Do not invent official colors, typography, logos, or lockups when the source
+  does not prove them.
+- Do not redraw logos or marks if source assets exist or can be extracted.
+- Do not put product-specific workflow examples inside reusable brand
+  components.
+- Do not leave a brand pack with only colors and no asset/chrome guidance when
+  the source includes logos, cover treatments, or repeated layouts.
+- Do not create React components for a static-only pipeline unless there is a
+  clear future need; HTML/CSS may be the better portable target.
+- Do not create HTML-only primitives for a React or Remotion pipeline when TSX
+  components would be directly reusable.
+- Do not mix multiple companies into one brand pack. Use separate
+  `brands/<brand-id>/` folders and let consuming skills choose between them.
+- Do not overwrite an existing brand pack without preserving previous rules,
+  lessons, and assets that remain valid.
+
+## Output
+
+Report:
+
+- brand pack path
+- reference sources used
+- fields populated and fields still unknown
+- assets added or updated
+- component targets produced: React, HTML/CSS, video, or a combination
+- validation checks and results
+- any decisions requiring brand-owner review

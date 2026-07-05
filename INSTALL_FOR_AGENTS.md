@@ -20,6 +20,7 @@ ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
 ln -sfn "$repo_root/skills/skill-testing" "$skills_dir/skill-testing"
 ln -sfn "$repo_root/skills/skillpack-check" "$skills_dir/skillpack-check"
 ln -sfn "$repo_root/skills/refresh-local-tasks" "$skills_dir/refresh-local-tasks"
+ln -sfn "$repo_root/skills/update-brand" "$skills_dir/update-brand"
 ```
 
 ## Verify

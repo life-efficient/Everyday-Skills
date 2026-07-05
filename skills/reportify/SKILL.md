@@ -137,3 +137,7 @@ For implementation work, report:
 - validation checks run
 - anything still requiring user review, especially brand approvals or missing
   official assets
+
+Use `$update-brand` first when the requested report or deck depends on a brand
+pack that does not exist yet, needs assets extracted from a reference source, or
+requires reusable React/HTML/video styleguide primitives before generation.

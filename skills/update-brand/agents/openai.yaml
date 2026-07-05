@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Brand"
+  short_description: "Create or refresh reusable brand packs and styleguide primitives."
+  default_prompt: "Use $update-brand to extract or update this brand pack from the provided references, add required assets and tokens, and create reusable React/HTML/video styleguide primitives."
