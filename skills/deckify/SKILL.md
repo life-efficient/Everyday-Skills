@@ -82,9 +82,10 @@ should be designed.
      body text is a failure unless the template is intentionally a dense table
    - check that the slide contains the correct content from the slide-content
      markdown
-   - report the result of each review check before moving to iteration or
-     marking the slide complete, including template match, spacing/overlap,
-     brand fit, font sizing, and content completeness
+   - after completing all review checks, report them together as one grouped
+     slide review block before moving to iteration or marking the slide
+     complete; include template match, spacing/overlap, brand fit, font sizing,
+     and content completeness
 7. Iterate when needed:
    - revise template choice, content density, typography, spacing, or
      primitives when the visual review fails
@@ -158,6 +159,8 @@ For each slide, record:
   The slide-content file should preserve enough detail to build useful slides.
 - Do not declare completion from file creation alone. Rendered visual review is
   required.
+- Do not start iteration from scattered review notes. Complete the review first,
+  report the checks together as one grouped block, then decide what to iterate.
 
 ## Output
 
