@@ -261,65 +261,41 @@ section {
   line-height: 1.65;
   margin-inline-start: 7px;
 }
-.data-table {
+.data-table-wrap {
   background: var(--canvas, #ffffff);
   border: 1px solid var(--border, #d8dee8);
   border-radius: var(--radius-md, 8px);
-  padding: 0;
+  overflow-x: auto;
 }
-.data-table::before {
-  background: var(--brand-primary, #1f2937);
-  content: "";
-  display: block;
-  height: 3px;
+.data-table {
+  border-collapse: collapse;
+  direction: ltr;
+  table-layout: fixed;
   width: 100%;
 }
-.data-row {
-  align-items: center;
-  border-bottom: 1px solid color-mix(in srgb, var(--border, #d8dee8) 70%, transparent);
-  direction: ltr;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: 58px 1fr auto;
-  min-height: 52px;
-  padding: 0 14px;
-}
-.data-row:nth-child(odd) {
-  background: color-mix(in srgb, var(--surface-soft, var(--surface-raised, #f1f5f9)) 58%, transparent);
-}
-.data-row .row-number {
-  color: var(--brand-accent, #2563eb);
-  direction: ltr;
-  font-family: var(--font-display, Arial, sans-serif);
-  font-size: 22px;
-  line-height: 1;
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid color-mix(in srgb, var(--border, #d8dee8) 72%, transparent);
+  padding: 11px 14px;
   text-align: left;
+  vertical-align: middle;
 }
-.data-row .row-main {
-  border-inline-start: 1px solid color-mix(in srgb, var(--brand-accent, #2563eb) 38%, transparent);
-  display: block;
-  padding: 0 14px;
-}
-.data-row .row-title {
-  color: var(--text-heading, #111827);
-  display: inline;
-  font-family: var(--font-heading, var(--font-display, Arial, sans-serif));
-  font-size: 14px;
-  line-height: 1.35;
-}
-.data-row .row-note {
+.data-table th {
+  background: color-mix(in srgb, var(--surface-soft, var(--surface-raised, #f1f5f9)) 58%, transparent);
   color: var(--text-muted, #64748b);
-  display: inline;
-  font-size: 11px;
-  line-height: 1.5;
-  margin-inline-start: 8px;
+  font: 700 11px/1.25 var(--font-body, Arial, sans-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.data-row .row-meta {
-  color: var(--brand-accent, #2563eb);
-  font-family: var(--font-heading, var(--font-display, Arial, sans-serif));
-  font-size: 11px;
-  line-height: 1.4;
-  min-width: 48px;
+.data-table td {
+  color: var(--text-heading, #111827);
+  font: 500 13px/1.45 var(--font-body, Arial, sans-serif);
+}
+.data-table td:not(:first-child) {
+  color: var(--text-muted, #64748b);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 .primitive-card {
   background: var(--surface-raised, #f1f5f9);

@@ -453,12 +453,179 @@ and video overlays.
 
 The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
-inline token values instead of large color blocks.
+token names instead of large color blocks or visible hex/RGB values.
 
 Do not choose or migrate preview infrastructure inside this skill. If the
 skillpack owner changes the shared preview renderer from static HTML to React
 or another stack, this skill should keep producing the same brand data and
 style inputs for that predefined renderer.
+
+## Preview Section Contracts
+
+Each shared preview section has its own extraction contract. Do not satisfy a
+section by dropping in generic UI that happens to use the brand colors.
+
+### Color
+
+Extraction guidance:
+
+- sample rendered CSS colors, alpha surfaces, borders, shadows, gradients, and
+  background media treatments from the source
+- group colors by role: Brand, Neutral, Text, Surface, and Semantic
+- rank by actual use and hierarchy, not by first-seen order
+
+Anti-patterns:
+
+- source-prefixed names such as `homepageBlue` or `websiteCta`
+- large decorative color blocks, visible hex/RGB strings, or palette panels
+  that dominate the preview
+- treating rare route-specific accents as primary brand colors
+
+Expected result:
+
+- `brand.json` contains role-based color tokens with source refs or notes
+- preview shows compact swatches and token names only
+
+### Typeset
+
+Extraction guidance:
+
+- capture computed styles for display, H1, H2, H3, lead, body, caption, meta,
+  small text, and links
+- record font family, weight, size, line height, letter spacing, foreground
+  color, transforms, and usage context
+- verify non-system fonts load in the preview
+
+Anti-patterns:
+
+- naming fonts without proving they are loaded
+- letting all specimens inherit the same muted preview-card color
+- using viewport-scaled type or negative tracking unless the source proves it
+
+Expected result:
+
+- `components/typography.json` defines every role, including color and usage
+- preview specimens visibly show the source hierarchy, such as black display
+  and headings, softer body copy, lighter meta, and distinct links
+
+### Brand Assets
+
+Extraction guidance:
+
+- collect original logo, lockup, mark, favicon, OpenGraph, media, and icon
+  assets when available
+- prefer SVG/vector or transparent source images over screenshots
+- record when a website uses live text as a wordmark instead of an official
+  logo asset
+
+Anti-patterns:
+
+- inventing marks or redrawing logos
+- using screenshots as official logo assets when source assets exist
+- presenting reference imagery as reusable brand assets without labeling it
+
+Expected result:
+
+- `brand.json.assets` records extracted assets and unknowns
+- preview shows only approved/source-derived assets with clear notes when an
+  asset is a text lockup or reference render
+
+### Chips
+
+Extraction guidance:
+
+- extract actual labels, badges, pills, status chips, and compact qualifiers
+  from source crops and computed styles
+- record fill, border, radius, padding, typography role, density, and state
+  differences
+
+Anti-patterns:
+
+- wrapping chips inside cards or explanatory containers unless the source does
+  that exact composition
+- inventing full semantic color systems from one neutral label
+- making chips look like buttons or form controls when the source uses labels
+
+Expected result:
+
+- `components/chips.json` defines neutral, success, warning, info, error, and
+  disabled variants with usage guidance
+- preview shows a simple row of chip specimens, not a card, toolbar, or UI
+  control strip
+
+### Lists
+
+Extraction guidance:
+
+- capture true list treatments: bullets, numbered lists, agenda lists,
+  editorial lists, and repeated text rhythms
+- note marker shape, indentation, spacing, type hierarchy, dividers, and
+  whether list items are inline or stacked
+
+Anti-patterns:
+
+- turning lists into data tables, boxed cards, accordions, or dashboards
+- adding icons, pills, row metadata, or controls unless the source proves them
+- using a list section to preview every structured content pattern
+
+Expected result:
+
+- `components/primitives.md` records list evidence and rules
+- preview list section shows actual bullet and numbered-list treatments with
+  neutral specimen copy
+
+### Data Rows
+
+Extraction guidance:
+
+- extract tabular data styling: header cells, column labels, row height,
+  column rhythm, borders/rules, zebra striping, numeric alignment, density, and
+  sheet-like container treatment
+- use source tables, comparison grids, metric tables, spreadsheet-like blocks,
+  or report tables as evidence
+- distinguish tabular data from app UI: forms, navigation rows, accordions,
+  dropdowns, settings rows, and interactive controls are not data-row evidence
+
+Anti-patterns:
+
+- rendering nested structured cards, settings rows, forms, dashboard widgets,
+  accordions, or chip-heavy app components in the data-row section
+- omitting column headings or making each row a nested title/note/meta block
+- adding controls, hover states, icons, or app chrome unless the source table
+  proves that exact treatment
+- using business-specific row content from the source in the preview
+
+Expected result:
+
+- `components/primitives.md` states the proven table/data-grid treatment or
+  marks it as inferred/unsupported
+- preview shows a sheet-looking table with column headings and inline cells;
+  each row is a single horizontal record, not a nested content component
+
+### Cards
+
+Extraction guidance:
+
+- crop and inspect source card/panel surfaces, media frames, callouts, stats,
+  and repeated containers
+- record radius, border, fill, shadow, glass/gradient layering, image treatment,
+  spacing, label hierarchy, and responsive behavior
+- implement complex card primitives as components when scalar JSON would lose
+  fidelity
+
+Anti-patterns:
+
+- generic SaaS cards with unrelated shadows, rounded corners, icon blocks, or
+  dashboard metrics
+- overusing cards for every preview section
+- encoding complex glass, masks, gradients, or layered media entirely as JSON
+
+Expected result:
+
+- `components/react/BrandPrimitives.tsx` or equivalent owns complex card logic
+  when needed, with a static preview adapter for the shared preview
+- preview cards/media are content-neutral but visibly traceable to the source
+  shape language
 
 ## Primitive Visual Review Checklist
 
@@ -481,9 +648,10 @@ right files and sections exist.
 - Composition: list rows, data rows, cards, stats, and callouts have deliberate
   alignment, spacing, and hierarchy at both thumbnail and full-size preview.
 - Primitive fit: list specimens remain true numbered/bullet list treatments,
-  not table-like row components; data rows remain compact structured rows. Do
-  not turn either section into over-boxed cards, forms, or chip-heavy UI unless
-  the source media proves that pattern.
+  not table-like row components; data rows show sheet-like tabular data with
+  column headings and inline cells. Do not turn either section into over-boxed
+  cards, forms, settings rows, or chip-heavy UI unless the source table proves
+  that exact pattern.
 - Chip fit: the chips section should literally show the chip/badge specimens
   spaced by the shared preview template. Do not wrap chips in a card,
   explanatory container, or connected strip unless the source evidence requires
@@ -665,10 +833,9 @@ update or use.
      proves those artifact-specific blocks
    - keep the purpose of each primitive section clear: the lists section should
      show actual numbered-list and bullet-list treatments, not a comprehensive
-     boxed row component or table; the data-row section should show compact
-     structured rows that reflect source table/list examples, with small inline
-     metadata rather than chip-style boxes unless the source explicitly uses
-     them
+     boxed row component or table; the data-row section should show a
+     sheet-looking table with column headings and inline row cells, not nested
+     row cards or app UI controls
    - show reusable brand primitives and generated editable templates, not
      source-specific artifact content
    - ensure the preview can be served and hot reloaded by the lightweight

@@ -54,6 +54,7 @@
       { number: "02", title: "Second row", note: "Compact metadata", meta: "Neutral" },
       { number: "03", title: "Third row", note: "Reusable row rhythm", meta: "Review" }
     ],
+    dataColumns: ["Item", "Detail", "Status"],
     cards: [
       { title: "Card Surface", body: "Reusable surface for report callouts, deck cards, and artifact panels.", className: "white-panel" },
       { stat: "42", title: "Stat Block", body: "Large numeric emphasis with short supporting text." },
@@ -278,16 +279,16 @@
 
   function renderDataRows(content, components) {
     if (components.renderDataRows) return section("data-rows", "Data Rows", components.renderDataRows({ content, helpers: componentHelpers() }));
-    return section("data-rows", "Data Rows", el("div", { className: "data-table" }, content.dataRows.map((row) =>
-      el("div", { className: "data-row" }, [
-        el("span", { className: "row-number" }, row.number),
-        el("span", { className: "row-main" }, [
-          el("strong", { className: "row-title" }, row.title),
-          row.note ? el("span", { className: "row-note" }, row.note) : null
-        ]),
-        el("span", { className: "row-meta" }, row.meta || "")
+    const columns = content.dataColumns || DEFAULT_CONTENT.dataColumns;
+    const rows = (content.dataRows || []).map((row) => row.cells || [row.title || row.number, row.note || "", row.meta || ""]);
+    return section("data-rows", "Data Rows", el("div", { className: "data-table-wrap" },
+      el("table", { className: "data-table" }, [
+        el("thead", {}, el("tr", {}, columns.map((column) => el("th", {}, column)))),
+        el("tbody", {}, rows.map((cells) =>
+          el("tr", {}, columns.map((_, index) => el("td", {}, cells[index] || "")))
+        ))
       ])
-    )));
+    ));
   }
 
   function renderCards(content, components) {

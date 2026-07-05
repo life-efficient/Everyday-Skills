@@ -102,6 +102,165 @@ actually rendered.
      assets, and chrome.
    - Fix any mismatch before reporting completion.
 
+## Section Extraction Contracts
+
+Use these contracts for the shared preview sections. The source website is
+evidence for visual systems, not proof that generic web UI belongs in the brand
+pack.
+
+### Color
+
+Extraction guidance:
+
+- collect computed foreground, background, border, alpha, shadow, and gradient
+  colors from the main brand-bearing routes
+- weight palette choices by route importance and visible hierarchy
+- map colors into Brand, Neutral, Text, Surface, and Semantic roles
+
+Anti-patterns:
+
+- sampling only screenshot pixels and missing CSS alpha surfaces
+- exposing hex/RGB values in the preview
+- promoting route-specific accents into primary brand colors without evidence
+
+Expected result:
+
+- `brand.json.tokens.color` contains role-based tokens and source refs
+- preview shows compact visual swatches and token names only
+
+### Typeset
+
+Extraction guidance:
+
+- capture computed styles for body, nav, wordmark, H1, H2, H3, lead
+  paragraphs, body paragraphs, captions, meta labels, links, and CTAs
+- record font family, size, weight, line height, letter spacing, color,
+  transform, and usage
+- verify `document.fonts` reports the intended fonts as loaded
+
+Anti-patterns:
+
+- assuming type color from the preview container
+- applying one muted color to all specimens
+- accepting font names from CSS without rendered browser evidence
+
+Expected result:
+
+- `components/typography.json` includes every role with evidence-backed color
+- preview typeset specimens visibly preserve hierarchy across headings, body,
+  captions, meta, and links
+
+### Brand Assets
+
+Extraction guidance:
+
+- download public SVG/PNG/WebP logos, favicons, OG images, media, and CSS
+  background images when permitted
+- inspect whether the site uses a live text wordmark rather than a logo file
+- record asset certainty and unknowns
+
+Anti-patterns:
+
+- inventing a symbol mark from a text wordmark
+- treating screenshots as official assets when source assets exist
+- hiding missing logos by leaving asset fields empty
+
+Expected result:
+
+- `brand.json.assets` distinguishes extracted assets, text lockups, reference
+  renders, and unknowns
+- preview shows only source-derived assets and notes uncertainty plainly
+
+### Chips
+
+Extraction guidance:
+
+- crop and inspect labels, badges, compact qualifiers, pills, status markers,
+  and numbered chips
+- record radius, padding, fill, border, typography role, density, and state
+  differences
+
+Anti-patterns:
+
+- inventing a colorful semantic badge system from a neutral site
+- rendering chips as buttons, tabs, or toolbar controls
+- wrapping chip specimens in a card unless the source does that exact thing
+
+Expected result:
+
+- `components/chips.json` defines variants with usage guidance
+- preview shows a direct row of content-neutral chip specimens
+
+### Lists
+
+Extraction guidance:
+
+- inspect true ordered and unordered lists, agenda sequences, editorial
+  bullets, and repeated text rhythms
+- record marker style, indentation, dividers, spacing, title/note hierarchy,
+  and density
+
+Anti-patterns:
+
+- using accordion rows, nav menus, tables, or card grids as list evidence
+- turning the list section into a boxed UI component
+- copying source business copy into the preview
+
+Expected result:
+
+- `components/primitives.md` records the list evidence and rules
+- preview shows actual bullet and numbered-list treatments with neutral text
+
+### Data Rows
+
+Extraction guidance:
+
+- inspect tabular data surfaces: tables, comparison grids, metric tables,
+  spreadsheet-like blocks, report tables, and simple data grids
+- record column headings, header styling, row height, column rhythm, borders,
+  rules, zebra striping, numeric alignment, density, and sheet-like container
+  treatment
+- treat forms, nav lists, accordions, dropdowns, settings rows, and interactive
+  app controls as separate UI evidence, not data-row evidence
+
+Anti-patterns:
+
+- rendering nested row cards, form rows, settings lists, dashboard widgets,
+  accordions, or chip-heavy app components in the data-row section
+- omitting column headings or making each row a nested title/note/meta block
+- adding controls, hover states, icons, or app chrome unless the source table
+  proves that exact treatment
+- using source-specific business details as row content
+
+Expected result:
+
+- `components/primitives.md` states the proven table/data-grid treatment or
+  marks it as inferred/unsupported
+- preview shows a sheet-looking table with column headings and inline cells;
+  each row is a single horizontal record, not a nested content component
+
+### Cards
+
+Extraction guidance:
+
+- crop and inspect cards, panels, callouts, stat blocks, media frames, and
+  repeated content containers
+- record fill, border, radius, shadow, glass, gradient, media treatment,
+  spacing, label hierarchy, and responsive composition
+- use real component source for complex cards or glass/media compositions
+
+Anti-patterns:
+
+- generic SaaS cards that only reuse the extracted colors
+- adding icon blocks, dashboard metrics, controls, or decorative chrome not
+  proven by the source
+- trying to represent complex layered cards entirely as structured JSON
+
+Expected result:
+
+- component files own complex card/media primitives when needed
+- preview cards are content-neutral and visually traceable to source evidence
+
 ## Required Checks
 
 - **Font check:** for every non-system font in `components/typography.json`,
