@@ -60,6 +60,10 @@ defaults:
 
 - Alignment drift: elements, baselines, bullets, row labels, and dividers do not
   line up with the selected template or with each other.
+- Broken surface edge alignment: related stacked surfaces, card groups, panels,
+  bands, and repeated content blocks use inconsistent outer edges or column
+  anchors, causing a central block to float inward/outward relative to the
+  panels above or below it.
 - Arabic or RTL misordering: rendered Arabic words, numbers, punctuation, or
   mixed Arabic/English labels appear reversed, split, or in an unnatural order.
 - Overlap, collision, clipping, and overflow: any text or shape covers another
@@ -93,6 +97,10 @@ Common workarounds:
 - For alignment drift, snap content to inherited template guides, repeated
   template edges, row baselines, and native content regions before adding new
   elements.
+- For broken surface edge alignment, choose a small set of vertical/horizontal
+  anchors and make related panels, card groups, and bands share those edges.
+  Do not accept a card grid that starts or ends at visibly different x/y anchors
+  from the major panels it is meant to align with.
 - For overlap or clipping, shorten or split content, choose a denser template,
   or create a master-thread content decision. Do not solve it by making text
   unreadable.
@@ -231,6 +239,9 @@ Slide <n> iteration <k> review
 - Brand fit: the slide follows the brand's actual template geometry,
   typography, surfaces, ornaments, spacing, and rhythm. Matching only colors
   and fonts is not enough.
+- Edge alignment: related card groups, panels, bands, dividers, and repeated
+  content surfaces share deliberate outer edges and column anchors unless the
+  selected template clearly uses an intentional staggered composition.
 - Component fit: when cards, data rows, chips, lists, or custom panels are
   created, they match the brand component context or preview captures,
   especially card shape language, typography hierarchy, and visible gutter
