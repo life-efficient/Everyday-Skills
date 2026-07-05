@@ -27,6 +27,9 @@ A complete brand pack can include:
 4. Component primitives:
    - cards, chips/badges, typography blocks, lists, data rows, stats/KPIs,
      tables, timeline items, callouts, media treatments, and captions
+   - every primitive must be visually derived from source evidence; do not
+     satisfy this requirement with generic component-library defaults that only
+     reuse the brand colors
    - HTML/CSS primitives as the portable default for previews, PDF/report
      rendering, browser-rendered decks, and cross-output inspection
    - PPTX-ready deck primitives when the final output is a presentation
@@ -91,6 +94,58 @@ Keep source-specific content only as evidence in `source_refs`, `lessons.md`,
 or separate reference renders. Do not expose it as a reusable primitive,
 template, or default preview unless the user explicitly asks to reproduce the
 source artifact.
+
+## Source-Derived Primitive Extraction
+
+Non-PPTX primitives must come from the same evidence-driven process as slide
+templates. A primitive is not acceptable just because it exists in the preview
+or passes a schema check. Cards, chips, lists, data rows, stats, tables,
+callouts, media frames, report blocks, and video overlays must each have a
+clear visual lineage back to the reference material.
+
+For each primitive family:
+
+1. Collect source evidence:
+   - capture cropped reference images for relevant examples, such as status
+     labels, agenda rows, card-like panels, statistic blocks, tables, dividers,
+     and callouts
+   - inspect source XML/CSS/PDF structure when available for exact fills,
+     borders, text styles, alignment, spacing, radii, and repeated geometry
+   - record where the evidence came from in `source_refs`, `lessons.md`, or the
+     component metadata
+2. Extract visual rules:
+   - identify the source's actual shape language: square vs rounded corners,
+     ruled vs filled panels, vertical vs horizontal separators, dense vs airy
+     spacing, image framing, and label treatments
+   - identify what the brand does not use, such as rounded cards, drop shadows,
+     button-like pills, heavy web form controls, or invented footers
+   - map colors and typography back to named tokens instead of hardcoding
+     unexplained values
+3. Build product-neutral examples:
+   - use neutral sample content that demonstrates the primitive without copying
+     project-specific titles, client names, people, confidential claims, or
+     bespoke report content
+   - make examples realistic enough for visual review; avoid placeholder-only
+     boxes that hide wrapping, alignment, or hierarchy failures
+   - keep web-app controls out of deck/report brand packs unless the source is
+     actually an app styleguide or the target deliverable needs those controls
+4. Render and compare:
+   - view the primitive in the brand preview next to or near source evidence
+     during development, then remove evidence from the public preview if it is
+     only meant for extraction review
+   - compare visual hierarchy, type, color, spacing, borders, radii, alignment,
+     and density against the source
+   - reject primitives that look like generic SaaS UI, starter-kit defaults, or
+     unrelated design systems even if they use correct brand colors
+5. Record decisions:
+   - note any primitive that is an inference rather than directly observed
+   - note known anti-patterns in `lessons.md`, especially corrections made
+     during review, so future updates do not regress
+
+Use source-derived HTML/CSS as a portable intermediate layer for previewing
+cards, chips, lists, tables, report blocks, and video-safe overlays. Use PPTX
+files as the source of truth for deck slide templates and rendered PPTX images
+for their previews.
 
 ## Required Fields
 
@@ -168,9 +223,11 @@ brands/<brand-id>/
   lessons.md
   assets/
     reference/
+    primitive-evidence/
   components/
     typography.json
     chips.json
+    primitives.md
     react/
       README.md
     html/
@@ -209,6 +266,14 @@ Choose the component target from the destination:
 
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
+
+When a brand pack includes source-derived primitives, add
+`components/primitives.md` or equivalent metadata that briefly records each
+primitive family, the source evidence used, visual rules extracted, allowed
+usage, and known mistakes to avoid. Store any extraction crops or comparison
+images under `assets/primitive-evidence/` or another clearly named evidence
+folder. These evidence files support review and future updates; they should not
+replace the source-derived reusable primitives themselves.
 
 When a PPTX is used as a reference source, treat the original slide content as
 evidence only. Build reusable PPTX template files as faithful editable starting
@@ -292,6 +357,80 @@ Prefer a static HTML preview when the brand pack must serve decks, reports, and
 videos. Add React previews only when the consuming project already has a React
 or Remotion toolchain.
 
+## Primitive Visual Review Checklist
+
+Run this checklist for every non-PPTX primitive family before calling a brand
+pack complete. This complements automated coverage checks; it is the quality
+gate that prevents generic-looking primitives from passing simply because the
+right files and sections exist.
+
+- Evidence: each primitive family has source evidence or is explicitly marked
+  as an inference with a reason.
+- Visual lineage: shapes, fills, borders, rules, separators, spacing, density,
+  and hierarchy look like the source material rather than a generic web UI kit.
+- Type: examples use `components/typography.json` roles, including the correct
+  font family, weight, size, line height, and intended usage.
+- Color: fills, strokes, labels, and text map to role-based tokens and avoid
+  unproven semantic colors.
+- Shape language: radii, shadows, outlines, panels, dividers, and image frames
+  match what the source actually uses; do not add rounded cards, soft shadows,
+  pill chips, or button-like treatments unless the source shows them.
+- Composition: list rows, data rows, cards, stats, and callouts have deliberate
+  alignment, spacing, and hierarchy at both thumbnail and full-size preview.
+- Content neutrality: sample copy is generic and reusable, while source project
+  names, report titles, client logos, dates, and confidential claims are absent.
+- Target fit: deck/report/video brand packs do not include web controls such as
+  buttons, toggles, form fields, or modals unless the target output actually
+  needs them.
+- Render quality: the preview loads without missing assets, text overflow,
+  incoherent overlap, or blurry extracted visuals.
+- Regression notes: any user-corrected visual mistake is added to `lessons.md`
+  as a future guardrail.
+
+When a primitive fails this checklist, fix the component source and preview,
+rerender, and review again. Do not treat `check-brand-preview.py` or similar
+schema checks as proof of visual quality; those checks only prove that the
+required brand surfaces are present and structurally usable.
+
+## Extraction Pipeline Helpers
+
+Prefer deterministic helpers for repeatable evidence gathering and review.
+When source material is a PPTX, PDF, website, app route, or image folder, use
+scripts where practical to produce review artifacts before hand-crafting
+primitives:
+
+1. Evidence extraction:
+   - render source pages/slides to images
+   - extract embedded assets, fonts, XML/CSS style data, media files, and color
+     samples when available
+   - save cropped evidence for labels, cards, lists, tables, stats, callouts,
+     dividers, media frames, and chrome
+2. Candidate rule synthesis:
+   - summarize repeated shape, spacing, border, typography, and color patterns
+   - detect signs that should influence primitives, such as square corners,
+     absence of shadows, repeated gold rules, dense table rows, or no footer
+   - write uncertain findings as hypotheses in notes instead of silently
+     treating them as brand rules
+3. Comparison sheet:
+   - render source crops and candidate primitives in a contact sheet or preview
+     section for side-by-side development review
+   - after review, keep source evidence in `assets/reference/` or another
+     evidence folder, not as reusable default preview content
+4. Generic-default scan:
+   - look for common unrelated defaults: rounded pills, Bootstrap-like badges,
+     Material-style shadows, form controls, generic blue links, stock cards,
+     default table styling, and placeholder lorem ipsum
+   - flag primitives that merely recolor a starter design without source
+     support
+5. Final preview pass:
+   - run automated checks for required files and sections
+   - inspect the preview visually at desktop and narrow widths
+   - record remaining limitations or inferences in `unknowns`, `lessons.md`, or
+     component metadata
+
+If no helper exists yet, perform these steps manually and keep notes clear
+enough that a future helper script can reproduce them.
+
 ## Brand Pack Location
 
 Use repo-local `./brands/` as the default working location for brand packs in a
@@ -327,6 +466,9 @@ update or use.
    - browse websites when the user asks to extract from a live site
    - for PPTX/PDF/image sources, extract assets and sample only what can be
      justified from the source
+   - collect primitive-specific evidence crops or notes for cards, chips,
+     lists, data rows, stats, tables, callouts, media frames, and overlays
+     before designing those primitives
    - extract logo, lockup, and mark assets from source files when present;
      prefer original SVG/EMF/vector media or transparent PNGs over screenshots,
      and record any uncertainty in `unknowns`
@@ -348,8 +490,13 @@ update or use.
      variants; include neutral, success, warning, info, error, and disabled
      variants, each with a `typographyRole`, colors, border, radius, padding,
      and usage guidance
+   - create `components/primitives.md` or equivalent metadata when source
+     evidence is used to derive cards, lists, data rows, stats, tables,
+     callouts, media frames, or overlays
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
-     media cards, and video overlays as the portable default
+     media cards, and video overlays as the portable default; derive their
+     shape language, hierarchy, density, borders, radii, and label treatments
+     from source evidence instead of from generic web component defaults
    - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
      template files when decks are in scope, preferably one file per template
      with metadata
@@ -372,6 +519,9 @@ update or use.
   - render chip specimens from `components/chips.json` and apply their
     referenced typography role from `components/typography.json`; do not define
     all chip variants as the same visual style in preview-only markup
+  - render source-derived examples for lists, cards, data rows, stats, callouts,
+    and media treatments; these should be product-neutral but visually traceable
+    to the reference source
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
   - ensure the preview can be served and hot reloaded by the lightweight
@@ -381,11 +531,15 @@ update or use.
    - asset paths resolve
    - extracted findings are represented in the schema rather than only in
      screenshots or prose
+   - primitive evidence and review notes exist for non-PPTX primitive families
+     that were derived from source material
    - generic components do not contain stale company-specific sample content
    - generated templates avoid copied source document text, are editable, and
      are visually compared against the reference renders for color, type,
      layout, chrome, and spacing fidelity
    - colors used by components appear in the token map
+   - run the Primitive Visual Review Checklist, including a generic-default
+     scan for unrelated web UI patterns and invented shape language
    - React components typecheck/build when a React project exists
    - HTML primitives render without missing CSS when previewed
    - styleguide preview loads with no missing local CSS/assets
