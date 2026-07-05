@@ -28,6 +28,43 @@ Separate the work into four layers:
    - how to choose a brand, collect inputs, copy patterns, fill content,
      validate output, and report residual risks
 
+## Hard Requirement: Template-Instance Deck Creation
+
+When a user supplies a PPTX reference deck, a brand pack contains PPTX
+templates, or the user asks to match a provided deck, the output deck must be
+created from actual PPTX template instances. Do not create slides from a blank
+canvas using only colors, fonts, CSS, screenshots, or descriptive metadata.
+
+For each slide:
+
+1. Pick the source/template slide visually:
+   - inspect rendered previews/contact sheets of the source deck or template
+     PPTX files
+   - choose the closest slide by visual structure, density, chrome, and content
+     job, not only by filename or `metadata.json`
+2. Create an instance:
+   - import the source/template PPTX
+   - duplicate or copy the selected slide as the starting point for the target
+     slide
+   - preserve inherited background, ornament, logo placement, page number,
+     title treatment, tabs, table bars, section dividers, image frames, and
+     native spacing unless the content explicitly requires adaptation
+3. Edit the copied instance:
+   - remove, blank, or replace source-specific text and data
+   - keep the template's visual frame and edit inside its intended content
+     regions
+   - add brand primitives only as extensions to the copied slide, not as a
+     substitute for the slide's native geometry
+4. Review the rendered result:
+   - compare the edited slide to the selected source/template render
+   - confirm it does not stray wildly from the selected template
+   - confirm it is tasteful, legible, useful, and on-brand
+   - fix visible drift before moving on
+
+If the toolchain cannot copy/duplicate/import the PPTX slide, stop and report
+that blocker with the closest viable fallback. Do not silently switch to a
+from-scratch reconstruction.
+
 ## Brand Selection
 
 Before generating or restructuring a deck, inspect the available brand packs.
@@ -88,6 +125,9 @@ Check in this order:
    - prefer one PPTX file per reusable slide template, with metadata describing
      purpose, source evidence, best-use cases, editable regions, constraints,
      and visual review notes
+   - for a real deck deliverable, maintain a slide-by-slide mapping ledger that
+     records the target slide, selected source/template slide, why it was
+     chosen visually, and what was edited
 5. Generate or restructure:
    - keep source files, brand packs, recipes, layout patterns, previews, and
      generated exports in separate folders
@@ -96,6 +136,12 @@ Check in this order:
    - for each new slide, choose the closest reusable template PPTX, copy it as
      the slide starting point, then edit the copied slide to fit the target
      content and narrative
+   - when a full source reference deck is supplied, prefer duplicating selected
+     slides from that source deck over recreating equivalent layouts from
+     scratch
+   - if source text remains visible after adding replacement content, blank or
+     delete text-bearing source objects on the copied slide before inserting
+     new copy; do not cover old content with sloppy masks that leave residue
    - when populating open regions, use the brand pack's typography roles,
      chip/badge definitions, card/list/table/data-row primitive notes, and
      layout tokens instead of inventing generic UI elements
@@ -119,6 +165,10 @@ Check in this order:
    - render or preview the deck when the local toolchain supports it
    - compare rendered output against the selected template/reference for color,
      font, layout, chrome, spacing, alignment, and overflow regressions
+   - inspect every rendered slide at contact-sheet level and inspect dense,
+     title, section-divider, and closing slides full-size
+   - verify every slide has useful content at the level expected by the source
+     material; do not over-compress source analysis into decorative summaries
    - correct visible design failures after render review before treating the
      deck as done
 7. Report:
@@ -164,6 +214,10 @@ organization-specific deck recipes.
 ## Guardrails
 
 - Do not hardcode one organization's brand into generic layout patterns.
+- Do not produce a deck that merely imitates a brand with colors and fonts when
+  source PPTX templates are available. Template-instance editing is required.
+- Do not choose templates solely from descriptions, CSS, or metadata. Rendered
+  template previews and visual fit must drive the selection.
 - Do not copy a reference deck's specific project content into reusable
   templates. Replace it with neutral editable sample content, placeholders, or
   empty regions unless the user explicitly asks to reproduce the source deck.
@@ -175,6 +229,8 @@ organization-specific deck recipes.
 - Do not invent, redraw, or approximate real logos and lockups when assets are
   present or should be requested.
 - Do not treat generated previews, thumbnails, or exports as source-of-truth.
+- Do not declare a slide done until the edited copy has been rendered and
+  reviewed against the source/template slide it came from.
 - Do not claim a template is modular until generic layouts are free of
   company-specific copy, asset names, and brand-only assumptions.
 - Do not skip validation when the source bundle already contains contradictory
@@ -199,6 +255,7 @@ For implementation work, report:
 
 - selected brand and why it was selected
 - selected deck recipe or new recipe created
+- template-instance mapping used, including selected source/template slides
 - files changed
 - validation checks run
 - anything still requiring user review, especially brand approvals or missing
