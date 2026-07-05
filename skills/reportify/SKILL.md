@@ -35,12 +35,22 @@ Reportify owns long-form report generation:
 
 ## Brand Selection
 
-Before producing the report, inspect available brand packs.
+Before producing the report, inspect available brand packs. Check in this
+order:
+
+1. A brand path explicitly supplied by the user.
+2. `BRAND_GUIDELINES_HOME`, if set.
+3. Repo-local `./brands/`.
+4. The public starter `brands/plain/`, if no real brand exists.
 
 - If the user specified a brand, use that brand.
-- If exactly one brand is available, use it by default and state that choice.
-- If multiple brands are available and the user did not specify one, ask which
-  brand to use before generating.
+- If exactly one real brand is available, use it by default and state that
+  choice.
+- If `plain` and exactly one real brand are available, use the real brand.
+- If multiple real brands are available and the user did not specify one, ask
+  which brand to use before generating.
+- If only `plain` is available, use it as a neutral fallback and state that the
+  report is not client-branded.
 - If no brand pack exists, create an unbranded draft only when the user wants
   content first; use `$update-brand` first when brand fidelity matters.
 
@@ -94,6 +104,9 @@ Use this shape for report systems or reusable report runs:
 ```text
 report-system/
   brands/
+    .gitignore
+    plain/
+      brand.json
     <brand-id>/
       brand.json
       assets/
@@ -129,6 +142,9 @@ deliverables in the designated outputs folder and keep scratch files separate.
 - Do not use private or confidential context outside the requested scope.
 - Do not claim PDF validation without opening, rendering, or otherwise checking
   the actual output.
+- Do not commit private project/client brand folders. Keep `brands/plain`
+  tracked as the starter and ignore other `brands/*` folders by default unless
+  the user explicitly asks to publish them.
 
 ## Output
 

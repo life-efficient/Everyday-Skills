@@ -1,0 +1,86 @@
+{
+  "id": "plain",
+  "name": "Plain",
+  "source_refs": [
+    "Everyday-Skills starter brand pack"
+  ],
+  "tokens": {
+    "color": {
+      "brand": {
+        "primary": "#1f2937",
+        "accent": "#2563eb"
+      },
+      "neutral": {
+        "canvas": "#ffffff",
+        "background": "#f8fafc",
+        "border": "#d8dee8"
+      },
+      "text": {
+        "heading": "#111827",
+        "body": "#1f2937",
+        "muted": "#64748b",
+        "inverse": "#ffffff"
+      },
+      "surface": {
+        "card": "#ffffff",
+        "raised": "#f1f5f9",
+        "rule": "#e2e8f0"
+      },
+      "semantic": {
+        "success": "#15803d",
+        "warning": "#b45309",
+        "info": "#2563eb",
+        "error": "#b91c1c"
+      }
+    },
+    "typography": {
+      "display": "Inter, Arial, sans-serif",
+      "body": "Inter, Arial, sans-serif",
+      "mono": "SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "40px"
+    },
+    "radii": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px"
+    },
+    "shadow": {
+      "card": "0 1px 3px rgba(15, 23, 42, 0.12)"
+    },
+    "motion": {
+      "fast": "120ms",
+      "base": "180ms"
+    }
+  },
+  "assets": {
+    "logo": {},
+    "lockup": {},
+    "mark": {},
+    "cover": {},
+    "icons": {},
+    "imagery": {}
+  },
+  "chrome": {
+    "footer": "Plain",
+    "page_number": "bottom-right",
+    "cover": "minimal"
+  },
+  "components": {
+    "html": "components/html/brand-components.css",
+    "react": "components/react/README.md",
+    "video": "components/video/overlays.md"
+  },
+  "guardrails": [
+    "Use only as a starter or fallback brand.",
+    "Replace with a private project brand pack before producing client-facing branded material."
+  ],
+  "unknowns": [
+    "No official logo, lockup, imagery, or bespoke typography is defined."
+  ]
+}

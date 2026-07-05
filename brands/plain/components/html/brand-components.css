@@ -1,0 +1,56 @@
+:root {
+  --brand-primary: #1f2937;
+  --brand-accent: #2563eb;
+  --canvas: #ffffff;
+  --background: #f8fafc;
+  --border: #d8dee8;
+  --text-heading: #111827;
+  --text-body: #1f2937;
+  --text-muted: #64748b;
+  --surface-card: #ffffff;
+  --surface-raised: #f1f5f9;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.12);
+  --font-display: Inter, Arial, sans-serif;
+  --font-body: Inter, Arial, sans-serif;
+}
+
+.brand-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  padding: 16px;
+}
+
+.brand-chip {
+  align-items: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--brand-primary);
+  display: inline-flex;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+  line-height: 1;
+  padding: 6px 10px;
+}
+
+.brand-typeset h1,
+.brand-typeset h2,
+.brand-typeset h3 {
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  margin: 0 0 8px;
+}
+
+.brand-typeset p {
+  color: var(--text-body);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}

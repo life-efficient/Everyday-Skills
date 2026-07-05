@@ -9,6 +9,17 @@ Install the Everyday Skills by following https://github.com/life-efficient/Every
 Reusable Codex skills for general agent workflows that are not specific to a
 single product or knowledge base.
 
+## Brand packs
+
+Deck and report workflows use repo-local `./brands/` by default. The public
+starter pack `brands/plain/` is tracked as a neutral reference shape; real
+project, client, or organization brand folders should normally remain untracked
+under `brands/<brand-id>/`.
+
+The tracked `brands/.gitignore` ignores all brand folders except `plain` so
+private logos, extracted assets, and proprietary styleguide components do not
+enter this public skills repo by accident.
+
 ## Included skills
 
 - `add-mcp`: Add a hosted MCP server to Codex using `~/.codex/config.toml`,

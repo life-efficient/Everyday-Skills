@@ -30,16 +30,25 @@ Separate the work into four layers:
 
 ## Brand Selection
 
-Before generating or restructuring a deck, inspect the available brand packs in
-the working folder, skill resources, or user-provided template bundle.
+Before generating or restructuring a deck, inspect the available brand packs.
+Check in this order:
+
+1. A brand path explicitly supplied by the user.
+2. `BRAND_GUIDELINES_HOME`, if set.
+3. Repo-local `./brands/`.
+4. The public starter `brands/plain/`, if no real brand exists.
 
 - If the user specified a brand, use that brand.
-- If exactly one brand is available, use it by default and state that choice.
-- If multiple brands are available and the user did not specify one, ask which
-  brand to use before generating.
-- If no brand pack exists, create a minimal proposed brand pack only when the
-  user asked for system design or scaffolding; do not invent official brand
-  assets for a real organization.
+- If exactly one real brand is available, use it by default and state that
+  choice.
+- If `plain` and exactly one real brand are available, use the real brand.
+- If multiple real brands are available and the user did not specify one, ask
+  which brand to use before generating.
+- If only `plain` is available, use it as a neutral fallback and state that the
+  deck is not client-branded.
+- If no brand pack exists, use `$update-brand` or create a `brands/plain`
+  starter only when the user asked for system design or scaffolding; do not
+  invent official brand assets for a real organization.
 
 ## Workflow
 
@@ -84,6 +93,9 @@ Use this shape when designing a reusable deck system:
 ```text
 deck-system/
   brands/
+    .gitignore
+    plain/
+      brand.json
     <brand-id>/
       brand.json
       assets/
@@ -120,6 +132,9 @@ organization-specific deck recipes.
 - Do not skip validation when the source bundle already contains contradictory
   instructions or stale pattern files.
 - Do not use this skill for long-form PDF reports; use `$reportify` for that.
+- Do not commit private project/client brand folders. Keep `brands/plain`
+  tracked as the starter and ignore other `brands/*` folders by default unless
+  the user explicitly asks to publish them.
 
 ## Output
 

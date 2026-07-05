@@ -138,11 +138,35 @@ Choose the component target from the destination:
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
 
+## Brand Pack Location
+
+Use repo-local `./brands/` as the default working location for brand packs in a
+project. This keeps the brand assets next to the reports, decks, videos, and
+apps that consume them.
+
+Use this tracking convention:
+
+- `brands/plain/` may be tracked as the public starter/reference brand.
+- Real project, client, or organization brands should normally be untracked.
+- Add a `brands/.gitignore` that ignores every brand folder except `plain`
+  unless the user explicitly asks to publish a brand pack.
+- If the user provides `BRAND_GUIDELINES_HOME` or a specific path, use that path
+  instead and state the override.
+
+When choosing a brand, treat `plain` as a fallback starter. If `plain` and
+exactly one real brand are present, use the real brand by default. If multiple
+real brands are present and the user did not specify one, ask which brand to
+update or use.
+
 ## Workflow
 
 1. Locate the brand destination:
+   - prefer an explicit user path, then `BRAND_GUIDELINES_HOME`, then
+     repo-local `./brands/`
    - find an existing `brands/<brand-id>/` folder when updating
-   - create one only when the user asked to add a brand or no pack exists
+   - create a new private brand folder under `./brands/<brand-id>/` when the
+     user asks to add a brand or no real brand pack exists
+   - copy or mirror the `plain` starter shape when bootstrapping a new brand
    - keep generated previews and exports outside the source brand pack
 2. Inspect sources:
    - read local files directly when provided
@@ -190,6 +214,9 @@ show reusable surfaces and states, not one feature's data model.
   `brands/<brand-id>/` folders and let consuming skills choose between them.
 - Do not overwrite an existing brand pack without preserving previous rules,
   lessons, and assets that remain valid.
+- Do not commit private brand packs, logos, client assets, extracted website
+  media, or proprietary styleguide components to a public skill repo. Track
+  only a neutral `plain` starter unless the user explicitly says otherwise.
 
 ## Output
 
