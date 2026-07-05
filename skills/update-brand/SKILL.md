@@ -257,8 +257,20 @@ The preview must show, at minimum:
 
 - color tokens
 - typography/typeset hierarchy
+- lists
 - chips/badges
 - cards, stats, callouts, and media surfaces
+- buttons, including primary/default, secondary, outline, destructive, ghost,
+  disabled, hover-ready, focus-ready, icon-only, icon+label, and small/medium/
+  large size examples
+- toggles/switches and segmented controls with visible selected/unselected
+  states and accessible state attributes
+- forms, labels, inputs, textareas, dropdown/select controls, placeholders,
+  disabled states, and invalid-ready treatment where relevant
+- data/table row treatments
+- modal/dialog treatments with visible backdrop, title/description, close or
+  cancel affordance, confirmation/destructive actions, and scroll-safe body
+  treatment when long content is shown
 - report/PDF page blocks
 - video overlay primitives when available
 - deck slide templates such as cover, divider, summary, content, KPI/stat, and
@@ -341,12 +353,15 @@ update or use.
    - keep shared token values centralized rather than duplicating hex values
      throughout every component
 5. Add or refresh the preview:
-   - create `preview/index.html` for the brand
-   - include sections for typeset, chips, cards, stats, report/PDF blocks,
-     video overlays, and deck slide templates
-   - show reusable brand primitives and generated editable templates, not
-     source-specific artifact content
-   - ensure the preview can be served by the lightweight static server helper
+  - create `preview/index.html` for the brand
+  - include machine-checkable `data-brand-section` sections for colors,
+    typeset, lists, chips, cards, toggles, buttons, icon buttons, segmented
+    controls, forms, labels, selects, data rows, modals, media cards, and any
+    relevant artifact targets such as report blocks, video overlays, and deck
+    slide templates
+  - show reusable brand primitives and generated editable templates, not
+    source-specific artifact content
+  - ensure the preview can be served by the lightweight static server helper
 6. Validate:
    - required fields exist or are listed in `unknowns`
    - asset paths resolve
@@ -360,6 +375,8 @@ update or use.
    - React components typecheck/build when a React project exists
    - HTML primitives render without missing CSS when previewed
    - styleguide preview loads with no missing local CSS/assets
+   - run `python3 scripts/check-brand-preview.py brands/<brand-id>` and fix
+     missing required preview sections before considering the brand update done
 7. Report:
    - sources inspected
    - brand fields populated

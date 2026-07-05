@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
 import sys
 
 
@@ -65,6 +66,15 @@ def main() -> int:
         for item in failures:
             print(f"FAIL: {item}", file=sys.stderr)
         return 1
+
+    preview_check = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check-brand-preview.py"), "brands/plain"],
+        cwd=ROOT,
+        check=False,
+        text=True,
+    )
+    if preview_check.returncode != 0:
+        return preview_check.returncode
 
     print(f"checked {len(skill_files)} skills")
     return 0

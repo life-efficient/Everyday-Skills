@@ -113,6 +113,150 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+    .list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .list li {
+      margin: 6px 0;
+    }
+    .button-row,
+    .control-row {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand-button,
+    .icon-button,
+    .segment-button {
+      align-items: center;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      font: 700 13px var(--font-body);
+      gap: 8px;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 12px;
+    }
+    .brand-button.primary { background: var(--brand-primary); color: var(--text-inverse); }
+    .brand-button.secondary { background: var(--surface-raised); border-color: var(--border); color: var(--text-heading); }
+    .brand-button.outline { background: var(--canvas); border-color: var(--brand-primary); color: var(--brand-primary); }
+    .brand-button.destructive { background: #b91c1c; color: #ffffff; }
+    .brand-button.ghost { background: transparent; color: var(--text-heading); }
+    .brand-button.sm { min-height: 30px; padding: 5px 10px; }
+    .brand-button.lg { min-height: 44px; padding: 10px 16px; }
+    .brand-button:hover,
+    .icon-button:hover,
+    .segment-button:hover { filter: brightness(0.96); }
+    .brand-button:focus,
+    .icon-button:focus,
+    .segment-button:focus,
+    input:focus,
+    textarea:focus,
+    select:focus { outline: 2px solid var(--brand-accent); outline-offset: 2px; }
+    .brand-button:disabled,
+    .icon-button:disabled,
+    input:disabled,
+    textarea:disabled,
+    select:disabled { cursor: not-allowed; opacity: 0.56; }
+    .icon-button {
+      background: var(--surface-raised);
+      border-color: var(--border);
+      color: var(--text-heading);
+      height: 36px;
+      padding: 0;
+      width: 36px;
+    }
+    .segmented-control {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      padding: 3px;
+    }
+    .segment-button {
+      background: transparent;
+      color: var(--text-muted);
+      min-height: 30px;
+    }
+    .segment-button[aria-pressed="true"] {
+      background: var(--canvas);
+      color: var(--text-heading);
+      box-shadow: var(--shadow-card);
+    }
+    .switch {
+      align-items: center;
+      background: var(--brand-primary);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      height: 24px;
+      padding: 3px;
+      width: 44px;
+    }
+    .switch::after {
+      background: #ffffff;
+      border-radius: 999px;
+      content: "";
+      height: 18px;
+      margin-left: auto;
+      width: 18px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    label,
+    .label {
+      color: var(--text-heading);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    input,
+    textarea,
+    select {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-body);
+      font: 14px var(--font-body);
+      min-height: 38px;
+      padding: 8px 10px;
+    }
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .data-row {
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr auto auto;
+      padding: 10px 0;
+    }
+    .dialog-preview {
+      background: rgba(15, 23, 42, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .dialog-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      margin: 0 auto;
+      max-width: 360px;
+      padding: 16px;
+    }
     .stat {
       font-family: var(--font-display);
       font-size: 34px;
@@ -255,7 +399,7 @@
       <p class="lead">A neutral starter brand pack for reports, decks, app surfaces, and video overlays.</p>
     </header>
 
-    <section>
+    <section data-brand-section="colors">
       <h2>Color Tokens</h2>
       <div class="palette-grid">
         <div class="palette-card">
@@ -291,7 +435,7 @@
       </div>
     </section>
 
-    <section>
+    <section data-brand-section="typeset">
       <h2>Typeset</h2>
       <div class="brand-card brand-typeset">
         <h1>Heading one</h1>
@@ -302,17 +446,119 @@
       </div>
     </section>
 
-    <section>
+    <section data-brand-section="chips">
       <h2>Chips</h2>
       <div class="chip-row">
         <span class="brand-chip">Neutral</span>
-        <span class="brand-chip">Status</span>
-        <span class="brand-chip">Evidence</span>
-        <span class="brand-chip">Next step</span>
+        <span class="brand-chip">Success</span>
+        <span class="brand-chip">Warning</span>
+        <span class="brand-chip">Info</span>
+        <span class="brand-chip">Error</span>
+        <span class="brand-chip" aria-disabled="true">Disabled</span>
       </div>
     </section>
 
-    <section>
+    <section data-brand-section="lists">
+      <h2>Lists</h2>
+      <div class="brand-card">
+        <ul class="list">
+          <li>Reusable list item with compact spacing.</li>
+          <li>Secondary item for report, deck, or app content.</li>
+          <li>Final item with neutral sample wording.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-brand-section="buttons">
+      <h2>Buttons</h2>
+      <div class="brand-card stack">
+        <div class="button-row">
+          <button class="brand-button primary">Primary</button>
+          <button class="brand-button secondary">Secondary</button>
+          <button class="brand-button outline">Outline</button>
+          <button class="brand-button destructive">Destructive</button>
+          <button class="brand-button ghost">Ghost</button>
+          <button class="brand-button primary" disabled>Disabled</button>
+        </div>
+        <div class="button-row">
+          <button class="brand-button primary sm">Small</button>
+          <button class="brand-button primary">Medium</button>
+          <button class="brand-button primary lg">Large</button>
+          <button class="brand-button outline">Hover ready</button>
+          <button class="brand-button secondary">Focus ready</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-brand-section="icon-buttons">
+      <h2>Icon Buttons</h2>
+      <div class="button-row">
+        <button class="icon-button" aria-label="Add item">+</button>
+        <button class="icon-button" aria-label="Download">↓</button>
+        <button class="icon-button" aria-label="Remove item" disabled>×</button>
+      </div>
+    </section>
+
+    <section data-brand-section="toggles">
+      <h2>Toggles</h2>
+      <div class="control-row">
+        <button class="switch" role="switch" aria-checked="true" aria-label="Enable setting"></button>
+        <button class="brand-button outline" aria-pressed="true">Selected</button>
+        <button class="brand-button outline" aria-pressed="false">Unselected</button>
+      </div>
+    </section>
+
+    <section data-brand-section="segmented-controls">
+      <h2>Segmented Controls</h2>
+      <div class="segmented-control">
+        <button class="segment-button" aria-pressed="true">Overview</button>
+        <button class="segment-button" aria-pressed="false">Detail</button>
+        <button class="segment-button" aria-pressed="false">Archive</button>
+      </div>
+    </section>
+
+    <section data-brand-section="forms">
+      <h2>Forms</h2>
+      <div class="grid">
+        <div class="field" data-brand-section="labels">
+          <label for="plain-name">Label</label>
+          <input id="plain-name" placeholder="Input placeholder">
+        </div>
+        <div class="field" data-brand-section="selects">
+          <label for="plain-select">Dropdown</label>
+          <select id="plain-select"><option>Select option</option><option>Second option</option></select>
+        </div>
+        <div class="field">
+          <label for="plain-disabled">Disabled</label>
+          <input id="plain-disabled" value="Disabled input" disabled>
+        </div>
+        <div class="field">
+          <label for="plain-textarea">Textarea</label>
+          <textarea id="plain-textarea" placeholder="Longer text input"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section data-brand-section="data-rows">
+      <h2>Data Rows</h2>
+      <div class="brand-card">
+        <div class="data-row"><strong>Row title</strong><span class="meta">Status</span><button class="brand-button secondary sm">Action</button></div>
+        <div class="data-row"><strong>Second row</strong><span class="meta">Neutral</span><button class="brand-button secondary sm">Action</button></div>
+      </div>
+    </section>
+
+    <section data-brand-section="modals">
+      <h2>Modals</h2>
+      <div class="dialog-preview">
+        <div class="dialog-box" role="dialog" aria-labelledby="plain-dialog-title" aria-describedby="plain-dialog-description">
+          <h3 id="plain-dialog-title">Dialog Title</h3>
+          <p class="meta" id="plain-dialog-description">Standard modal surface with visible backdrop, close affordance, and footer actions.</p>
+          <div class="button-row"><button class="brand-button secondary">Close</button><button class="brand-button destructive">Confirm</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-brand-section="cards">
       <h2>Cards And Stats</h2>
       <div class="grid">
         <article class="brand-card">
@@ -324,14 +570,14 @@
           <h3>Stat Block</h3>
           <p class="meta">Large numeric emphasis with short supporting text.</p>
         </article>
-        <article class="brand-card">
+        <article class="brand-card" data-brand-section="media-cards">
           <h3>Media Card</h3>
           <div style="height:86px;background:var(--surface-raised);border-radius:var(--radius-md);margin-top:10px;"></div>
         </article>
       </div>
     </section>
 
-    <section>
+    <section data-brand-section="report-blocks">
       <h2>PDF Report Template</h2>
       <article class="report-page brand-typeset">
         <div class="eyebrow">Report</div>
@@ -344,7 +590,15 @@
       </article>
     </section>
 
-    <section>
+    <section data-brand-section="video-overlays">
+      <h2>Video Overlays</h2>
+      <div class="brand-card">
+        <span class="brand-chip">Lower third</span>
+        <p class="meta">Reusable overlay label treatment for video and motion graphics.</p>
+      </div>
+    </section>
+
+    <section data-brand-section="deck-templates">
       <h2>Deck Slide Templates</h2>
       <div class="slide-grid">
         <article class="slide dark">
