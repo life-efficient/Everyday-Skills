@@ -82,6 +82,9 @@ Common workarounds:
   Prefer native RTL alignment and separate text boxes for mixed-language labels.
   If the rendering tool requires a word-order workaround, document the residual
   PowerPoint risk in the review log.
+- If Arabic words render in reverse order in `@oai/artifact-tool` previews,
+  alignment changes alone are not enough. Apply a deliberate render-specific
+  text-order workaround, rerender, and document the PowerPoint/source-text risk.
 - For alignment drift, snap content to inherited template guides, repeated
   template edges, row baselines, and native content regions before adding new
   elements.
@@ -121,6 +124,8 @@ Rendering anti-patterns:
   every review block.
 - Review without a path: reviewing a slide without recording the exact rendered
   PNG path in the grouped review block and review log.
+- Expected-state review: marking checks as pass from intended behavior rather
+  than what is visible in the rendered PNG.
 
 ## Required Starting Display
 
@@ -198,6 +203,13 @@ Slide <n> iteration <k> review
   surfaces. Do not place opaque cards, white boxes, table shells, or panels over
   existing template cards, panels, table canvases, list surfaces, or image
   frames.
+- Chrome and corners: inspect title, logo, footer/page marker, and all four
+  corners for visible placeholders, stale markers, clipping, or unwanted
+  inherited artifacts.
+- Visible stale text: fail any placeholder, source text, sample text, or
+  production note that appears in the rendered PNG. Inherited master/layout
+  strings found only in inspection metadata may be noted without failing if they
+  are not visible in the rendered slide.
 
 ## Guardrails
 
