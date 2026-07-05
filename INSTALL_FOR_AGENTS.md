@@ -16,6 +16,7 @@ ln -sfn "$repo_root/skills/extract-brand-from-website" "$skills_dir/extract-bran
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"
+ln -sfn "$repo_root/skills/perfect-slide" "$skills_dir/perfect-slide"
 ln -sfn "$repo_root/skills/reportify" "$skills_dir/reportify"
 ln -sfn "$repo_root/skills/roadmap-local-tasks" "$skills_dir/roadmap-local-tasks"
 ln -sfn "$repo_root/skills/skillify" "$skills_dir/skillify"
