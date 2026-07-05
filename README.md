@@ -13,6 +13,8 @@ single product or knowledge base.
 
 - `add-mcp`: Add a hosted MCP server to Codex using `~/.codex/config.toml`,
   authenticate it when needed, and verify the tools are callable.
+- `deckify`: Create branded briefing decks and reusable deck template systems
+  from modular brand packs, slide patterns, and deck recipes.
 - `dispatch`: Dispatch separable work across parallel Codex threads.
 - `fanout-local-tasks`: Fan out root-level local project TODO items into Codex
   threads with concise handoff prompts.
@@ -21,8 +23,8 @@ single product or knowledge base.
 - `local-whats-next`: Summarize root-level local project TODO items as a
   concise numbered what's-next snapshot split by inferred execution mode before
   optional fanout.
-- `reportify`: Create branded reports, briefing decks, and reusable report
-  template systems from modular brand packs, layout patterns, and recipes.
+- `reportify`: Create polished branded PDF reports from requested context,
+  source material, and brand assets.
 - `roadmap-local-tasks`: Ask focused roadmap questions to choose local project
   priorities, evidence-backed next TODOs, and next-step options.
 - `skillify`: Turn a repeated workflow into a concise, testable Codex skill.
@@ -45,6 +47,7 @@ skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 
 mkdir -p "$skills_dir"
 ln -sfn "$repo_root/skills/add-mcp" "$skills_dir/add-mcp"
+ln -sfn "$repo_root/skills/deckify" "$skills_dir/deckify"
 ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"

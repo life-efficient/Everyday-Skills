@@ -1,4 +1,4 @@
 interface:
   display_name: "Reportify"
-  short_description: "Create branded reports and briefing decks from modular brand packs."
-  default_prompt: "Use $reportify to create or restructure this report/deck system using modular brand packs, reusable layout patterns, recipes, and validation."
+  short_description: "Create branded PDF reports from context and source material."
+  default_prompt: "Use $reportify to turn the requested context, source material, and brand assets into a structured branded PDF report with validation."

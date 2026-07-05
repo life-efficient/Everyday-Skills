@@ -1,85 +1,95 @@
 ---
 name: reportify
-description: Create branded reports, briefing decks, and slide-based documents from modular brand packs, layout patterns, and report recipes. Use when a user asks to generate or restructure a report/deck template system, create a branded briefing, or turn source material into a polished company-branded artifact.
+description: Create polished branded PDF reports from requested context, source material, and brand assets. Use when a user asks to turn notes, research, data, meeting context, or source documents into a structured report, memo, white paper, or PDF deliverable.
 ---
 
 # Reportify
 
-Use this skill to produce a branded report or briefing artifact from reusable
-parts instead of treating one company's template as the whole system.
+Use this skill to produce a branded PDF report from the user's requested
+context and available brand assets. The goal is a readable, evidence-grounded
+report artifact, not a slide deck.
 
 ## Contract
 
-Separate the work into four layers:
+Reportify owns long-form report generation:
 
-1. Brand pack:
-   - logos, lockups, cover backgrounds, image assets
-   - color tokens, typography, spacing, and chrome rules
-   - brand-specific hard rules and known mistakes
-2. Layout system:
-   - generic slide/page patterns named by function, not by company
-   - shared primitives such as KPI strips, timelines, cards, tables, dividers,
-     footers, page numbers, and cover frames
-3. Recipe:
-   - the report or deck type, sequence, inputs, required sections, and checks
-   - examples: board update, partner briefing, onboarding deck, strategy report,
-     diligence report, workshop agenda
-4. Agent workflow:
-   - how to choose a brand, collect inputs, copy patterns, fill content,
-     validate output, and report residual risks
+1. Context intake:
+   - user prompt, requested audience, purpose, and decision context
+   - source documents, notes, meeting context, datasets, links, or local files
+   - required claims, exclusions, confidentiality boundaries, and review needs
+2. Report structure:
+   - title page or cover
+   - executive summary
+   - body sections with clear headings
+   - evidence, tables, figures, callouts, and appendices where useful
+   - conclusion, recommendations, next steps, or decision log when requested
+3. Brand application:
+   - selected brand pack, logo/lockup, typography, colors, report chrome, and
+     reusable report components
+   - PDF-safe layout primitives for cover, section headers, cards, tables,
+     callouts, stat blocks, captions, footers, and page numbers
+4. Output production:
+   - source report file, usually Markdown, HTML, DOCX, or another local format
+   - rendered PDF when the local toolchain supports it
+   - explicit validation of sources, formatting, page flow, and missing inputs
 
 ## Brand Selection
 
-Before generating or restructuring an artifact, inspect the available brand
-packs in the working folder, skill resources, or user-provided template bundle.
+Before producing the report, inspect available brand packs.
 
 - If the user specified a brand, use that brand.
 - If exactly one brand is available, use it by default and state that choice.
 - If multiple brands are available and the user did not specify one, ask which
   brand to use before generating.
-- If no brand pack exists, create a minimal proposed brand pack only when the
-  user asked for system design or scaffolding; do not invent official brand
-  assets for a real organization.
+- If no brand pack exists, create an unbranded draft only when the user wants
+  content first; use `$update-brand` first when brand fidelity matters.
 
 ## Workflow
 
-1. Inventory the source material:
-   - find existing brand assets, layout files, recipes, manifests, references,
-     previews, and generated outputs
-   - identify which files are source-of-truth and which are generated artifacts
-2. Choose the brand:
+1. Clarify the report job only as needed:
+   - audience
+   - purpose
+   - desired length or depth
+   - required format and deadline
+   - whether the output is draft, review-ready, or final PDF
+2. Gather context:
+   - read user-provided files and local sources
+   - use connected knowledge stores when the user asks for context from them
+   - browse only when current external facts, source pages, or live websites
+     are needed
+   - keep source notes or citations sufficient for review
+3. Choose the brand:
    - apply the Brand Selection rules above
-   - keep brand-specific wording, logos, and rules inside the chosen brand pack
-3. Choose or create the recipe:
-   - map the user's requested artifact to an existing recipe when possible
-   - create a new recipe when the requested structure is repeatable
-   - avoid creating a new skill for every recipe unless the workflow has
-     distinct inputs, checks, or tool behavior
-4. Pick layouts by purpose:
-   - use functional pattern names such as `executive-summary`, `kpi-strip`,
-     `commitments-table`, `timeline`, `initiative-card`, and `section-divider`
-   - copy proven patterns and edit content in place when precise geometry
-     matters
-5. Generate or restructure:
-   - keep source files, brand packs, recipes, layout patterns, previews, and
-     generated exports in separate folders
-   - replace hardcoded company names in generic layouts with brand tokens or
-     content fields
-   - leave real brand assets as linked files rather than redrawing marks
-6. Validate:
-   - check every required brand asset is present
-   - scan for prohibited redraws, stale company-specific strings in generic
-     layouts, broken asset paths, missing page numbers, and missing footer
-     chrome
-   - render or preview the output when the local toolchain supports it
-7. Report:
-   - state the selected brand and recipe
-   - list files created or changed
-   - name validation performed and any residual gaps
+   - if the brand is incomplete, either use `$update-brand` or record the
+     missing fields before proceeding
+4. Build the report outline:
+   - choose sections that match the user's decision need
+   - separate facts, analysis, recommendations, and open questions
+   - put the most important conclusion near the front
+5. Draft the report:
+   - write concise, structured prose
+   - use tables, callouts, figures, and appendices only when they improve scan
+     quality or evidence handling
+   - preserve exact names, dates, figures, URLs, and requested wording
+6. Apply layout and render:
+   - use brand tokens and report components rather than ad hoc styling
+   - render to PDF when possible
+   - keep source and rendered PDF together in the requested output location
+7. Validate:
+   - check that all required sections are present
+   - check that claims are traceable to provided or cited sources
+   - check that brand assets resolve
+   - inspect the PDF for obvious page breaks, orphan headings, clipped content,
+     missing images, unreadable tables, or contrast issues
+8. Report:
+   - state the source inputs used
+   - link the generated report/PDF
+   - name validation performed
+   - list missing information or items needing human review
 
 ## Suggested Folder Shape
 
-Use this shape when designing a reusable report/deck system:
+Use this shape for report systems or reusable report runs:
 
 ```text
 report-system/
@@ -88,56 +98,49 @@ report-system/
       brand.json
       assets/
       rules.md
-      lessons.md
-      chrome.css
-  layouts/
-    <format>/
-      primitives/
-      patterns/
-      validators/
+      report.css
+      components/
   recipes/
-    <artifact-type>/
+    <report-type>/
       recipe.md
-      manifest.template.json
-  outputs/
+      outline.md
+  reports/
+    <report-slug>/
+      sources/
+      report.md
+      report.html
+      report.pdf
 ```
 
-Skill wrappers can live outside the artifact system:
-
-```text
-skills/
-  reportify/
-    SKILL.md
-```
-
-Create brand-specific wrapper skills only when they add real routing value,
-for example a thin skill that always loads one organization's brand pack and
-organization-specific report recipes.
+For one-off report generation in a projectless thread, put user-facing
+deliverables in the designated outputs folder and keep scratch files separate.
 
 ## Guardrails
 
-- Do not hardcode one organization's brand into generic layout patterns.
-- Do not split every deck type into a separate skill by default; prefer recipes
-  until the workflow itself diverges.
-- Do not invent, redraw, or approximate real logos and lockups when assets are
-  present or should be requested.
-- Do not treat generated previews, thumbnails, or exports as source-of-truth.
-- Do not claim a template is modular until generic layouts are free of
-  company-specific copy, asset names, and brand-only assumptions.
-- Do not skip validation when the source bundle already contains contradictory
-  instructions or stale pattern files.
+- Do not use `reportify` for slide decks or presentation template systems; use
+  `$deckify`.
+- Do not invent citations, quotations, dates, figures, or source evidence.
+- Do not silently blur draft and final status. State whether the report is
+  review-ready, final, or blocked by missing inputs.
+- Do not over-brand a report by copying deck chrome that harms readability.
+  Reports need PDF-safe typography, page flow, margins, tables, and citations.
+- Do not bury the decision, recommendation, or conclusion after long background
+  sections unless the user explicitly asks for a reference report.
+- Do not use private or confidential context outside the requested scope.
+- Do not claim PDF validation without opening, rendering, or otherwise checking
+  the actual output.
 
 ## Output
 
-For implementation work, report:
+Report:
 
 - selected brand and why it was selected
-- selected recipe or new recipe created
-- files changed
+- source inputs used
+- report structure produced
+- files created, especially the PDF path
 - validation checks run
-- anything still requiring user review, especially brand approvals or missing
-  official assets
+- missing sources, uncertain claims, or items requiring human review
 
-Use `$update-brand` first when the requested report or deck depends on a brand
-pack that does not exist yet, needs assets extracted from a reference source, or
-requires reusable React/HTML/video styleguide primitives before generation.
+Use `$update-brand` first when the requested report depends on a brand pack that
+does not exist yet, needs assets extracted from a reference source, or requires
+reusable report/PDF styleguide primitives before generation.

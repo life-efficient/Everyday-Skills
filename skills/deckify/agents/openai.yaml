@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deckify"
+  short_description: "Create branded decks from modular brand packs and recipes."
+  default_prompt: "Use $deckify to create or restructure this deck system using modular brand packs, reusable slide patterns, deck recipes, and validation."
