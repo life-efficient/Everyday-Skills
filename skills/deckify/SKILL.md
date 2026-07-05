@@ -77,7 +77,8 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - record the slide list and content-file anchors in a short build ledger
    - define deck-run global anti-patterns, covering alignment, Arabic or RTL
      ordering, overlap, overflow, template-surface discipline, font sizing,
-     stale source text, and brand fidelity
+     stale source text, brand fidelity, and cards/panels touching without
+     visible gutter space
    - define content-specific per-slide anti-patterns for slides with risks that
      come from this deck's content, such as unusually dense data, heatmaps,
      mixed Arabic/English labels, charts, or comparison tables
@@ -196,6 +197,10 @@ pasted into the subagent prompt unchanged.
 - Do not place new opaque cards, white boxes, table shells, or panels over
   template-provided cards, panels, table canvases, list surfaces, or
   image/content frames.
+- Do not accept adjacent cards, panels, tiles, callouts, or grouped content
+  surfaces that visually touch or share an edge unless the selected template
+  intentionally defines a connected table or grid. Add visible gutters between
+  repeated surfaces during the slide review loop.
 - Do not let slide workers redesign the deck system. They work inside the
   selected template and brand constraints.
 - Do not over-compress analytical source material into decorative summaries.

@@ -64,6 +64,10 @@ defaults:
   mixed Arabic/English labels appear reversed, split, or in an unnatural order.
 - Overlap, collision, clipping, and overflow: any text or shape covers another
   element, exceeds its intended region, gets clipped, or crowds slide edges.
+- Touching cards or panels: adjacent cards, panels, tiles, callouts, table
+  shells, or grouped content surfaces visually touch or share an edge without a
+  deliberate template-defined connected grid/table treatment. Repeated content
+  surfaces need visible gutter space between them.
 - Tiny text or repeated shrink-to-fit: text becomes too small for a presentation
   slide because the worker kept shrinking instead of editing density.
 - Template-surface covering: new opaque cards, white panels, table shells, or
@@ -92,6 +96,10 @@ Common workarounds:
 - For overlap or clipping, shorten or split content, choose a denser template,
   or create a master-thread content decision. Do not solve it by making text
   unreadable.
+- For touching cards or panels, add a clear gutter, reduce panel width/height,
+  simplify content, or switch to a true table/grid template. Do not accept
+  accidental edge-to-edge contact as adequate spacing merely because objects do
+  not technically overlap.
 - For tables and row-based layouts, delete unused template rows and rules,
   preserve consistent row height, and align labels and data to the same visual
   anchors across the slide.
@@ -150,10 +158,10 @@ rounded SaaS panels, shadows, icon blocks, or dashboard-style surfaces merely
 because the colors match.
 
 For Batic and similar PPTX-derived brands, card fidelity means matching the
-preview's actual shape language: restrained fills, thin borders, gold/green
-accent placement, squared or lightly rounded corners, formal Arabic type
-hierarchy, and spacing density. If a generated card looks good but does not
-look like the brand preview's cards, brand fit fails.
+preview's actual shape language: restrained fills, brand-specific border and
+corner rules, gold/green accent placement, formal Arabic type hierarchy, and
+spacing density. If a generated card looks good but does not look like the
+brand preview's cards, brand fit fails.
 
 ## Required Starting Display
 
@@ -218,13 +226,15 @@ Slide <n> iteration <k> review
 - Template match: the rendered slide still looks like the selected starting
   template, not like a newly invented slide.
 - Spacing and overlap: no unintended overlaps, collisions, awkward wrapping,
-  clipped content, crowded edges, or floating leftovers.
+  clipped content, crowded edges, touching cards/panels without a deliberate
+  connected-table treatment, or floating leftovers.
 - Brand fit: the slide follows the brand's actual template geometry,
   typography, surfaces, ornaments, spacing, and rhythm. Matching only colors
   and fonts is not enough.
 - Component fit: when cards, data rows, chips, lists, or custom panels are
   created, they match the brand component context or preview captures,
-  especially card shape language and typography hierarchy.
+  especially card shape language, typography hierarchy, and visible gutter
+  spacing between adjacent surfaces.
 - Font sizing: body text is readable on a large slide. Tiny text is a failure
   unless the selected template is intentionally a dense table and the content
   genuinely requires that density.
