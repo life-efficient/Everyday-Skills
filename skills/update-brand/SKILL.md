@@ -183,6 +183,13 @@ The preview must show, at minimum:
 - click-to-enlarge inspection for deck slide templates, so a user can review a
   slide at near full-screen size without leaving the styleguide
 
+When deck templates are derived from an actual PPTX or generated PPTX output,
+show those templates as exported slide renders in the preview. Do not present
+hand-recreated HTML as the visual source of truth for a PPTX template, because
+responsive HTML can drift from PowerPoint geometry between thumbnail and
+fullscreen views. HTML primitives may still document reusable cards, chips,
+typeset, report blocks, and video overlays.
+
 The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
 inline token values instead of large color blocks.
@@ -234,6 +241,8 @@ update or use.
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
    - create PPTX-ready deck template notes/tokens when decks are in scope
+   - export representative slide renders for PPTX-derived templates and use
+     those renders in the preview's deck template section
    - create PDF-ready report CSS/blocks when reports are in scope
    - create React primitives only when a React app, Remotion video, or similar
      renderer is in scope

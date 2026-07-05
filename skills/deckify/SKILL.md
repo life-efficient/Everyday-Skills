@@ -79,6 +79,8 @@ Check in this order:
    - replace hardcoded company names in generic layouts with brand tokens or
      content fields
    - leave real brand assets as linked files rather than redrawing marks
+   - when template examples come from a real PPTX or generated PPTX, preview
+     them as exported slide renders rather than HTML recreations
 6. Validate:
    - check every required brand asset is present
    - scan for prohibited redraws, stale company-specific strings in generic
@@ -143,6 +145,10 @@ organization-specific deck recipes.
 - Do not treat React as the default deck format. Use React only for app or
   Remotion pipelines; use PPTX-oriented templates for final decks and HTML for
   previews.
+- Do not use hand-recreated HTML as the visual source of truth for a PPTX
+  template when a source PPTX or generated PPTX render exists. The preview
+  should show exported slide renders so thumbnail and fullscreen inspection do
+  not drift from PowerPoint geometry.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
   the user explicitly asks to publish them.
