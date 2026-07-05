@@ -26,22 +26,24 @@ preferred brand-ingestion workflow.
 
 Use the user's supplied files and existing project artifacts in this order:
 
-1. A comprehensive slide-content markdown file, if one already exists.
+1. A comprehensive slide-content `.txt` file, if one already exists.
 2. A storyboard, outline, analysis memo, source report, or data file that can be
-   converted into slide-content markdown.
+   converted into a slide-content `.txt` file.
 3. A PPTX template pack or reference PPTX approved by the user.
 4. The relevant brand folder, if present.
 
-If slide content has not been prepared, create it first. The slide-content file
-must be markdown only and must contain everything that will be mentioned on each
-slide, including numbers, labels, evidence, examples, caveats, and source notes.
-It must not describe layout, visual treatment, icons, colors, or how the slide
-should be designed.
+If slide content has not been prepared, create it first. Following the
+`presentations:Presentations` workspace convention, generated intermediate prose
+artifacts should be `.txt` files. The slide-content `.txt` file may use
+markdown-like headings and bullets for structure, but it must contain only
+content: everything that will be mentioned on each slide, including numbers,
+labels, evidence, examples, caveats, and source notes. It must not describe
+layout, visual treatment, icons, colors, or how the slide should be designed.
 
 ## Workflow
 
 1. Prepare the slide-content file:
-   - find an existing slide-content markdown file when available
+   - find an existing slide-content `.txt` file when available
    - if it does not exist, create one from the source material or delegate that
      work to the best content-analysis skill or agent
    - keep the file comprehensive enough that a slide worker can build one slide
@@ -53,7 +55,7 @@ should be designed.
    - decide the complete slide order before building individual slides
    - record the slide list and content-file anchors in a short build ledger
 3. Create one worker per slide when slides can be worked independently:
-   - give each worker only the relevant slide-content markdown section, the
+   - give each worker only the relevant slide-content `.txt` section, the
      template-pack path, brand-pack path, and output requirements
    - require each worker to build or revise just one slide
    - require each worker to report the template used, visual review result, and
@@ -81,7 +83,7 @@ should be designed.
    - check that font sizes are appropriate for a large presentation slide; tiny
      body text is a failure unless the template is intentionally a dense table
    - check that the slide contains the correct content from the slide-content
-     markdown
+     `.txt` file
    - after completing all review checks, report them together as one grouped
      slide review block before moving to iteration or marking the slide
      complete; include template match, spacing/overlap, brand fit, font sizing,
@@ -99,11 +101,11 @@ should be designed.
    - run available overflow/slide validation tools
    - fix failures before reporting completion
 
-## Slide-Content Markdown Format
+## Slide-Content Text Format
 
 Use this format or a close equivalent:
 
-```markdown
+```text
 # Deck Content
 
 ## Slide 1: <slide title>
@@ -125,7 +127,7 @@ Do not include:
 - <optional omissions or sensitivity limits>
 ```
 
-The slide-content file is a content contract. It is not a design brief.
+The slide-content `.txt` file is a content contract. It is not a design brief.
 
 ## Template Review Checklist
 
@@ -156,7 +158,8 @@ For each slide, record:
   Reduce content, choose a denser template, split the slide, or ask for a
   content decision.
 - Do not over-compress analytical source material into decorative summaries.
-  The slide-content file should preserve enough detail to build useful slides.
+  The slide-content `.txt` file should preserve enough detail to build useful
+  slides.
 - Do not declare completion from file creation alone. Rendered visual review is
   required.
 - Do not start iteration from scattered review notes. Complete the review first,
@@ -167,7 +170,7 @@ For each slide, record:
 Report only what helps the user approve the result:
 
 - final PPTX path
-- slide-content markdown path
+- slide-content `.txt` path
 - template mapping/review ledger path
 - rendered contact sheet path
 - validation checks run
