@@ -80,6 +80,33 @@ Common workarounds:
   template. If the selected template cannot hold the content without covering
   its own design, choose another template.
 
+## Rendering Path
+
+Use `$presentations:Presentations` and `@oai/artifact-tool` as the default
+rendering path for starting template previews, per-iteration slide previews,
+final slide previews, layout inspection, and overflow checks.
+
+Do not spend review-loop time trying to satisfy optional Python render helpers
+such as `pdf2image`. Do not repeatedly report that a Python render/test helper
+is missing when `@oai/artifact-tool` can render or inspect the slide. Mention an
+unavailable optional helper only once if it materially limits validation.
+
+Use Python-based `PPTX -> PDF -> image` rendering only as a fallback when the
+presentation tooling cannot produce a PNG or inspectable render. If fallback
+rendering is used, record the fallback once in the review log and continue the
+iteration loop.
+
+Rendering anti-patterns:
+
+- Final-only render: rendering only after the slide is finished. Every
+  iteration needs a current rendered PNG before review.
+- Dependency hunting: installing or debugging optional render dependencies
+  inside the slide loop when the presentation tooling already works.
+- Repeated helper-warning noise: restating the same missing helper warning in
+  every review block.
+- Review without a path: reviewing a slide without recording the exact rendered
+  PNG path in the grouped review block and review log.
+
 ## Required Starting Display
 
 Before adding content:
@@ -172,6 +199,8 @@ Slide <n> iteration <k> review
   slide state.
 - Do not let placeholder source text, evaluation warnings, or template sample
   text remain visible.
+- Do not treat missing optional render helpers as slide-quality issues when the
+  slide has already been rendered through `@oai/artifact-tool`.
 
 ## Report Back
 

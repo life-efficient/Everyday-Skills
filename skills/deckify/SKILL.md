@@ -40,6 +40,12 @@ Use `$perfect-slide` for each delegated slide worker's render-review-iterate
 loop. Deckify should orchestrate the deck; `$perfect-slide` should own the
 per-slide perfection loop.
 
+Rendering default: use `$presentations:Presentations` / `@oai/artifact-tool` for
+template previews, per-slide previews, final previews, layout inspection, and
+overflow checks. Do not ask slide workers to install, debug, or repeatedly
+report missing optional Python helpers such as `pdf2image` unless the
+presentation tooling cannot render the slide at all.
+
 ## Inputs
 
 Use the user's supplied files and existing project artifacts in this order:
@@ -89,6 +95,9 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
      editing
    - require each worker to display or link the current rendered slide state
      before each review
+   - require each worker to use `@oai/artifact-tool` as the default render path;
+     Python/PDF/image fallback rendering is allowed only when presentation
+     tooling cannot produce a usable preview
    - require each worker to append a grouped review block to
      `<slide output folder>/review-log.txt` after every iteration, including
      the current rendered PNG path, pass/fail checks, decision, and next action
@@ -216,6 +225,9 @@ For each slide, record:
 - Do not interrupt a slide worker just because it has not returned yet. Check
   the worker's `review-log.txt` to see whether it is converging, looping, or
   blocked.
+- Do not let optional rendering-helper failures become review-loop noise. If
+  `@oai/artifact-tool` can render and inspect the slide, missing Python helpers
+  are not relevant to slide quality and should not be repeated in every review.
 
 ## Output
 
