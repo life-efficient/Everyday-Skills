@@ -61,7 +61,23 @@ Use stable functional names such as `cover-title`, `section-intro`,
    - avoid duplicate templates for repeated subsection intros, repeated content
      pages, or the same layout with different text
    - keep variants only when the visual system or usage differs meaningfully
-3. Classify slide elements:
+   - produce an approved template-target list before creating templates; each
+     target should include template id, source slide numbers, purpose, and why
+     it is distinct
+3. Parallelize approved template extraction when there are multiple targets:
+   - after the distinct template-target list is decided, delegate each target
+     to a separate subagent when subagents are available
+   - give each subagent only its assigned template id, source slide render(s),
+     relevant extracted assets, output folder, and the review checklist
+   - each subagent should classify elements, replace source content, create the
+     one-slide PPTX, render it, visually review it, iterate, and write
+     `metadata.json`
+   - keep coordination centralized: the main agent owns the target list,
+     shared assets, naming, final manifest updates, and final cross-template
+     consistency review
+   - avoid parallel writes to the same file; each subagent writes only inside
+     `components/pptx/templates/<template-id>/`
+4. Classify slide elements:
    - reusable: backgrounds, rules, logo placement, text styles, card systems,
      dividers, label treatments, image frames, charts, icons, and structural
      layout
@@ -70,7 +86,7 @@ Use stable functional names such as `cover-title`, `section-intro`,
      claims, and deck-specific numbering
    - do not add chrome that is absent in the source; for example, do not invent
      a footer if the reference deck does not use footers
-4. Replace source content with neutral editable content:
+5. Replace source content with neutral editable content:
    - use natural sample copy, not only variables, so the slide can be visually
      reviewed
    - examples: `Deck Title Goes Here`, `Short Supporting Subtitle`, `Content
@@ -78,24 +94,30 @@ Use stable functional names such as `cover-title`, `section-intro`,
      Goes Here`, `Supporting body copy goes here`
    - placeholders are allowed for data-bound regions, but do not make the
      whole template a fixed variable-substitution surface
-5. Create the template:
+6. Create the template:
    - create one editable one-slide PPTX per distinct template
    - preserve source geometry, colors, font choices, spacing, and layering
    - use extracted assets instead of redrawing marks or patterns when possible
    - write metadata describing usage, evidence, editable regions, reusable
      elements, removed source-specific elements, and constraints
-6. Render and visually review:
+7. Render and visually review:
    - render each generated `template.pptx` to `render.png`
    - compare against the source render for color, font, layout, chrome,
      spacing, alignment, hierarchy, and missing/extra elements
    - check for poor alignment, incorrect fonts or colors, unwanted additions,
      missing source treatments, overflow, and blurry assets
-7. Iterate:
+8. Iterate:
    - fix visible failures and render again
    - keep iterating until the template looks like a faithful reusable starting
      point
    - if fidelity remains limited by tooling or missing assets, record the
      limitation in `metadata.json` and `lessons.md`
+9. Reconcile:
+   - inspect all subagent outputs together for naming consistency, duplicated
+     templates, inconsistent sample-copy style, missing metadata, and shared
+     brand-rule drift
+   - update `brand.json`, `slide-templates.md`, and the preview only after all
+     template folders pass the final review
 
 ## Visual Review Checklist
 
@@ -126,6 +148,8 @@ finalizing the deck.
 ## Guardrails
 
 - Do not extract every slide as a template; extract distinct reusable patterns.
+- Do not delegate template creation before the main agent has approved the
+  distinct template-target list.
 - Do not keep source report titles, project names, client logos, or bespoke
   images inside reusable templates.
 - Do not invent brand chrome that the source does not show.
