@@ -446,6 +446,10 @@ right files and sections exist.
   not table-like row components; data rows remain compact structured rows. Do
   not turn either section into over-boxed cards, forms, or chip-heavy UI unless
   the source media proves that pattern.
+- Chip fit: the chips section should literally show the chip/badge specimens
+  spaced by the shared preview template. Do not wrap chips in a card,
+  explanatory container, or connected strip unless the source evidence requires
+  that exact treatment.
 - Content neutrality: sample copy is generic and reusable, while source project
   names, report titles, client logos, dates, and confidential claims are absent.
 - Target fit: deck/report/video brand packs do not include web controls such as
@@ -597,7 +601,8 @@ update or use.
     `small`, and `link`
   - render chip specimens from `components/chips.json` and apply their
     referenced typography role from `components/typography.json`; do not define
-    all chip variants as the same visual style in preview-only markup
+    all chip variants as the same visual style in preview-only markup, and do
+    not place the chip row inside a card or explanatory container
   - render source-derived examples for lists, cards, data rows, stats, callouts,
     and media treatments; these should be product-neutral but visually traceable
     to the reference source

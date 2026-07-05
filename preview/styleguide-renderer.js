@@ -233,10 +233,7 @@
         }
       }, token.label));
     }
-    return section("chips", "Chips", el("div", { className: "primitive-frame stack" }, [
-      el("p", { className: "meta" }, content.chips.description),
-      row
-    ]));
+    return section("chips", "Chips", row);
   }
 
   function listItem(item) {
