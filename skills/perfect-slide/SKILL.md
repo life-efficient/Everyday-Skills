@@ -16,11 +16,15 @@ Inputs:
 
 - one slide-content `.txt` section
 - one selected PPTX template or template candidate set
+- selected template metadata path when available
 - relevant brand-pack path
 - final single-slide PPTX path
 - preview/output folder
-- global anti-patterns or common-issue checks supplied by the master thread
-- optional per-slide anti-patterns or checks supplied by the master thread
+- reusable template anti-patterns loaded from the selected template metadata
+- deck-run global anti-patterns or common-issue checks supplied by the master
+  thread
+- optional content-specific per-slide anti-patterns or checks supplied by the
+  master thread
 - review log path, defaulting to `<preview/output folder>/review-log.txt`
 
 Output:
@@ -33,14 +37,25 @@ Output:
 
 ## Anti-Pattern Inputs
 
-Use two layers of anti-pattern checks:
+Use three layers of anti-pattern checks:
 
-1. Global anti-patterns apply to every slide in the deck.
-2. Per-slide anti-patterns apply only to the assigned slide and should reflect
-   its specific risks, such as a dense table, section divider, contents list,
-   maturity heatmap, Arabic-heavy text, or chart.
+1. Reusable template anti-patterns come from the selected template's
+   brand-pack metadata, usually
+   `components/pptx/templates/<template>/metadata.json`.
+2. Deck-run global anti-patterns apply to every slide in the current deck.
+3. Content-specific per-slide anti-patterns apply only to the assigned slide
+   and reflect risks created by the current content, such as an unusually dense
+   heatmap, mixed-language labels, or a chart that stresses the template.
 
-If the master thread does not provide a global list, apply these defaults:
+Reusable template anti-patterns should be loaded from metadata before editing
+and checked in every iteration. These are issues tied to the template itself:
+overflow-prone data rows, empty trailing underlines, placeholder artifacts,
+fixed chrome, row rhythm, intended content surfaces, and other repeatable
+template behaviors. Do not rely on a one-off deck folder for these; future decks
+using the same template need the same checks.
+
+If the master thread does not provide a deck-run global list, apply these
+defaults:
 
 - Alignment drift: elements, baselines, bullets, row labels, and dividers do not
   line up with the selected template or with each other.
@@ -159,8 +174,9 @@ Slide <n> iteration <k> review
 - Font sizing: pass/fail - <specific reason>
 - Content completeness: pass/fail - <specific reason>
 - Template-surface discipline: pass/fail - <specific reason>
+- Template anti-pattern checks: pass/fail/not supplied - <template metadata issues checked and result>
 - Global anti-pattern checks: pass/fail - <specific issues checked and result>
-- Per-slide anti-pattern checks: pass/fail/not supplied - <specific issues checked and result>
+- Content-specific per-slide anti-pattern checks: pass/fail/not supplied - <specific issues checked and result>
 - Decision: iterate/complete/block - <specific next action>
 ```
 

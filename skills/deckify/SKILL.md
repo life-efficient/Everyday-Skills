@@ -78,17 +78,17 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - decide whether a contents/table-of-contents slide is needed
    - decide the complete slide order before building individual slides
    - record the slide list and content-file anchors in a short build ledger
-   - define global slide anti-patterns for the deck, covering alignment, Arabic
-     or RTL ordering, overlap, overflow, template-surface discipline, font
-     sizing, stale template/source text, and brand fidelity
-   - define per-slide anti-patterns for slides with specific risks, such as
-     dense data rows, heatmaps, contents lists, section dividers, mixed
-     Arabic/English labels, charts, or comparison tables
+   - define deck-run global anti-patterns, covering alignment, Arabic or RTL
+     ordering, overlap, overflow, template-surface discipline, font sizing,
+     stale source text, and brand fidelity
+   - define content-specific per-slide anti-patterns for slides with risks that
+     come from this deck's content, such as unusually dense data, heatmaps,
+     mixed Arabic/English labels, charts, or comparison tables
 3. Create one worker per slide when slides can be worked independently:
    - give each worker only the relevant slide-content `.txt` section, the
      template-pack path, brand-pack path, and output requirements
-   - give each worker the global anti-pattern list and any per-slide
-     anti-patterns for its assigned slide
+   - give each worker the deck-run global anti-pattern list and any
+     content-specific per-slide anti-patterns for its assigned slide
    - require each worker to build or revise just one slide
    - require each worker to use `$perfect-slide`
    - require each worker to display or link the starting template render before
@@ -110,6 +110,8 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - choose the closest template by structure, density, chrome, and content job
    - default to the plain slide template when no specialized template fits
    - do not choose from filenames, metadata, or CSS alone
+   - after choosing the template, load that template's metadata from the brand
+     pack and pass any `template_anti_patterns` to the slide worker
 5. Create the slide from the template instance:
    - copy, duplicate, or import the selected PPTX template slide as the starting
      point
@@ -185,14 +187,16 @@ The slide-content `.txt` file is a content contract. It is not a design brief.
 For each slide, record:
 
 - selected template path
+- selected template metadata path
 - why it was the closest visual match
 - whether the slide still looks like that template after content is added
 - whether spacing, alignment, and text sizing pass
 - whether any content was omitted, compressed, or moved
 - whether another iteration was needed
 - review log path
-- global anti-patterns checked
-- per-slide anti-patterns checked
+- reusable template anti-patterns checked
+- deck-run global anti-patterns checked
+- content-specific per-slide anti-patterns checked
 - whether the worker converged, blocked, or required a master-thread decision
 
 ## Guardrails
@@ -222,6 +226,10 @@ For each slide, record:
 - Do not leave slide-specific failure modes implicit. Tables, data rows,
   heatmaps, Arabic-heavy slides, contents slides, and section dividers need
   explicit per-slide anti-patterns in the worker prompt.
+- Do not store reusable template-specific anti-patterns only in the deck run.
+  If the issue belongs to a template's geometry, placeholders, row structure,
+  chrome, underlines, or intended content surface, store it in that template's
+  brand-pack metadata so future decks use it.
 - Do not interrupt a slide worker just because it has not returned yet. Check
   the worker's `review-log.txt` to see whether it is converging, looping, or
   blocked.

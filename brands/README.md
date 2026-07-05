@@ -17,6 +17,33 @@ generation skill needs to recreate or explain.
   layouts, PPTX templates, or other output-specific components.
 - `components/pptx/templates/`: editable PPTX template files when the brand has
   a slide-template pack.
+- `components/pptx/templates/<template>/metadata.json`: per-template usage,
+  selection guidance, editable regions, reusable elements, and reusable
+  template-specific anti-patterns discovered through review.
+
+## Template Anti-Patterns
+
+Reusable slide-template anti-patterns belong with the template metadata in the
+brand pack, not in a one-off deck run.
+
+Use `metadata.json` fields like:
+
+```json
+{
+  "template_anti_patterns": [
+    {
+      "issue": "Data rows overflow the table canvas",
+      "check": "Rendered rows stay inside the table frame and align to the row rhythm.",
+      "workaround": "Reduce row count, split the table, or tighten copy before shrinking text."
+    }
+  ]
+}
+```
+
+Deck runs may add content-specific checks, but reusable issues tied to a
+template's geometry, placeholders, rows, underlines, chrome, or editable
+surfaces should be recorded in that template's `metadata.json` so future decks
+inherit the warning.
 
 ## Workflow Boundary
 
