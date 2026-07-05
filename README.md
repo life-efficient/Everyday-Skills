@@ -26,8 +26,10 @@ Preview the starter brand styleguide with:
 ./scripts/serve-brand-preview.sh brands/plain 8765
 ```
 
-The preview server scans local `./brands/*` folders at startup and exposes a
-dropdown at `/preview/`, including private ignored brand packs on that machine.
+The preview server scans local `./brands/*` folders and exposes a dropdown at
+`/preview/`, including private ignored brand packs on that machine. It also
+hot reloads open preview pages when brand preview files, assets, or generated
+renders change.
 
 ## Included skills
 

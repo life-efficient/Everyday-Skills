@@ -248,10 +248,11 @@ Every brand pack should include a lightweight styleguide preview at
 ./scripts/serve-brand-preview.sh brands/<brand-id> 8765
 ```
 
-The server should scan installed local `./brands/*` folders at startup and
-write a local ignored brand list for the `/preview/` switcher. The switcher
-should include public starter brands and private ignored project brands without
-committing the private brand names or assets.
+The server should scan installed local `./brands/*` folders, write a local
+ignored brand list for the `/preview/` switcher, and hot reload open preview
+pages when brand preview files, assets, or generated renders change. The
+switcher should include public starter brands and private ignored project
+brands without committing the private brand names or assets.
 
 The preview must show, at minimum:
 
@@ -361,7 +362,8 @@ update or use.
     slide templates
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
-  - ensure the preview can be served by the lightweight static server helper
+  - ensure the preview can be served and hot reloaded by the lightweight
+    preview server helper
 6. Validate:
    - required fields exist or are listed in `unknowns`
    - asset paths resolve
