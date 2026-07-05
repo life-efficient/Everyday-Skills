@@ -43,7 +43,7 @@ def discover_brands(root: Path, default: str) -> tuple[list[dict[str, str]], str
         items.append({
             "id": brand.name,
             "name": name,
-            "path": f"/brands/{brand.name}/preview/",
+            "path": f"/{brand.name}/",
         })
 
     if not any(item["id"] == default for item in items):
@@ -127,6 +127,9 @@ class BrandPreviewHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/__brand_preview_version":
             self.handle_version()
             return
+        if parsed.path == "/brands" or parsed.path.startswith("/brands/"):
+            self.send_error(HTTPStatus.NOT_FOUND, "Use /<brand-id>/ for brand previews")
+            return
         super().do_GET()
 
     def handle_version(self) -> None:
@@ -181,6 +184,12 @@ class BrandPreviewHandler(SimpleHTTPRequestHandler):
 
         if content_type.startswith("text/html"):
             text = content.decode("utf-8", errors="replace")
+            parsed = urlparse(self.path)
+            words = [word for word in os.path.normpath(unquote(parsed.path)).split("/") if word]
+            if len(words) == 1 and (self.server.root / "brands" / words[0] / "preview").is_dir():
+                text = text.replace('href="../components/', 'href="components/')
+                text = text.replace('src="../components/', 'src="components/')
+                text = text.replace('data-brand-root=".."', 'data-brand-root="."')
             if "__brandPreviewReload" not in text:
                 if "</body>" in text:
                     text = text.replace("</body>", RELOAD_CLIENT + "\n</body>")
@@ -201,6 +210,17 @@ class BrandPreviewHandler(SimpleHTTPRequestHandler):
         parsed_path = unquote(parsed_path)
         parsed_path = os.path.normpath(parsed_path)
         words = [word for word in parsed_path.split("/") if word]
+        if words:
+            brand_dir = self.server.root / "brands" / words[0]
+            if (brand_dir / "preview").is_dir():
+                if len(words) == 1:
+                    return str(brand_dir / "preview")
+                resolved = brand_dir
+                for word in words[1:]:
+                    if word in {os.curdir, os.pardir}:
+                        continue
+                    resolved = resolved / word
+                return str(resolved)
         resolved = self.server.root
         for word in words:
             if word in {os.curdir, os.pardir}:
@@ -221,7 +241,7 @@ def main() -> int:
     root = args.root.resolve()
     write_brand_list(root, args.brand)
     server = BrandPreviewServer((args.host, args.port), BrandPreviewHandler, root, args.brand)
-    print(f"Serving brand previews at http://{args.host}:{args.port}/preview/")
+    print(f"Serving brand previews at http://{args.host}:{args.port}/{args.brand}/")
     print(f"Default brand: {args.brand}")
     print("Hot reload: enabled")
     try:

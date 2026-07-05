@@ -83,7 +83,7 @@
   "preview": {
     "entry": "preview/index.html",
     "serve": "./scripts/serve-brand-preview.sh brands/plain 8765",
-    "url": "http://127.0.0.1:8765/preview/"
+    "url": "http://127.0.0.1:8765/plain/"
   },
   "guardrails": [
     "Use only as a starter or fallback brand.",
