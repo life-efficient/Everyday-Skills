@@ -137,9 +137,13 @@ async function serveRepo(root, brandId) {
       let filePath;
       const parts = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
       if (parts[0] === brandId) {
-        filePath = parts.length === 1
-          ? path.join(root, "brands", brandId, "preview", "index.html")
-          : path.join(root, "brands", brandId, ...parts.slice(1));
+        if (parts.length === 1) {
+          filePath = path.join(root, "brands", brandId, "preview", "index.html");
+        } else if (parts.length === 2 && parts[1] === "theme.css") {
+          filePath = path.join(root, "brands", brandId, "preview", "theme.css");
+        } else {
+          filePath = path.join(root, "brands", brandId, ...parts.slice(1));
+        }
       } else {
         filePath = path.join(root, ...parts);
       }
