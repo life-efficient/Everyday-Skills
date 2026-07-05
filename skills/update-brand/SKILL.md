@@ -53,8 +53,8 @@ A complete brand pack can include:
 
 Extract brand evidence from the best available reference source:
 
-- Website: inspect live pages or local app routes for tokens, typography,
-  components, imagery, spacing, state styles, and tone.
+- Website: inspect live pages, website names/domains, or local app routes for
+  tokens, typography, components, imagery, spacing, state styles, and tone.
 - PPTX or slide bundle: extract logos, backgrounds, screenshots, colors,
   typography, layout chrome, page structure, and repeated patterns. When
   reusable slide templates are in scope, route the deck-template work through
@@ -69,6 +69,15 @@ Extract brand evidence from the best available reference source:
 When sources conflict, preserve evidence in notes and prefer official brand
 guidelines over rendered marketing pages, rendered app pages over screenshots,
 and vector/source assets over raster approximations.
+
+If the user provides a website name, company website, or bare domain such as
+`example.com` as the reference, resolve it into a canonical URL before
+extracting. Prefer the official homepage and obvious brand-bearing pages such
+as About, Services, Contact, News/Insights, team/profile pages, and language
+variants when available. Record the inspected URL(s), date, and any access
+limitations. If a site blocks text extraction but works in a browser, use
+browser rendering, screenshots, computed CSS, downloaded public assets, and
+visible page text as evidence.
 
 The objective is not to recreate the reference artifact. The objective is to
 extract the brand system behind it and populate the brand schema with reusable
@@ -500,7 +509,10 @@ update or use.
    - keep generated previews and exports outside the source brand pack
 2. Inspect sources:
    - read local files directly when provided
-   - browse websites when the user asks to extract from a live site
+   - browse websites when the user asks to extract from a live site, domain,
+     or website name; resolve bare domains/company website names to official
+     URLs first, then capture inspected pages, computed styles, screenshots,
+     and downloadable public assets as evidence
    - for PPTX/PDF/image sources, extract assets and sample only what can be
      justified from the source
    - collect primitive-specific evidence crops or notes for cards, chips,
