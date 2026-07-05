@@ -89,14 +89,17 @@ section {
   padding: 16px;
 }
 .palette-grid {
-  display: grid;
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
 .palette-card {
   background: var(--canvas, #ffffff);
   border: 1px solid var(--border, #d8dee8);
   border-radius: var(--radius-md, 8px);
+  flex: 0 1 auto;
+  min-width: min(160px, 100%);
   padding: 10px;
 }
 .palette-title {
