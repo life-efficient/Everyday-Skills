@@ -180,6 +180,8 @@ The preview must show, at minimum:
 - video overlay primitives when available
 - deck slide templates such as cover, divider, summary, content, KPI/stat, and
   closing slides when available
+- click-to-enlarge inspection for deck slide templates, so a user can review a
+  slide at near full-screen size without leaving the styleguide
 
 The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and

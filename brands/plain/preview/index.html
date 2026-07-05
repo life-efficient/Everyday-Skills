@@ -153,6 +153,7 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-card);
       container-type: inline-size;
+      cursor: zoom-in;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -209,6 +210,36 @@
       line-height: 1.3;
       min-height: 9.1cqw;
       padding: 1.55cqw;
+    }
+    .slide-lightbox {
+      align-items: center;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      inset: 0;
+      justify-content: center;
+      padding: 4vh 4vw;
+      position: fixed;
+      z-index: 1000;
+    }
+    .slide-lightbox.is-open {
+      display: flex;
+    }
+    .slide-lightbox .slide {
+      cursor: zoom-out;
+      width: min(92vw, 142vh);
+    }
+    .slide-lightbox-close {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-heading);
+      cursor: pointer;
+      font: 700 13px var(--font-body);
+      padding: 8px 12px;
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 1001;
     }
     @media (max-width: 640px) {
       h1 { font-size: 34px; }
@@ -339,5 +370,34 @@
       </div>
     </section>
   </main>
+  <div class="slide-lightbox" id="slideLightbox" aria-hidden="true">
+    <button class="slide-lightbox-close" type="button">Close</button>
+  </div>
+  <script>
+    (() => {
+      const lightbox = document.getElementById("slideLightbox");
+      const close = lightbox.querySelector(".slide-lightbox-close");
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightbox.querySelectorAll(".slide").forEach((node) => node.remove());
+      }
+      document.querySelectorAll(".slide-grid .slide").forEach((slide) => {
+        slide.addEventListener("click", () => {
+          const clone = slide.cloneNode(true);
+          lightbox.appendChild(clone);
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+      });
+      close.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>
