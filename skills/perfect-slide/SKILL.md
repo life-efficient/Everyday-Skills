@@ -26,6 +26,7 @@ Inputs:
 - optional content-specific per-slide anti-patterns or checks supplied by the
   master thread
 - review log path, defaulting to `<preview/output folder>/review-log.txt`
+- optional brand component context from `scripts/get_brand_components.mjs`
 
 Output:
 
@@ -127,6 +128,33 @@ Rendering anti-patterns:
 - Expected-state review: marking checks as pass from intended behavior rather
   than what is visible in the rendered PNG.
 
+## Brand Components
+
+When a slide requires custom cards, panels, labels, data rows, lists, or
+typographic hierarchy beyond the inherited PPTX template placeholders, inspect
+the brand component context before designing those elements.
+
+Run:
+
+```bash
+node /Users/hq/projects/Everyday-Skills/skills/perfect-slide/scripts/get_brand_components.mjs \
+  --brand-pack /path/to/brands/<brand-id> \
+  --out-dir <preview/output folder>/brand-components \
+  --sections typeset,cards,data-rows,lists,chips
+```
+
+The helper emits a deterministic `brand-component-context.md` and, when browser
+automation is available, PNG captures of the relevant preview sections. Use
+these as source evidence for cards and typography. Do not invent generic cards,
+rounded SaaS panels, shadows, icon blocks, or dashboard-style surfaces merely
+because the colors match.
+
+For Batic and similar PPTX-derived brands, card fidelity means matching the
+preview's actual shape language: restrained fills, thin borders, gold/green
+accent placement, squared or lightly rounded corners, formal Arabic type
+hierarchy, and spacing density. If a generated card looks good but does not
+look like the brand preview's cards, brand fit fails.
+
 ## Required Starting Display
 
 Before adding content:
@@ -194,6 +222,9 @@ Slide <n> iteration <k> review
 - Brand fit: the slide follows the brand's actual template geometry,
   typography, surfaces, ornaments, spacing, and rhythm. Matching only colors
   and fonts is not enough.
+- Component fit: when cards, data rows, chips, lists, or custom panels are
+  created, they match the brand component context or preview captures,
+  especially card shape language and typography hierarchy.
 - Font sizing: body text is readable on a large slide. Tiny text is a failure
   unless the selected template is intentionally a dense table and the content
   genuinely requires that density.

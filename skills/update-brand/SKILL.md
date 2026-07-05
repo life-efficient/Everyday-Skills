@@ -51,6 +51,9 @@ A complete brand pack can include:
      program, business model, customer type, campaign copy, or artifact-specific
      claims in the default preview
    - a local server command that can preview the brand without a full app
+   - component sections that downstream artifact skills can screenshot and use
+     as visual references, especially `typeset`, `cards`, `data-rows`, `lists`,
+     and `chips`
 6. Validation:
    - required-field checks
    - asset-path checks
@@ -825,6 +828,9 @@ update or use.
    - render source-derived examples for lists, cards, data rows, stats,
      callouts, and media treatments; these should be product-neutral but
      visually traceable to the reference source
+   - keep the `typeset`, `cards`, `data-rows`, `lists`, and `chips` sections
+     faithful enough that downstream skills can screenshot them as component
+     references; do not let these sections drift into generic preview filler
    - do not use preview specimen text to describe the source company's offer,
      program, audience, business model, client work, or strategic positioning
    - when a brand provides `components/html/brand-preview-components.js`, let it
@@ -868,6 +874,9 @@ update or use.
    - styleguide preview loads with no missing local CSS/assets
    - run `python3 scripts/check-brand-preview.py brands/<brand-id>` and fix
      missing required preview sections before considering the brand update done
+   - when a brand will be used for slide generation, run
+     `node skills/perfect-slide/scripts/get_brand_components.mjs --brand-pack brands/<brand-id> --out-dir <review-output>/brand-components`
+     and inspect the generated cards/typeset screenshots for fidelity
 7. Report:
    - sources inspected
    - brand fields populated
