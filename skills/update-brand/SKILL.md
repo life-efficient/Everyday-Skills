@@ -19,6 +19,9 @@ A complete brand pack can include:
    - asset usage rules, minimum sizes, clear space, and prohibited redraws
 2. Design tokens:
    - role-based colors: Brand, Neutral, Text, Surface, Semantic
+   - color names must describe role and hierarchy, not source location; avoid
+     names such as `website_primary`, `pptx_accent`, `pdf_blue`, or
+     `homepage_cta`
    - typography: font families, scale, weights, line heights, tracking rules
    - spacing, radii, borders, shadows, motion timings, and media treatments
 3. Chrome rules:
@@ -103,6 +106,13 @@ Keep source-specific content only as evidence in `source_refs`, `lessons.md`,
 or separate reference renders. Do not expose it as a reusable primitive,
 template, or default preview unless the user explicitly asks to reproduce the
 source artifact.
+
+When adding colors from a new reference, merge them into the comprehensive
+role-based palette schema instead of naming them after the source. For example,
+a color discovered on a website CTA should become a semantic warning/accent,
+brand tertiary, or surface token if that is the right role; it should not be
+named `website_cta`. Record the source in evidence notes, not in the token
+name.
 
 ## Content-Agnostic Template Extraction
 
@@ -531,6 +541,9 @@ update or use.
    - fill `brand.json` required fields
    - map extracted evidence into tokens, assets, chrome, primitives,
      templates, rules, and unknowns
+   - fit any newly discovered colors into the existing Brand, Neutral, Text,
+     Surface, and Semantic token categories with role-based names; do not add
+     source-prefixed swatch names
    - add `rules.md` for usage rules and `lessons.md` for mistakes to avoid
    - store extracted reusable assets under `assets/` with clear filenames
    - store source/reference renders separately from generated template renders

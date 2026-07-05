@@ -64,6 +64,14 @@ CHIP_FIELDS = {
     "appliesTo",
 }
 
+SOURCE_PREFIXED_COLOR_NAMES = (
+    "website_",
+    "homepage_",
+    "pptx_",
+    "pdf_",
+    "source_",
+)
+
 
 class PreviewParser(HTMLParser):
     def __init__(self) -> None:
@@ -111,6 +119,16 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
         )
         if chips_ref != "components/chips.json":
             failures.append(f"{brand_dir}: brand.json should reference components/chips.json")
+        color_groups = brand_data.get("tokens", {}).get("color", {})
+        if isinstance(color_groups, dict):
+            for group_name, group_tokens in color_groups.items():
+                if not isinstance(group_tokens, dict):
+                    continue
+                for token_name in group_tokens:
+                    if str(token_name).startswith(SOURCE_PREFIXED_COLOR_NAMES):
+                        failures.append(
+                            f"{brand_dir}: color token {group_name}.{token_name} should use a role-based name, not a source-prefixed name"
+                        )
     else:
         failures.append(f"{brand_dir}: missing brand.json")
 
