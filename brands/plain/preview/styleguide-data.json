@@ -1,0 +1,36 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "eyebrow": "Brand preview",
+  "description": "A neutral starter brand pack for reports, decks, and generated artifacts.",
+  "lists": {
+    "numbered": [
+      {
+        "title": "First item",
+        "note": "Short supporting detail."
+      },
+      {
+        "title": "Second item",
+        "note": "Compact list rhythm."
+      },
+      {
+        "title": "Third item",
+        "note": "Neutral sample wording."
+      }
+    ],
+    "bullets": [
+      {
+        "title": "Primary bullet",
+        "note": "Short note for reports or slides."
+      },
+      {
+        "title": "Supporting bullet",
+        "note": "Simple, on-brand emphasis."
+      },
+      {
+        "title": "Action bullet",
+        "note": "No table structure."
+      }
+    ]
+  }
+}

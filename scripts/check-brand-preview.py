@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import sys
 from html.parser import HTMLParser
 
@@ -90,6 +91,22 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+def shared_renderer_sections(brand_dir: pathlib.Path, preview_text: str) -> set[str]:
+    if "/preview/styleguide-renderer.js" not in preview_text:
+        return set()
+
+    repo_root = brand_dir.parent.parent
+    renderer = repo_root / "preview" / "styleguide-renderer.js"
+    if not renderer.exists():
+        return set()
+
+    text = renderer.read_text(encoding="utf-8")
+    match = re.search(r"const\s+SECTION_ORDER\s*=\s*\[(.*?)\];", text, re.S)
+    if not match:
+        return set()
+    return set(re.findall(r'"([^"]+)"', match.group(1)))
+
+
 def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
     preview = brand_dir / "preview" / "index.html"
     if not preview.exists():
@@ -98,6 +115,7 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
     text = preview.read_text(encoding="utf-8")
     parser = PreviewParser()
     parser.feed(text)
+    sections = parser.sections | shared_renderer_sections(brand_dir, text)
 
     failures: list[str] = []
     brand_json = brand_dir / "brand.json"
@@ -187,11 +205,11 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
         if len(signatures) < 4:
             failures.append(f"{brand_dir}: chip variants should have at least four distinct visual treatments")
 
-    missing_core = sorted(CORE_SECTIONS - parser.sections)
+    missing_core = sorted(CORE_SECTIONS - sections)
     if missing_core:
         failures.append(f"{brand_dir}: missing core preview sections: {', '.join(missing_core)}")
 
-    if not (parser.sections & ARTIFACT_SECTIONS):
+    if not (sections & ARTIFACT_SECTIONS):
         failures.append(f"{brand_dir}: missing at least one artifact preview section: {', '.join(sorted(ARTIFACT_SECTIONS))}")
 
     return failures

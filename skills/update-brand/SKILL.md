@@ -1,6 +1,6 @@
 ---
 name: update-brand
-description: Create or update reusable brand packs from reference websites, slide decks, PDFs, images, or existing app styleguides. Use when extracting brand guidelines, adding brand assets, defining design tokens, or building reusable React/HTML styleguide primitives for reports, presentations, apps, and video graphics.
+description: Create or update reusable brand packs from reference websites, slide decks, PDFs, images, or existing app styleguides. Use when extracting brand guidelines, adding brand assets, defining design tokens, and styling predefined reusable components for reports, presentations, apps, and video graphics.
 ---
 
 # Update Brand
@@ -33,12 +33,10 @@ A complete brand pack can include:
    - every primitive must be visually derived from source evidence; do not
      satisfy this requirement with generic component-library defaults that only
      reuse the brand colors
-   - HTML/CSS primitives as the portable default for previews, PDF/report
-     rendering, browser-rendered decks, and cross-output inspection
+   - brand-owned primitive styles and content examples for the predefined
+     preview/rendering infrastructure
    - PPTX-ready deck primitives when the final output is a presentation
    - PDF-ready report primitives when the final output is a report
-   - React components only when the target stack supports React, such as an app
-     styleguide or Remotion video pipeline
    - video-safe variants for lower thirds, title cards, overlays, labels,
      captions, and motion graphics
 5. Styleguide preview:
@@ -96,9 +94,10 @@ For every reference, classify findings into these schema categories:
   watermarks, section labels, divider treatments, and cover framing.
 - Primitives: reusable cards, chips, type blocks, stat/KPI blocks, tables,
   callouts, media frames, captions, overlays, and layout containers.
-- Templates: faithful editable PPTX, PDF, HTML, React, or video starting
+- Templates: faithful editable PPTX, PDF, browser-rendered, or video starting
   points that use the extracted brand system without copying the source
-  artifact's specific content.
+  artifact's specific content, according to the predefined consuming
+  infrastructure.
 - Rules and lessons: brand usage constraints, repeated composition patterns,
   extraction caveats, known mistakes, and fields that still need approval.
 
@@ -191,10 +190,10 @@ For each primitive family:
    - note known anti-patterns in `lessons.md`, especially corrections made
      during review, so future updates do not regress
 
-Use source-derived HTML/CSS as a portable intermediate layer for previewing
-cards, chips, lists, tables, report blocks, and video-safe overlays. Use PPTX
-files as the source of truth for deck slide templates and rendered PPTX images
-for their previews.
+Use source-derived brand style inputs for previewing cards, chips, lists,
+tables, report blocks, and other primitives through the predefined renderer.
+Use PPTX files as the source of truth for deck slide templates and rendered
+PPTX images for their previews.
 
 ## Required Fields
 
@@ -303,15 +302,20 @@ brands/<brand-id>/
     index.html
 ```
 
-Choose the component target from the destination:
+The rendering infrastructure is predefined by the consuming skillpack. The
+update-brand skill should not decide whether the styleguide is React, static
+HTML, Remotion, or another framework. Its job is to populate the brand schema,
+assets, tokens, metadata, and brand-owned styling/content inputs that the
+predefined infrastructure consumes.
+
+Use the established target folders without changing the infrastructure:
 
 - Use PPTX-ready templates for final slide deck output.
 - Use PDF-ready CSS/components for final report output.
-- Use HTML/CSS as the default preview and intermediate component layer because
-  it is lightweight, inspectable, and can inform PPTX, PDF, and video renderers.
-- Use React/TSX when the consuming project is a React app, Remotion video, or
-  another React-based renderer.
-- Include multiple targets only when the brand pack must serve those outputs.
+- Use `components/html/brand-components.css` and preview data files for the
+  shared styleguide preview primitives.
+- Use video-safe metadata and styling inputs when the fixed video pipeline
+  consumes them.
 
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
@@ -368,8 +372,10 @@ When extracting visuals from a PPTX, keep two separate sets when possible:
 
 ## Preview Server
 
-Every brand pack should include a lightweight styleguide preview at
-`preview/index.html`. It should work with a simple static server, for example:
+Every brand pack should include a lightweight styleguide preview entry at
+`preview/index.html`. This file should be a thin loader for the shared preview
+renderer, not a hand-built page with its own section order. It should work with
+a simple static server, for example:
 
 ```bash
 ./scripts/serve-brand-preview.sh brands/<brand-id> 8765
@@ -381,7 +387,10 @@ pages when brand preview files, assets, or generated renders change. The
 switcher should include public starter brands and private ignored project
 brands without committing the private brand names or assets.
 
-The preview must show, at minimum:
+The shared preview renderer must show the same sections in the same order for
+every brand. Brand packs may provide brand-specific content, tokens, assets,
+template renders, and CSS overrides, but they must not define a different page
+structure. The preview must show, at minimum:
 
 - color tokens
 - typography/typeset hierarchy, including display, H1, H2, H3, lead, body,
@@ -391,7 +400,6 @@ The preview must show, at minimum:
 - cards, stats, callouts, and media surfaces
 - data/table row treatments
 - report/PDF page blocks
-- video overlay primitives when available
 - deck slide templates such as cover, divider, summary, content, KPI/stat, and
   closing slides when available
 - click-to-enlarge inspection for deck slide templates, so a user can review a
@@ -409,9 +417,10 @@ The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
 inline token values instead of large color blocks.
 
-Prefer a static HTML preview when the brand pack must serve decks, reports, and
-videos. Add React previews only when the consuming project already has a React
-or Remotion toolchain.
+Do not choose or migrate preview infrastructure inside this skill. If the
+skillpack owner changes the shared preview renderer from static HTML to React
+or another stack, this skill should keep producing the same brand data and
+style inputs for that predefined renderer.
 
 ## Primitive Visual Review Checklist
 
@@ -562,8 +571,9 @@ update or use.
    - create `components/primitives.md` or equivalent metadata when source
      evidence is used to derive cards, lists, data rows, stats, tables,
      callouts, media frames, or overlays
-   - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
-     media cards, and video overlays as the portable default; derive their
+   - create brand-owned primitive styling and content examples for cards,
+     chips, typeset blocks, stats, callouts, media cards, and other supported
+     primitives; derive their
      shape language, hierarchy, density, borders, radii, and label treatments
      from source evidence instead of from generic web component defaults
    - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
@@ -572,15 +582,15 @@ update or use.
    - export representative slide renders from the generated editable PPTX
      templates and use those renders in the preview's deck template section
    - create PDF-ready report CSS/blocks when reports are in scope
-   - create React primitives only when a React app, Remotion video, or similar
-     renderer is in scope
    - keep shared token values centralized rather than duplicating hex values
      throughout every component
 5. Add or refresh the preview:
-  - create `preview/index.html` for the brand
-  - include machine-checkable `data-brand-section` sections for colors,
-    typeset, lists, chips, cards, data rows, and any relevant artifact targets
-    such as report blocks, video overlays, and deck slide templates
+  - create or preserve a thin `preview/index.html` loader for the shared
+    styleguide renderer
+  - do not hand-code a brand-specific page structure; the shared renderer owns
+    machine-checkable `data-brand-section` sections for colors, assets,
+    typeset, chips, lists, data rows, cards, deck slide templates, and report
+    blocks
   - render typeset specimens from `components/typography.json` rather than
     defining font names, weights, sizes, and usage rules only in preview markup;
     include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`,
@@ -615,8 +625,8 @@ update or use.
    - colors used by components appear in the token map
    - run the Primitive Visual Review Checklist, including a generic-default
      scan for unrelated web UI patterns and invented shape language
-   - React components typecheck/build when a React project exists
-   - HTML primitives render without missing CSS when previewed
+   - brand-owned primitive styling and data render without missing CSS/assets
+     when previewed through the shared renderer
    - styleguide preview loads with no missing local CSS/assets
    - run `python3 scripts/check-brand-preview.py brands/<brand-id>` and fix
      missing required preview sections before considering the brand update done
@@ -624,7 +634,7 @@ update or use.
    - sources inspected
    - brand fields populated
    - assets added or changed
-   - component targets created
+   - predefined component/style inputs created
    - preview path and server command
    - validation performed
    - unknowns needing human approval
@@ -641,12 +651,9 @@ update or use.
   and correct visually.
 - Do not leave a brand pack with only colors and no asset/chrome guidance when
   the source includes logos, cover treatments, or repeated layouts.
-- Do not create React components for a static-only pipeline unless there is a
-  clear future need; HTML/CSS may be the better portable target.
-- Do not treat React components as the canonical deck/report primitive when the
-  final output is PPTX or PDF.
-- Do not create HTML-only primitives for a React or Remotion pipeline when TSX
-  components would be directly reusable.
+- Do not make the brand update flow decide rendering infrastructure. The
+  skillpack owns the shared renderer; the brand pack supplies schema data,
+  assets, template renders, and source-derived styling inputs.
 - Do not mix multiple companies into one brand pack. Use separate
   `brands/<brand-id>/` folders and let consuming skills choose between them.
 - Do not overwrite an existing brand pack without preserving previous rules,
@@ -665,7 +672,7 @@ Report:
 - reference sources used
 - fields populated and fields still unknown
 - assets added or updated
-- component targets produced: React, HTML/CSS, video, or a combination
+- predefined component/style inputs produced
 - preview path and lightweight server command
 - validation checks and results
 - any decisions requiring brand-owner review
