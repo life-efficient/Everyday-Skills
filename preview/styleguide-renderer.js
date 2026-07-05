@@ -165,8 +165,7 @@
       for (const [name, value] of Object.entries(tokens)) {
         card.append(el("div", { className: "token-row" }, [
           el("span", { className: "token-swatch", style: { background: value } }),
-          el("span", { className: "token-name" }, titleCase(name)),
-          el("span", { className: "token-value" }, value)
+          el("span", { className: "token-name" }, titleCase(name))
         ]));
       }
       palette.append(card);

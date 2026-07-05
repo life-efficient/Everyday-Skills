@@ -110,7 +110,7 @@ section {
   align-items: center;
   display: grid;
   gap: 8px;
-  grid-template-columns: 18px 1fr auto;
+  grid-template-columns: 18px 1fr;
   min-height: 24px;
 }
 .token-swatch {
@@ -123,12 +123,6 @@ section {
   color: var(--text-body, #1f2937);
   font-size: 12px;
   font-weight: 700;
-}
-.token-value {
-  color: var(--text-muted, #64748b);
-  direction: ltr;
-  font-size: 11px;
-  white-space: nowrap;
 }
 .asset-strip {
   display: grid;
