@@ -72,15 +72,28 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - decide whether a contents/table-of-contents slide is needed
    - decide the complete slide order before building individual slides
    - record the slide list and content-file anchors in a short build ledger
+   - define global slide anti-patterns for the deck, covering alignment, Arabic
+     or RTL ordering, overlap, overflow, template-surface discipline, font
+     sizing, stale template/source text, and brand fidelity
+   - define per-slide anti-patterns for slides with specific risks, such as
+     dense data rows, heatmaps, contents lists, section dividers, mixed
+     Arabic/English labels, charts, or comparison tables
 3. Create one worker per slide when slides can be worked independently:
    - give each worker only the relevant slide-content `.txt` section, the
      template-pack path, brand-pack path, and output requirements
+   - give each worker the global anti-pattern list and any per-slide
+     anti-patterns for its assigned slide
    - require each worker to build or revise just one slide
    - require each worker to use `$perfect-slide`
    - require each worker to display or link the starting template render before
      editing
    - require each worker to display or link the current rendered slide state
      before each review
+   - require each worker to append a grouped review block to
+     `<slide output folder>/review-log.txt` after every iteration, including
+     the current rendered PNG path, pass/fail checks, decision, and next action
+   - monitor the review logs while workers run; intervene only when the log
+     shows repeated failures, a blocker, or no convergence
    - require each worker to loop render-review-iterate until all checks pass
      before reporting the slide back to the master thread
 4. For each slide, choose the template visually:
@@ -119,6 +132,9 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - when a slide is delegated, this step must happen inside the `$perfect-slide`
      worker and the worker must not return until all checks pass or it reports a
      concrete blocker
+   - when a delegated slide appears stuck, inspect its review log before
+     interrupting the worker; decide whether to let it continue, change the
+     content contract, assign a different template, or declare a design blocker
 8. Assemble and validate the full deck:
    - combine the completed slide instances into one PPTX
    - render a contact sheet for the full deck
@@ -165,6 +181,10 @@ For each slide, record:
 - whether spacing, alignment, and text sizing pass
 - whether any content was omitted, compressed, or moved
 - whether another iteration was needed
+- review log path
+- global anti-patterns checked
+- per-slide anti-patterns checked
+- whether the worker converged, blocked, or required a master-thread decision
 
 ## Guardrails
 
@@ -190,6 +210,12 @@ For each slide, record:
   required.
 - Do not start iteration from scattered review notes. Complete the review first,
   report the checks together as one grouped block, then decide what to iterate.
+- Do not leave slide-specific failure modes implicit. Tables, data rows,
+  heatmaps, Arabic-heavy slides, contents slides, and section dividers need
+  explicit per-slide anti-patterns in the worker prompt.
+- Do not interrupt a slide worker just because it has not returned yet. Check
+  the worker's `review-log.txt` to see whether it is converging, looping, or
+  blocked.
 
 ## Output
 
@@ -197,7 +223,7 @@ Report only what helps the user approve the result:
 
 - final PPTX path
 - slide-content `.txt` path
-- slide worker outputs and final rendered slide paths
+- slide worker outputs, review logs, and final rendered slide paths
 - rendered contact sheet path
 - validation checks run
 - unresolved content or design decisions
