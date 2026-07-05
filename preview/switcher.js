@@ -5,12 +5,7 @@
   const frame = document.getElementById("previewFrame");
   const openLink = document.getElementById("openLink");
 
-  function brandFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get("brand");
-  }
-
-  function setBrand(id, updateUrl) {
+  function setBrand(id) {
     const brand = brands.find((item) => item.id === id) || brands[0];
     if (!brand) {
       frame.removeAttribute("src");
@@ -21,11 +16,6 @@
     frame.src = brand.path;
     openLink.href = brand.path;
     document.title = `${brand.name} Brand Preview`;
-    if (updateUrl) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("brand", brand.id);
-      window.history.replaceState(null, "", url);
-    }
   }
 
   for (const brand of brands) {
@@ -35,6 +25,6 @@
     select.appendChild(option);
   }
 
-  select.addEventListener("change", () => setBrand(select.value, true));
-  setBrand(brandFromUrl() || defaultBrand, true);
+  select.addEventListener("change", () => setBrand(select.value));
+  setBrand(defaultBrand);
 })();
