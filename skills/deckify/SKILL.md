@@ -85,7 +85,8 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - render or inspect previews/contact sheets of the PPTX template pack
    - choose the closest template by structure, density, chrome, and content job
    - default to the plain slide template when no specialized template fits
-   - do not choose from filenames, metadata, or CSS alone
+   - do not choose from folder names, filenames, descriptions, CSS, or metadata
+     alone; template folders may be historical misnomers
    - load the selected template's metadata from the brand pack
 4. Delegate each slide to a subagent running
    [$perfect-slide](/Users/hq/projects/Everyday-Skills/skills/perfect-slide/SKILL.md):
@@ -159,7 +160,8 @@ For each slide, record:
 - Do not use the original source/report deck as the template source unless the
   user explicitly approves that deck as the template pack.
 - Do not choose templates solely from filenames, descriptions, CSS, or metadata.
-  Visual preview drives selection.
+  Folder names can be historical misnomers; visual preview and template
+  metadata together drive selection.
 - Do not create or restructure brand packs inside Deckify.
 - Do not report brand-folder structure as if it is part of deck creation.
 - Do not place new opaque cards, white boxes, table shells, or panels over
