@@ -257,7 +257,8 @@ brands without committing the private brand names or assets.
 The preview must show, at minimum:
 
 - color tokens
-- typography/typeset hierarchy
+- typography/typeset hierarchy, including display, H1, H2, H3, lead, body,
+  caption, metadata, small text, and link specimens
 - lists
 - chips/badges
 - cards, stats, callouts, and media surfaces
@@ -360,6 +361,8 @@ update or use.
     controls, forms, labels, selects, data rows, modals, media cards, and any
     relevant artifact targets such as report blocks, video overlays, and deck
     slide templates
+  - mark the typeset specimens with `data-type-style` values for `display`,
+    `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`, `small`, and `link`
   - show reusable brand primitives and generated editable templates, not
     source-specific artifact content
   - ensure the preview can be served and hot reloaded by the lightweight

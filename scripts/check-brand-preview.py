@@ -32,11 +32,25 @@ ARTIFACT_SECTIONS = {
     "video-overlays",
 }
 
+TYPESET_STYLES = {
+    "display",
+    "h1",
+    "h2",
+    "h3",
+    "lead",
+    "body",
+    "caption",
+    "meta",
+    "small",
+    "link",
+}
+
 
 class PreviewParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.sections: set[str] = set()
+        self.typeset_styles: set[str] = set()
         self.controls: dict[str, int] = {
             "button": 0,
             "input": 0,
@@ -51,6 +65,9 @@ class PreviewParser(HTMLParser):
         section = attr_map.get("data-brand-section")
         if section:
             self.sections.add(section)
+        typeset_style = attr_map.get("data-type-style")
+        if typeset_style:
+            self.typeset_styles.add(typeset_style)
         if tag in self.controls:
             self.controls[tag] += 1
         if attr_map.get("aria-label"):
@@ -80,6 +97,10 @@ def check_brand_preview(brand_dir: pathlib.Path) -> list[str]:
 
     if not (parser.sections & ARTIFACT_SECTIONS):
         failures.append(f"{brand_dir}: missing at least one artifact preview section: {', '.join(sorted(ARTIFACT_SECTIONS))}")
+
+    missing_typeset = sorted(TYPESET_STYLES - parser.typeset_styles)
+    if missing_typeset:
+        failures.append(f"{brand_dir}: incomplete typeset preview, missing: {', '.join(missing_typeset)}")
 
     if parser.controls["button"] < 4:
         failures.append(f"{brand_dir}: preview should include multiple button states")
