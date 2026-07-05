@@ -65,6 +65,31 @@ When sources conflict, preserve evidence in notes and prefer official brand
 guidelines over rendered marketing pages, rendered app pages over screenshots,
 and vector/source assets over raster approximations.
 
+The objective is not to recreate the reference artifact. The objective is to
+extract the brand system behind it and populate the brand schema with reusable
+guidelines, elements, assets, and visuals that future artifact skills can use.
+
+For every reference, classify findings into these schema categories:
+
+- Tokens: colors, typography, spacing, radii, borders, shadows, motion, and
+  media treatments.
+- Assets: logos, lockups, marks, backgrounds, patterns, icons, imagery, and
+  source/reference renders.
+- Chrome: page or slide furniture such as headers, footers, page numbers,
+  watermarks, section labels, divider treatments, and cover framing.
+- Primitives: reusable cards, chips, type blocks, stat/KPI blocks, tables,
+  callouts, media frames, captions, overlays, and layout containers.
+- Templates: placeholder PPTX, PDF, HTML, React, or video examples that use the
+  extracted brand system without copying the source artifact's specific
+  content.
+- Rules and lessons: brand usage constraints, repeated composition patterns,
+  extraction caveats, known mistakes, and fields that still need approval.
+
+Keep source-specific content only as evidence in `source_refs`, `lessons.md`,
+or separate reference renders. Do not expose it as a reusable primitive,
+template, or default preview unless the user explicitly asks to reproduce the
+source artifact.
+
 ## Required Fields
 
 Every brand pack should define these fields or explicitly mark them unknown:
@@ -94,10 +119,12 @@ Every brand pack should define these fields or explicitly mark them unknown:
     "mark": {},
     "cover": {},
     "icons": {},
-    "imagery": {}
+    "imagery": {},
+    "reference_renders": {}
   },
   "chrome": {},
   "components": {},
+  "templates": {},
   "preview": {
     "entry": "preview/index.html",
     "serve": "./scripts/serve-brand-preview.sh brands/brand-id 8765",
@@ -120,6 +147,7 @@ brands/<brand-id>/
   rules.md
   lessons.md
   assets/
+    reference/
   components/
     react/
       README.md
@@ -133,6 +161,7 @@ brands/<brand-id>/
     pptx/
       slide-templates.md
       layout-tokens.json
+      templates/
     pdf/
       report.css
       report-blocks.html
@@ -161,6 +190,13 @@ evidence only. Build reusable PPTX template files with placeholder fields for
 titles, body copy, dates, section labels, metrics, page numbers, and media.
 Do not turn the source deck's specific project text into reusable template
 content unless the user explicitly asks to reproduce that deck.
+
+When extracting visuals from a PPTX, keep two separate sets when possible:
+
+- reference renders: literal renders of the source slides, stored only as
+  evidence for comparison and extraction
+- template renders: renders of generated placeholder PPTX templates, used by
+  the styleguide preview and consuming deck workflows
 
 ## Preview Server
 
@@ -241,8 +277,11 @@ update or use.
      justified from the source
 3. Populate brand data:
    - fill `brand.json` required fields
+   - map extracted evidence into tokens, assets, chrome, primitives,
+     templates, rules, and unknowns
    - add `rules.md` for usage rules and `lessons.md` for mistakes to avoid
-   - store source assets under `assets/` with clear filenames
+   - store extracted reusable assets under `assets/` with clear filenames
+   - store source/reference renders separately from generated template renders
 4. Add components:
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
@@ -259,11 +298,17 @@ update or use.
    - create `preview/index.html` for the brand
    - include sections for typeset, chips, cards, stats, report/PDF blocks,
      video overlays, and deck slide templates
+   - show reusable brand primitives and generated placeholder templates, not
+     source-specific artifact content
    - ensure the preview can be served by the lightweight static server helper
 6. Validate:
    - required fields exist or are listed in `unknowns`
    - asset paths resolve
+   - extracted findings are represented in the schema rather than only in
+     screenshots or prose
    - generic components do not contain stale company-specific sample content
+   - generated templates contain placeholders rather than copied source
+     document text
    - colors used by components appear in the token map
    - React components typecheck/build when a React project exists
    - HTML primitives render without missing CSS when previewed
