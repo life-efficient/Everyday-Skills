@@ -25,8 +25,8 @@ A complete brand pack can include:
    - headers, footers, page numbers, watermarks, lockup placement
    - cover, divider, content, closing, lower-third, and overlay treatments
 4. Component primitives:
-   - cards, chips/badges, typography blocks, buttons, icon buttons, lists,
-     stats/KPIs, tables, timeline items, callouts, media cards, and captions
+   - cards, chips/badges, typography blocks, lists, data rows, stats/KPIs,
+     tables, timeline items, callouts, media treatments, and captions
    - HTML/CSS primitives as the portable default for previews, PDF/report
      rendering, browser-rendered decks, and cross-output inspection
    - PPTX-ready deck primitives when the final output is a presentation
@@ -268,17 +268,7 @@ The preview must show, at minimum:
 - lists
 - chips/badges
 - cards, stats, callouts, and media surfaces
-- buttons, including primary/default, secondary, outline, destructive, ghost,
-  disabled, hover-ready, focus-ready, icon-only, icon+label, and small/medium/
-  large size examples
-- toggles/switches and segmented controls with visible selected/unselected
-  states and accessible state attributes
-- forms, labels, inputs, textareas, dropdown/select controls, placeholders,
-  disabled states, and invalid-ready treatment where relevant
 - data/table row treatments
-- modal/dialog treatments with visible backdrop, title/description, close or
-  cancel affordance, confirmation/destructive actions, and scroll-safe body
-  treatment when long content is shown
 - report/PDF page blocks
 - video overlay primitives when available
 - deck slide templates such as cover, divider, summary, content, KPI/stat, and
@@ -337,6 +327,9 @@ update or use.
    - browse websites when the user asks to extract from a live site
    - for PPTX/PDF/image sources, extract assets and sample only what can be
      justified from the source
+   - extract logo, lockup, and mark assets from source files when present;
+     prefer original SVG/EMF/vector media or transparent PNGs over screenshots,
+     and record any uncertainty in `unknowns`
    - for PPTX sources with reusable slide templates, invoke
      `$extract-deck-templates` and consume its generated template folders,
      metadata, renders, and review notes
@@ -370,10 +363,8 @@ update or use.
 5. Add or refresh the preview:
   - create `preview/index.html` for the brand
   - include machine-checkable `data-brand-section` sections for colors,
-    typeset, lists, chips, cards, toggles, buttons, icon buttons, segmented
-    controls, forms, labels, selects, data rows, modals, media cards, and any
-    relevant artifact targets such as report blocks, video overlays, and deck
-    slide templates
+    typeset, lists, chips, cards, data rows, and any relevant artifact targets
+    such as report blocks, video overlays, and deck slide templates
   - render typeset specimens from `components/typography.json` rather than
     defining font names, weights, sizes, and usage rules only in preview markup;
     include `display`, `h1`, `h2`, `h3`, `lead`, `body`, `caption`, `meta`,
