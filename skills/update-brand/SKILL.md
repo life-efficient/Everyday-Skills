@@ -79,9 +79,9 @@ For every reference, classify findings into these schema categories:
   watermarks, section labels, divider treatments, and cover framing.
 - Primitives: reusable cards, chips, type blocks, stat/KPI blocks, tables,
   callouts, media frames, captions, overlays, and layout containers.
-- Templates: placeholder PPTX, PDF, HTML, React, or video examples that use the
-  extracted brand system without copying the source artifact's specific
-  content.
+- Templates: faithful editable PPTX, PDF, HTML, React, or video starting
+  points that use the extracted brand system without copying the source
+  artifact's specific content.
 - Rules and lessons: brand usage constraints, repeated composition patterns,
   extraction caveats, known mistakes, and fields that still need approval.
 
@@ -162,6 +162,9 @@ brands/<brand-id>/
       slide-templates.md
       layout-tokens.json
       templates/
+        <template-id>/
+          template.pptx
+          metadata.json
     pdf/
       report.css
       report-blocks.html
@@ -186,17 +189,25 @@ Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
 
 When a PPTX is used as a reference source, treat the original slide content as
-evidence only. Build reusable PPTX template files with placeholder fields for
-titles, body copy, dates, section labels, metrics, page numbers, and media.
-Do not turn the source deck's specific project text into reusable template
-content unless the user explicitly asks to reproduce that deck.
+evidence only. Build reusable PPTX template files as faithful editable starting
+points: preserve the source's proven geometry, colors, typography, chrome, and
+visual treatments as closely as the local toolchain permits, but replace
+source-specific content with neutral sample content, placeholders, or empty
+editable regions. Do not reduce templates to a fixed variable-substitution
+form; future deck generation must be able to move, add, delete, resize, and
+rewrite elements when the content demands it.
+
+Prefer one PPTX file per reusable slide template rather than one combined
+template deck. Each template should have its own metadata describing name,
+purpose, evidence/source slides, best-use cases, editable regions, required
+assets, known constraints, and review notes.
 
 When extracting visuals from a PPTX, keep two separate sets when possible:
 
 - reference renders: literal renders of the source slides, stored only as
   evidence for comparison and extraction
-- template renders: renders of generated placeholder PPTX templates, used by
-  the styleguide preview and consuming deck workflows
+- template renders: renders of generated editable PPTX templates, used by the
+  styleguide preview and consuming deck workflows
 
 ## Preview Server
 
@@ -226,11 +237,12 @@ The preview must show, at minimum:
   slide at near full-screen size without leaving the styleguide
 
 When deck templates are derived from an actual PPTX or generated PPTX output,
-create placeholder PPTX files first, then show those generated template slides
-as exported slide renders in the preview. Do not present hand-recreated HTML as
-the visual source of truth for a PPTX template, and do not preview copied
-source-slide content as though it were reusable. HTML primitives may still
-document reusable cards, chips, typeset, report blocks, and video overlays.
+create faithful editable PPTX template files first, then show those generated
+template slides as exported slide renders in the preview. Do not present
+hand-recreated HTML as the visual source of truth for a PPTX template, and do
+not preview copied source-slide content as though it were reusable. HTML
+primitives may still document reusable cards, chips, typeset, report blocks,
+and video overlays.
 
 The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
@@ -285,9 +297,10 @@ update or use.
 4. Add components:
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
-   - create PPTX-ready deck template notes/tokens and placeholder `.pptx`
-     template files when decks are in scope
-   - export representative slide renders from the generated placeholder PPTX
+   - create PPTX-ready deck template notes/tokens and faithful editable `.pptx`
+     template files when decks are in scope, preferably one file per template
+     with metadata
+   - export representative slide renders from the generated editable PPTX
      templates and use those renders in the preview's deck template section
    - create PDF-ready report CSS/blocks when reports are in scope
    - create React primitives only when a React app, Remotion video, or similar
@@ -298,7 +311,7 @@ update or use.
    - create `preview/index.html` for the brand
    - include sections for typeset, chips, cards, stats, report/PDF blocks,
      video overlays, and deck slide templates
-   - show reusable brand primitives and generated placeholder templates, not
+   - show reusable brand primitives and generated editable templates, not
      source-specific artifact content
    - ensure the preview can be served by the lightweight static server helper
 6. Validate:
@@ -307,8 +320,9 @@ update or use.
    - extracted findings are represented in the schema rather than only in
      screenshots or prose
    - generic components do not contain stale company-specific sample content
-   - generated templates contain placeholders rather than copied source
-     document text
+   - generated templates avoid copied source document text, are editable, and
+     are visually compared against the reference renders for color, type,
+     layout, chrome, and spacing fidelity
    - colors used by components appear in the token map
    - React components typecheck/build when a React project exists
    - HTML primitives render without missing CSS when previewed
@@ -329,6 +343,9 @@ update or use.
 - Do not redraw logos or marks if source assets exist or can be extracted.
 - Do not put product-specific workflow examples inside reusable brand
   components.
+- Do not treat placeholder text replacement as the whole template strategy.
+  Templates are editable starting points that later artifact skills can adapt
+  and correct visually.
 - Do not leave a brand pack with only colors and no asset/chrome guidance when
   the source includes logos, cover treatments, or repeated layouts.
 - Do not create React components for a static-only pipeline unless there is a

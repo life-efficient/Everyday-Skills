@@ -69,23 +69,29 @@ Check in this order:
      `commitments-table`, `timeline`, `initiative-card`, and `section-divider`
    - copy proven patterns and edit content in place when precise geometry
      matters
-   - when deriving reusable templates from a source deck, replace source
-     content with explicit placeholders such as `{{TITLE}}`, `{{DATE}}`,
-     `{{SECTION_01}}`, `{{METRIC_VALUE}}`, and `{{BODY_COPY}}`
+   - when deriving reusable templates from a source deck, create faithful
+     editable starting-point PPTX files that preserve the source layout,
+     typography, color, and chrome while removing source-specific content
+   - prefer one PPTX file per reusable slide template, with metadata describing
+     purpose, source evidence, best-use cases, editable regions, constraints,
+     and visual review notes
 5. Generate or restructure:
    - keep source files, brand packs, recipes, layout patterns, previews, and
      generated exports in separate folders
    - treat PPTX as the final presentation target when a deck deliverable is
      requested
+   - for each new slide, choose the closest reusable template PPTX, copy it as
+     the slide starting point, then edit the copied slide to fit the target
+     content and narrative
    - use HTML preview templates as the lightweight inspection layer, not as a
      replacement for PPTX output when the user needs slides
    - replace hardcoded company names in generic layouts with brand tokens or
      content fields
    - leave real brand assets as linked files rather than redrawing marks
-   - create placeholder PPTX template files for reusable layouts; use source
-     slides as evidence, not as copied template content
+   - create faithful editable PPTX template files for reusable layouts; use
+     source slides as evidence, not as copied template content
    - when template examples come from a real PPTX or generated PPTX, preview
-     rendered placeholder template slides rather than HTML recreations or
+     rendered editable template slides rather than HTML recreations or
      copied source-slide content
 6. Validate:
    - check every required brand asset is present
@@ -95,6 +101,10 @@ Check in this order:
    - preview the selected brand styleguide when deck slide templates or chrome
      are being changed
    - render or preview the deck when the local toolchain supports it
+   - compare rendered output against the selected template/reference for color,
+     font, layout, chrome, spacing, alignment, and overflow regressions
+   - correct visible design failures after render review before treating the
+     deck as done
 7. Report:
    - state the selected brand and deck recipe
    - list files created or changed
@@ -139,8 +149,11 @@ organization-specific deck recipes.
 
 - Do not hardcode one organization's brand into generic layout patterns.
 - Do not copy a reference deck's specific project content into reusable
-  templates. Replace it with placeholders unless the user explicitly asks to
-  reproduce the source deck.
+  templates. Replace it with neutral editable sample content, placeholders, or
+  empty regions unless the user explicitly asks to reproduce the source deck.
+- Do not treat templates as simple variable forms. A selected template is a
+  design starting point to edit: move, add, delete, resize, rewrite, and adapt
+  elements as needed for the target content.
 - Do not split every deck type into a separate skill by default; prefer recipes
   until the workflow itself diverges.
 - Do not invent, redraw, or approximate real logos and lockups when assets are
@@ -156,7 +169,7 @@ organization-specific deck recipes.
   previews.
 - Do not use hand-recreated HTML as the visual source of truth for a PPTX
   template when a source PPTX or generated PPTX render exists. The preview
-  should show exported renders of placeholder PPTX templates so thumbnail and
+  should show exported renders of editable PPTX templates so thumbnail and
   fullscreen inspection do not drift from PowerPoint geometry.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
