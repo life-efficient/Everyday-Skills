@@ -156,6 +156,12 @@ Choose the component target from the destination:
 Component primitives should be brand-owned but product-neutral. They should
 show reusable surfaces and states, not one feature's data model.
 
+When a PPTX is used as a reference source, treat the original slide content as
+evidence only. Build reusable PPTX template files with placeholder fields for
+titles, body copy, dates, section labels, metrics, page numbers, and media.
+Do not turn the source deck's specific project text into reusable template
+content unless the user explicitly asks to reproduce that deck.
+
 ## Preview Server
 
 Every brand pack should include a lightweight styleguide preview at
@@ -184,11 +190,11 @@ The preview must show, at minimum:
   slide at near full-screen size without leaving the styleguide
 
 When deck templates are derived from an actual PPTX or generated PPTX output,
-show those templates as exported slide renders in the preview. Do not present
-hand-recreated HTML as the visual source of truth for a PPTX template, because
-responsive HTML can drift from PowerPoint geometry between thumbnail and
-fullscreen views. HTML primitives may still document reusable cards, chips,
-typeset, report blocks, and video overlays.
+create placeholder PPTX files first, then show those generated template slides
+as exported slide renders in the preview. Do not present hand-recreated HTML as
+the visual source of truth for a PPTX template, and do not preview copied
+source-slide content as though it were reusable. HTML primitives may still
+document reusable cards, chips, typeset, report blocks, and video overlays.
 
 The color token section should be compact and role-based by default, with
 groups for Brand, Neutral, Text, Surface, and Semantic. Use small swatches and
@@ -240,9 +246,10 @@ update or use.
 4. Add components:
    - create HTML primitives for cards, chips, typeset blocks, stats, callouts,
      media cards, and video overlays as the portable default
-   - create PPTX-ready deck template notes/tokens when decks are in scope
-   - export representative slide renders for PPTX-derived templates and use
-     those renders in the preview's deck template section
+   - create PPTX-ready deck template notes/tokens and placeholder `.pptx`
+     template files when decks are in scope
+   - export representative slide renders from the generated placeholder PPTX
+     templates and use those renders in the preview's deck template section
    - create PDF-ready report CSS/blocks when reports are in scope
    - create React primitives only when a React app, Remotion video, or similar
      renderer is in scope

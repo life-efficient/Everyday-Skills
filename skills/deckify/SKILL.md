@@ -69,6 +69,9 @@ Check in this order:
      `commitments-table`, `timeline`, `initiative-card`, and `section-divider`
    - copy proven patterns and edit content in place when precise geometry
      matters
+   - when deriving reusable templates from a source deck, replace source
+     content with explicit placeholders such as `{{TITLE}}`, `{{DATE}}`,
+     `{{SECTION_01}}`, `{{METRIC_VALUE}}`, and `{{BODY_COPY}}`
 5. Generate or restructure:
    - keep source files, brand packs, recipes, layout patterns, previews, and
      generated exports in separate folders
@@ -79,8 +82,11 @@ Check in this order:
    - replace hardcoded company names in generic layouts with brand tokens or
      content fields
    - leave real brand assets as linked files rather than redrawing marks
+   - create placeholder PPTX template files for reusable layouts; use source
+     slides as evidence, not as copied template content
    - when template examples come from a real PPTX or generated PPTX, preview
-     them as exported slide renders rather than HTML recreations
+     rendered placeholder template slides rather than HTML recreations or
+     copied source-slide content
 6. Validate:
    - check every required brand asset is present
    - scan for prohibited redraws, stale company-specific strings in generic
@@ -132,6 +138,9 @@ organization-specific deck recipes.
 ## Guardrails
 
 - Do not hardcode one organization's brand into generic layout patterns.
+- Do not copy a reference deck's specific project content into reusable
+  templates. Replace it with placeholders unless the user explicitly asks to
+  reproduce the source deck.
 - Do not split every deck type into a separate skill by default; prefer recipes
   until the workflow itself diverges.
 - Do not invent, redraw, or approximate real logos and lockups when assets are
@@ -147,8 +156,8 @@ organization-specific deck recipes.
   previews.
 - Do not use hand-recreated HTML as the visual source of truth for a PPTX
   template when a source PPTX or generated PPTX render exists. The preview
-  should show exported slide renders so thumbnail and fullscreen inspection do
-  not drift from PowerPoint geometry.
+  should show exported renders of placeholder PPTX templates so thumbnail and
+  fullscreen inspection do not drift from PowerPoint geometry.
 - Do not commit private project/client brand folders. Keep `brands/plain`
   tracked as the starter and ignore other `brands/*` folders by default unless
   the user explicitly asks to publish them.
