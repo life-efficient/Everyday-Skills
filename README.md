@@ -1,6 +1,6 @@
 # Everyday Skills
 
-Copy this into a new agent thread before asking it to install or use this repo:
+Copy this into your agent (Codex/Claude Code)
 
 ```text
 Install the Everyday Skills by following https://github.com/life-efficient/Everyday-Skills/blob/main/INSTALL_FOR_AGENTS.md.
