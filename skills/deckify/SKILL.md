@@ -11,12 +11,13 @@ creation skill.
 
 ## Contract
 
-Deckify owns three things:
+Deckify owns four things:
 
-1. Turning prepared slide content into a slide sequence.
-2. Selecting and instancing the best PPTX template for each slide.
-3. Delegating each slide to `$perfect-slide` and assembling the completed slide
-   outputs into the final deck.
+1. Finding the relevant brand pack and passing it down to slide workers.
+2. Selecting and instancing the most appropriate PPTX template for each slide.
+3. Delegating each slide to `$perfect-slide`.
+4. Combining the completed single-slide PPTX outputs and validating the final
+   deck.
 
 Deckify does not create brand packs. If the brand pack is missing or
 insufficient, pause and route that work to `$update-brand` or the user's
@@ -57,14 +58,16 @@ the per-slide perfection loop.
 Use the user's supplied files and existing project artifacts in this order:
 
 1. A comprehensive slide-content `.txt` file, if one already exists.
-2. A storyboard, outline, analysis memo, source report, or data file that can be
-   converted into a slide-content `.txt` file.
-3. A PPTX template pack or reference PPTX approved by the user.
-4. The relevant brand folder, if present.
+2. A storyboard, outline, analysis memo, source report, or data file that can
+   feed `$source-synthesis`, `$deck-structure`, or
+   `$slide-content-planner`.
+3. The relevant brand folder, which should contain template PPTX files for
+   various slide types.
 
-If slide content has not been prepared, create it first. Following the
-`$presentations:Presentations` workspace convention, generated intermediate prose
-artifacts should be `.txt` files. The slide-content `.txt` file may use
+If slide content has not been prepared, route the upstream content work through
+the hierarchy above before slide generation. Following the
+`$presentations:Presentations` workspace convention, generated intermediate
+prose artifacts should be `.txt` files. The slide-content `.txt` file may use
 markdown-like headings and bullets for structure, but it must contain only
 content: everything that will be mentioned on each slide, including numbers,
 labels, evidence, examples, caveats, and source notes. It must not describe
@@ -72,19 +75,20 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
 
 ## Workflow
 
-1. Prepare the slide-content file:
-   - find an existing slide-content `.txt` file when available
-   - if it does not exist, run or delegate the upstream hierarchy:
-     `$source-synthesis`, then `$deck-structure`, then
-     `$slide-content-planner`
-   - keep the file comprehensive enough that a slide worker can build one slide
-     without rereading all source documents
-   - do not include design instructions in this file
-2. Set the deck structure:
-   - decide where section breaks belong
-   - decide whether a contents/table-of-contents slide is needed
-   - decide the complete slide order before building individual slides
-   - record the slide list and content-file anchors in a short build ledger
+1. If research needs conducting, source files need synthesizing, or no
+   source-grounded synthesis exists, run or delegate `$source-synthesis`.
+2. If an overview plan for the deck does not already exist, run or delegate
+   `$deck-structure` to define the section architecture, contents-page entries,
+   section-divider placement, and section overviews.
+3. If slide-by-slide content breakdown files do not already exist, run or
+   delegate `$slide-content-planner` to create comprehensive content-only mini
+   reports for each slide.
+   - keep these files comprehensive enough that a slide worker can build one
+     slide without rereading all source documents
+   - do not include design instructions in slide-content files
+4. Set the deck build ledger:
+   - record the slide list, section breaks, content-file anchors, and chosen
+     brand pack
    - define deck-run global anti-patterns, covering alignment, Arabic or RTL
      ordering, overlap, overflow, template-surface discipline, font sizing,
      stale source text, brand fidelity, inconsistent edge anchors across
@@ -93,14 +97,14 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - define content-specific per-slide anti-patterns for slides with risks that
      come from this deck's content, such as unusually dense data, heatmaps,
      mixed Arabic/English labels, charts, or comparison tables
-3. For each slide, choose the template visually:
+5. For each slide, choose the template visually:
    - render or inspect previews/contact sheets of the PPTX template pack
    - choose the closest template by structure, density, chrome, and content job
    - default to the plain slide template when no specialized template fits
    - do not choose from folder names, filenames, descriptions, CSS, or metadata
      alone; template folders may be historical misnomers
    - load the selected template's metadata from the brand pack
-4. Delegate each slide to a subagent running
+6. Delegate each slide to a subagent running
    [$perfect-slide](/Users/hq/projects/Everyday-Skills/skills/perfect-slide/SKILL.md):
    - first run `scripts/build_slide_delegation_context.py` with the brand pack,
      selected template metadata, slide id, and project anti-pattern files to
@@ -115,7 +119,7 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
    - when a delegated slide appears stuck, inspect its review log before
      interrupting the worker; decide whether to let it continue, change the
      content contract, assign a different template, or declare a design blocker
-5. Assemble and validate the full deck:
+7. Assemble and validate the full deck:
    - combine the completed slide instances into one PPTX
    - render a contact sheet for the full deck
    - inspect section dividers, contents slides, dense slides, and closing slides
