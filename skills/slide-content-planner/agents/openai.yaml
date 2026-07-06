@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slide Content Planner"
+  short_description: "Write content-only mini reports for each slide before deck generation."
+  default_prompt: "Use $slide-content-planner to turn the approved synthesis and section plan into comprehensive slide-content .txt contracts for deckify."

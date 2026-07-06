@@ -22,6 +22,15 @@ Deckify does not create brand packs. If the brand pack is missing or
 insufficient, pause and route that work to `$update-brand` or the user's
 preferred brand-ingestion workflow.
 
+Deckify also should not perform deep source analysis inline. When prepared
+slide content is missing, route the upstream content work through:
+
+1. `$source-synthesis` for the comprehensive source-grounded analysis
+2. `$deck-structure` for sections, contents-page entries, and section-divider
+   placement
+3. `$slide-content-planner` for comprehensive content-only mini reports for
+   each slide
+
 ## Presentation Execution Dependency
 
 Use `$presentations:Presentations` for PowerPoint execution mechanics: workspace
@@ -65,8 +74,9 @@ layout, visual treatment, icons, colors, or how the slide should be designed.
 
 1. Prepare the slide-content file:
    - find an existing slide-content `.txt` file when available
-   - if it does not exist, create one from the source material or delegate that
-     work to the best content-analysis skill or agent
+   - if it does not exist, run or delegate the upstream hierarchy:
+     `$source-synthesis`, then `$deck-structure`, then
+     `$slide-content-planner`
    - keep the file comprehensive enough that a slide worker can build one slide
      without rereading all source documents
    - do not include design instructions in this file

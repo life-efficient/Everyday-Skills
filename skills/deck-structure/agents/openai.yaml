@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deck Structure"
+  short_description: "Define presentation sections, contents entries, and section-divider placement."
+  default_prompt: "Use $deck-structure to turn the synthesis into a narrative section plan with section names, overviews, and divider placement."

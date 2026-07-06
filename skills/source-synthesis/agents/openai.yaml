@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Synthesis"
+  short_description: "Build an evidence-backed analytical base from multiple input sources."
+  default_prompt: "Use $source-synthesis to read the provided source material deeply and create a comprehensive evidence-backed synthesis for later report or deck planning."
