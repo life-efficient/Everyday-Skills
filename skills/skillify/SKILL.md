@@ -33,7 +33,11 @@ context. The output should be a small, durable skill folder, not a long essay.
    - `assets/` for reusable output material
 6. Add or update `agents/openai.yaml` with human-facing display metadata.
 7. Add tests using `skill-testing` when the skill is more than a tiny wrapper.
-8. Verify the skill is available immediately:
+8. Install the skill so it is immediately usable:
+   - for local skills, create or update `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` with the finished skill folder
+   - for repo-owned skills, create or refresh the symlink under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` so it resolves to the repo skill
+   - do not stop after writing a skill in a project repo unless the installed Codex skill path also points at it
+9. Verify the skill is available immediately:
    - confirm `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md` exists, or that the installed skill symlink resolves to the intended repo skill
    - inspect the resolved `SKILL.md` path, not just the path that was written
    - report the resolved install path and any validation command results back to the user
@@ -48,6 +52,7 @@ context. The output should be a small, durable skill folder, not a long essay.
 - Output expectations tell the agent what to report back.
 - References are linked from `SKILL.md` and loaded only when relevant.
 - Placement is explicit and local by default.
+- Installation is explicit: the skill is copied or symlinked into the active Codex skills directory before success is reported.
 - The installed skill resolves to the intended `SKILL.md` path before success is reported.
 
 ## Anti-Patterns
@@ -57,6 +62,7 @@ context. The output should be a small, durable skill folder, not a long essay.
 - Creating a skill that only says "be careful".
 - Depending on local absolute paths unless the skill is intentionally personal.
 - Creating a new skill in a shared repo by default.
+- Writing a skill but leaving it uninstalled or undiscoverable.
 - Assuming a written skill is usable without checking the installed or symlink-resolved path.
 - Declaring success without a verification step.
 - Adding broad routing language that overlaps every other skill.
