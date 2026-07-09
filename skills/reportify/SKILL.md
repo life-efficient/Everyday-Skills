@@ -158,11 +158,3 @@ document export, revise the layout system before handing it over.
 
 Return only one Markdown link to the primary user-facing deliverable. Use the
 filename as the link text and the absolute local path as the target.
-
-Example:
-
-`[batic-ai-initiative-board-one-pager.pdf](/Users/hq/Documents/Codex/2026-07-09/tr/outputs/batic-ai-initiative-board-one-pager.pdf)`
-
-Do not add surrounding explanation, source summaries, validation summaries, or
-missing-input notes in the final response. Put that supporting detail inside
-the generated report source or review notes instead.
