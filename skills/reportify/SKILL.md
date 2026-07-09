@@ -141,11 +141,11 @@ document export, revise the layout system before handing it over.
 - If the user says the output looks bad, treat it as a template/design failure
   first and revise the layout system before producing more artifacts.
 
-## Headed Design Elements
+## Design Elements
 
 When creating or adapting a report template, define the report's reusable
-headed design elements before rendering. Each headed design element section
-must include only these two bullets: `Styling` and `Anti-patterns`. Do not add a
+design elements before rendering. Each design element section must include only
+these two bullets: `Styling` and `Anti-patterns`. Do not add a
 `Recommended usage` bullet or equivalent usage guidance.
 
 ### Cover / Title Block
