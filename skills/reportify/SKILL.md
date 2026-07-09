@@ -98,10 +98,12 @@ Check in this order:
    - render at least one PDF preview image or contact sheet when the report is
      visually important
 8. Report:
-   - state the source inputs used
-   - link the generated report/PDF
-   - name validation performed
-   - list missing information or items needing human review
+   - keep source inputs, validation performed, missing information, and human
+     review items in the generated source/report notes when useful
+   - make the final user-facing response only a single Markdown link to the
+     primary deliverable, labeled with the filename
+   - use the filename, not a descriptive phrase, as the link text, for example:
+     `[batic-ai-initiative-board-one-pager.pdf](/absolute/path/batic-ai-initiative-board-one-pager.pdf)`
 
 Put user-facing deliverables in the requested destination or current `outputs/`
 folder. Keep scratch files, extracted images, temporary render assets, and
@@ -154,11 +156,13 @@ document export, revise the layout system before handing it over.
 
 ## Output
 
-Report:
+Return only one Markdown link to the primary user-facing deliverable. Use the
+filename as the link text and the absolute local path as the target.
 
-- selected brand and why it was selected
-- source inputs used
-- report structure produced
-- files created, especially the PDF path
-- validation checks run
-- missing sources, uncertain claims, or items requiring human review
+Example:
+
+`[batic-ai-initiative-board-one-pager.pdf](/Users/hq/Documents/Codex/2026-07-09/tr/outputs/batic-ai-initiative-board-one-pager.pdf)`
+
+Do not add surrounding explanation, source summaries, validation summaries, or
+missing-input notes in the final response. Put that supporting detail inside
+the generated report source or review notes instead.
