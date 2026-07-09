@@ -141,6 +141,71 @@ document export, revise the layout system before handing it over.
 - If the user says the output looks bad, treat it as a template/design failure
   first and revise the layout system before producing more artifacts.
 
+## Headed Design Elements
+
+When creating or adapting a report template, define the report's reusable
+headed design elements before rendering. Each headed design element section
+must include only these two bullets: `Styling` and `Anti-patterns`. Do not add a
+`Recommended usage` bullet or equivalent usage guidance.
+
+### Cover / Title Block
+
+- Styling: Define title hierarchy, eyebrow treatment, subtitle rhythm, brand
+  lockup placement, date/status treatment, margin system, and any cover
+  background or panel style.
+- Anti-patterns: Avoid oversized empty covers, decorative treatments that hide
+  the decision context, weak title contrast, generic stock-style visuals, and
+  cover layouts that make the first substantive page feel disconnected.
+
+### Section Header
+
+- Styling: Define heading size, weight, spacing above and below, divider or
+  rule treatment, optional eyebrow, and relationship to surrounding body text.
+- Anti-patterns: Avoid orphan headings, heavy dividers on every small section,
+  inconsistent heading levels, decorative headers that consume report space,
+  and heading styles that look like slide titles inside a document.
+
+### Executive Callout
+
+- Styling: Define border, background, radius, shadow, icon or label treatment,
+  internal padding, heading scale, and body text density for major conclusions
+  or decisions.
+- Anti-patterns: Avoid stacking multiple callouts with equal emphasis, using
+  low-contrast tinted panels, placing long prose in cramped cards, and making
+  callouts look more important than the main recommendation.
+
+### Evidence Table
+
+- Styling: Define header row treatment, column widths, row padding, borders,
+  zebra or no-zebra choice, numeric alignment, caption style, and behavior for
+  long text.
+- Anti-patterns: Avoid tiny table text, columns that force awkward wrapping,
+  repeated heavy gridlines, tables split without repeated headers, and
+  unsupported numbers presented as confirmed facts.
+
+### Stat Block
+
+- Styling: Define number size, label treatment, source or caveat line, grouping
+  grid, spacing, and contrast between primary value and explanation.
+- Anti-patterns: Avoid unsourced metrics, vanity numbers, too many competing
+  stats, ambiguous units, and large numbers whose caveats are hidden elsewhere.
+
+### Figure / Image
+
+- Styling: Define image bounds, crop behavior, caption placement, source line,
+  border or background treatment, and spacing from nearby text.
+- Anti-patterns: Avoid blurry or decorative images, crops that obscure the
+  subject, unlabeled figures, screenshots too small to read, and images that
+  push the report into slide-deck composition.
+
+### Footer / Page Chrome
+
+- Styling: Define page number placement, report title or section marker,
+  confidentiality/status text, rule treatment, and footer spacing.
+- Anti-patterns: Avoid heavy footer furniture, repeated branding that competes
+  with content, inconsistent page numbers, and footer text that crowds body
+  copy or tables.
+
 ## Boundaries
 
 - Do not use this skill for slide decks or presentation template systems.
