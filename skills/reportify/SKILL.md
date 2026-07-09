@@ -143,11 +143,6 @@ document export, revise the layout system before handing it over.
 
 ## Design Elements
 
-When creating or adapting a report template, define the report's reusable
-design elements before rendering. Each design element section must include only
-these two bullets: `Styling` and `Anti-patterns`. Do not add a
-`Recommended usage` bullet or equivalent usage guidance.
-
 ### Cover / Title Block
 
 - Styling: Define title hierarchy, eyebrow treatment, subtitle rhythm, brand
