@@ -35,24 +35,17 @@ Reportify owns long-form report generation:
 
 ## Brand Selection
 
-Before producing the report, inspect available brand packs. Check in this
-order:
+Before producing the report, inspect available brand packs. Use the brand the
+user specified. Otherwise use the only available real brand. If multiple real
+brands are available, ask which brand to use. If no brand exists, use a neutral
+template and state that the report is unbranded.
+
+Check in this order:
 
 1. A brand path explicitly supplied by the user.
 2. `BRAND_GUIDELINES_HOME`, if set.
 3. Repo-local `./brands/`.
 4. The public starter `brands/plain/`, if no real brand exists.
-
-- If the user specified a brand, use that brand.
-- If exactly one real brand is available, use it by default and state that
-  choice.
-- If `plain` and exactly one real brand are available, use the real brand.
-- If multiple real brands are available and the user did not specify one, ask
-  which brand to use before generating.
-- If only `plain` is available, use it as a neutral fallback and state that the
-  report is not client-branded.
-- If no brand pack exists, create an unbranded draft only when the user wants
-  content first; use `$update-brand` first when brand fidelity matters.
 
 ## Workflow
 
@@ -67,6 +60,8 @@ order:
    - use connected knowledge stores when the user asks for context from them
    - browse only when current external facts, source pages, or live websites
      are needed
+   - extract usable facts, figures, claims, tables, quotes, constraints, and
+     source caveats before drafting
    - keep source notes or citations sufficient for review
 3. Choose the brand:
    - apply the Brand Selection rules above
@@ -81,80 +76,81 @@ order:
    - use tables, callouts, figures, and appendices only when they improve scan
      quality or evidence handling
    - preserve exact names, dates, figures, URLs, and requested wording
+   - preserve meaningful source substance instead of summarizing away useful
+     detail
 6. Apply layout and render:
    - use brand tokens and report components rather than ad hoc styling
    - treat PDF as the final report target when a report deliverable is requested
-   - use HTML/CSS as the preferred intermediate and preview layer for PDF
-     rendering
+   - use an existing report template or brand report component system when
+     available
+   - when no template exists, create a minimal reusable HTML/CSS template for
+     the run before generating the PDF
+   - use fixed page-size print styling, reusable components, and PDF preview for
+     polished reports
    - render to PDF when possible
    - keep source and rendered PDF together in the requested output location
 7. Validate:
-   - check that all required sections are present
-   - check that claims are traceable to provided or cited sources
+   - run the content quality checks below
+   - run the visual quality checks below
    - check that brand assets resolve
    - preview the selected brand styleguide when report/PDF components are being
      changed
-   - inspect the PDF for obvious page breaks, orphan headings, clipped content,
-     missing images, unreadable tables, or contrast issues
+   - render at least one PDF preview image or contact sheet when the report is
+     visually important
 8. Report:
    - state the source inputs used
    - link the generated report/PDF
    - name validation performed
    - list missing information or items needing human review
 
-## Suggested Folder Shape
+Put user-facing deliverables in the requested destination or current `outputs/`
+folder. Keep scratch files, extracted images, temporary render assets, and
+source notes separate from final deliverables.
 
-Use this shape for report systems or reusable report runs:
+## Quality Standards
 
-```text
-report-system/
-  brands/
-    .gitignore
-    plain/
-      brand.json
-    <brand-id>/
-      brand.json
-      assets/
-      rules.md
-      report.css
-      components/
-  recipes/
-    <report-type>/
-      recipe.md
-      outline.md
-  reports/
-    <report-slug>/
-      sources/
-      report.md
-      report.html
-      report.pdf
-```
+Reportify output should look designed, not merely exported. The PDF must have a
+clear visual hierarchy, intentional spacing, readable typography, balanced page
+density, and consistent brand application. If the output looks like a default
+document export, revise the layout system before handing it over.
 
-For one-off report generation in a projectless thread, put user-facing
-deliverables in the designated outputs folder and keep scratch files separate.
+### Content Quality
 
-## Guardrails
+- Required sections are present and match the user's decision need.
+- Claims trace to provided, retrieved, or cited sources.
+- Names, dates, figures, URLs, and requested wording are preserved exactly.
+- Facts, analysis, recommendations, and open questions are clearly separated.
+- Important conclusions appear near the front unless the user requested a
+  reference-style report.
+- Confidential or private context stays inside the requested scope.
+- Draft, review-ready, final, or blocked status is stated clearly.
 
-- Do not use `reportify` for slide decks or presentation template systems; use
-  `$deckify`.
+### Visual Quality
+
+- The first page has a strong hierarchy and enough substance to carry the
+  report's purpose.
+- Margins, page size, page numbers, headers, footers, and section rhythm are
+  consistent.
+- Tables, figures, callouts, stat blocks, and captions are readable at normal
+  PDF zoom.
+- Text does not overlap, clip, overflow, or create orphan headings.
+- Page breaks are intentional; no large accidental whitespace appears unless it
+  serves the design.
+- Brand colors, typography, logos, and report chrome support readability rather
+  than copying deck styling blindly.
+- If the user says the output looks bad, treat it as a template/design failure
+  first and revise the layout system before producing more artifacts.
+
+## Boundaries
+
+- Use `$deckify` for slide decks and presentation template systems.
 - Do not invent citations, quotations, dates, figures, or source evidence.
-- Do not silently blur draft and final status. State whether the report is
-  review-ready, final, or blocked by missing inputs.
-- Do not over-brand a report by copying deck chrome that harms readability.
-  Reports need PDF-safe typography, page flow, margins, tables, and citations.
-- Do not treat React as the default report format. Use React only for app or
-  Remotion pipelines; use HTML/CSS or document tooling as the report source and
-  PDF as the final deliverable.
-- Do not bury the decision, recommendation, or conclusion after long background
-  sections unless the user explicitly asks for a reference report.
-- Do not use private or confidential context outside the requested scope.
-- Do not claim PDF validation without opening, rendering, or otherwise checking
-  the actual output.
-- Do not commit private project/client brand folders. Keep `brands/plain`
-  tracked as the starter and ignore other `brands/*` folders by default unless
-  the user explicitly asks to publish them.
-- Do not change report/PDF primitives without also updating the brand preview's
-  report block section when a preview exists.
+- Use HTML/CSS or document tooling as the report source and PDF as the final
+  deliverable for polished reports. Use React only for app or Remotion
+  pipelines.
+- Validate the actual PDF before claiming completion.
+- Use `$update-brand` first when brand fidelity matters and the brand pack does
+  not exist, lacks assets, or needs reusable report/PDF styleguide primitives.
 
 ## Output
 
@@ -166,7 +162,3 @@ Report:
 - files created, especially the PDF path
 - validation checks run
 - missing sources, uncertain claims, or items requiring human review
-
-Use `$update-brand` first when the requested report depends on a brand pack that
-does not exist yet, needs assets extracted from a reference source, or requires
-reusable report/PDF styleguide primitives before generation.
