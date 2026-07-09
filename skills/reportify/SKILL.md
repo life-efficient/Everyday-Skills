@@ -65,8 +65,7 @@ Check in this order:
    - keep source notes or citations sufficient for review
 3. Choose the brand:
    - apply the Brand Selection rules above
-   - if the brand is incomplete, either use `$update-brand` or record the
-     missing fields before proceeding
+   - if the brand is incomplete, record the missing fields before proceeding
 4. Build the report outline:
    - choose sections that match the user's decision need
    - separate facts, analysis, recommendations, and open questions
@@ -102,8 +101,7 @@ Check in this order:
      review items in the generated source/report notes when useful
    - make the final user-facing response only a single Markdown link to the
      primary deliverable, labeled with the filename
-   - use the filename, not a descriptive phrase, as the link text, for example:
-     `[batic-ai-initiative-board-one-pager.pdf](/absolute/path/batic-ai-initiative-board-one-pager.pdf)`
+   - use the filename, not a descriptive phrase, as the link text
 
 Put user-facing deliverables in the requested destination or current `outputs/`
 folder. Keep scratch files, extracted images, temporary render assets, and
@@ -145,14 +143,15 @@ document export, revise the layout system before handing it over.
 
 ## Boundaries
 
-- Use `$deckify` for slide decks and presentation template systems.
+- Do not use this skill for slide decks or presentation template systems.
 - Do not invent citations, quotations, dates, figures, or source evidence.
 - Use HTML/CSS or document tooling as the report source and PDF as the final
   deliverable for polished reports. Use React only for app or Remotion
   pipelines.
 - Validate the actual PDF before claiming completion.
-- Use `$update-brand` first when brand fidelity matters and the brand pack does
-  not exist, lacks assets, or needs reusable report/PDF styleguide primitives.
+- If brand fidelity matters and the brand pack does not exist, lacks assets, or
+  needs reusable report/PDF styleguide primitives, stop and state what brand
+  inputs are missing.
 
 ## Output
 
