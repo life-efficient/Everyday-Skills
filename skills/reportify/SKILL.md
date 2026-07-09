@@ -145,58 +145,80 @@ document export, revise the layout system before handing it over.
 
 ### Cover / Title Block
 
-- Styling: Define title hierarchy, eyebrow treatment, subtitle rhythm, brand
-  lockup placement, date/status treatment, margin system, and any cover
-  background or panel style.
+- Styling: Use the `diffusing.ai` text lockup at top-left in Space Grotesk
+  10-12px semibold with a short 28px warm-ink rule before it. Set the title in
+  Space Grotesk 34-48px, weight 600, black `#000000`, line-height 0.96-1.05,
+  with no negative letter spacing. Use DM Sans 12-16px for subtitle copy in
+  `rgba(0,0,0,.70)`. Keep the page on white or `#F7F8F6`, with optional
+  translucent glass chips using `rgba(255,255,255,.54)`, 999px radius, and
+  `rgba(0,0,0,.10)` border.
 - Anti-patterns: Avoid oversized empty covers, decorative treatments that hide
   the decision context, weak title contrast, generic stock-style visuals, and
   cover layouts that make the first substantive page feel disconnected.
 
 ### Section Header
 
-- Styling: Define heading size, weight, spacing above and below, divider or
-  rule treatment, optional eyebrow, and relationship to surrounding body text.
+- Styling: Use Space Grotesk semibold in black `#000000`; use 18-28px for major
+  report sections and 11-14px for dense one-page reports. Pair with DM Sans
+  body text at `rgba(0,0,0,.70)`. Use 16-24px space above major headings, 4-8px
+  below, and a 1px `rgba(0,0,0,.08)` rule only when the section needs a clear
+  break. Eyebrows should be DM Sans 8-11px uppercase, `rgba(0,0,0,.52)`, with
+  modest tracking.
 - Anti-patterns: Avoid orphan headings, heavy dividers on every small section,
   inconsistent heading levels, decorative headers that consume report space,
   and heading styles that look like slide titles inside a document.
 
 ### Executive Callout
 
-- Styling: Define border, background, radius, shadow, icon or label treatment,
-  internal padding, heading scale, and body text density for major conclusions
-  or decisions.
+- Styling: Use a glass panel: `rgba(255,255,255,.80)` or `rgba(255,255,255,.54)`
+  background, `rgba(0,0,0,.10)` border, 24-34px radius for full report panels
+  or 16-18px radius for dense one-pagers, and `0 24px 80px rgba(20,20,22,.16),
+  inset 0 1px 0 rgba(255,255,255,.75)` shadow. Use a warm-ink `#171411` left
+  rule or compact pill label for emphasis, Space Grotesk heading, and DM Sans
+  body copy with generous internal padding.
 - Anti-patterns: Avoid stacking multiple callouts with equal emphasis, using
   low-contrast tinted panels, placing long prose in cramped cards, and making
   callouts look more important than the main recommendation.
 
 ### Evidence Table
 
-- Styling: Define header row treatment, column widths, row padding, borders,
-  zebra or no-zebra choice, numeric alignment, caption style, and behavior for
-  long text.
+- Styling: Use DM Sans 8-10px for dense tables and 10-11px for normal reports.
+  Set header rows in warm ink `#171411` on `rgba(0,0,0,.04)` or `#F7F8F6`.
+  Use 1px `rgba(0,0,0,.10)` borders, 4-8px cell padding, left-align text, and
+  right-align numbers only when the column is purely numeric. Keep long text
+  columns wider than metric columns and repeat headers if a table splits across
+  pages.
 - Anti-patterns: Avoid tiny table text, columns that force awkward wrapping,
   repeated heavy gridlines, tables split without repeated headers, and
   unsupported numbers presented as confirmed facts.
 
 ### Stat Block
 
-- Styling: Define number size, label treatment, source or caveat line, grouping
-  grid, spacing, and contrast between primary value and explanation.
+- Styling: Set the primary value in Space Grotesk 28-44px, weight 600, black
+  `#000000`; use DM Sans 9-12px labels in `rgba(0,0,0,.52)` and caveats in
+  `rgba(0,0,0,.42)`. Group stats in a two- or three-column grid on white or
+  faint-ink `rgba(0,0,0,.04)` panels with 16-24px padding, 16-24px radius, and
+  restrained borders.
 - Anti-patterns: Avoid unsourced metrics, vanity numbers, too many competing
   stats, ambiguous units, and large numbers whose caveats are hidden elsewhere.
 
 ### Figure / Image
 
-- Styling: Define image bounds, crop behavior, caption placement, source line,
-  border or background treatment, and spacing from nearby text.
+- Styling: Place figures on white or `#F7F8F6` with a 1px `rgba(0,0,0,.10)`
+  border or no border if the image edge is already clear. Use 8-16px radius,
+  preserve full subject visibility, and caption below in DM Sans 8-10px
+  `rgba(0,0,0,.52)` with source/caveat text in `rgba(0,0,0,.42)`. Keep figures
+  within the report grid and reserve enough width for screenshots to be read.
 - Anti-patterns: Avoid blurry or decorative images, crops that obscure the
   subject, unlabeled figures, screenshots too small to read, and images that
   push the report into slide-deck composition.
 
 ### Footer / Page Chrome
 
-- Styling: Define page number placement, report title or section marker,
-  confidentiality/status text, rule treatment, and footer spacing.
+- Styling: Keep chrome quiet: a 1px `rgba(0,0,0,.08)` rule, DM Sans 8-9px text
+  in `rgba(0,0,0,.42)` or `rgba(0,0,0,.52)`, optional short report title on the
+  left, page number on the right, and `diffusing.ai` only where useful. Omit
+  page numbers for single-page memos. Use 8-12mm footer spacing in print PDFs.
 - Anti-patterns: Avoid heavy footer furniture, repeated branding that competes
   with content, inconsistent page numbers, and footer text that crowds body
   copy or tables.
