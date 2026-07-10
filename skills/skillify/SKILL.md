@@ -1,6 +1,6 @@
 ---
 name: skillify
-description: Create or improve Codex skills from repeated workflows. Use when a user wants to turn a task pattern, local procedure, tool setup, repo convention, or operating workflow into a reusable skill with a clear contract, anti-patterns, progressive disclosure, and test plan.
+description: Create or improve agent skills.
 ---
 
 # Skillify
