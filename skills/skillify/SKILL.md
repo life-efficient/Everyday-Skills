@@ -19,7 +19,8 @@ without hidden context.
 - Workflow steps are ordered and executable by a fresh agent.
 - Each workflow step has bullets for details, guidance, tools, or stop
   conditions that apply to that step.
-- Step-specific anti-patterns are comma-separated and tied to workflow steps.
+- `Step Anti-Patterns` contains one bullet for each workflow step; each bullet
+  starts with `Step N:` and lists comma-separated anti-patterns for that step.
 - Overall anti-patterns apply across the whole skill or every step.
 - Extra detail that would bloat a workflow step lives under its own heading and
   is referenced from the relevant step.
@@ -58,7 +59,8 @@ without hidden context.
    - `Contract Checklist` for required properties and done criteria
    - `Workflow` with numbered steps and bullets beneath each step for details
      and guidance
-   - `Step Anti-Patterns` with comma-separated, step-specific wrong paths
+   - `Step Anti-Patterns` with one bullet per workflow step and comma-separated
+     wrong paths for that step
    - `Anti-Patterns` for whole-skill or cross-step wrong paths
    - `Output` describing the final response or artifact shape
 5. Split out bulky or shared detail:
