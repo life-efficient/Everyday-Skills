@@ -5,7 +5,7 @@ description: Create or improve agent skills.
 
 # Skillify
 
-Create or update a clean, compact skill that another Codex session can execute
+Create or update a clean, compact skill that another agent can execute
 without hidden context.
 
 ## Contract Checklist
