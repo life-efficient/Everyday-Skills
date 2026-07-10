@@ -14,13 +14,13 @@ without hidden context.
 - `name` is lowercase hyphen-case, under 64 characters, and matches the folder.
 - `description` says when to use the skill in one sentence.
 - The body starts with a one-line task description, not background.
-- The body includes `Contract Checklist`, `Workflow`, `Step Anti-Patterns`,
-  overall `Anti-Patterns`, and `Output`.
+- The body includes `Contract Checklist`, `Workflow`, overall
+  `Anti-Patterns`, and `Output`.
 - Workflow steps are ordered and executable by a fresh agent.
 - Each workflow step has bullets for details, guidance, tools, or stop
   conditions that apply to that step.
-- `Step Anti-Patterns` contains one bullet for each workflow step; each bullet
-  starts with `Step N:` and lists comma-separated anti-patterns for that step.
+- Each workflow step includes an `Anti-patterns:` bullet with comma-separated
+  anti-patterns for that step.
 - Overall anti-patterns apply across the whole skill or every step.
 - Extra detail that would bloat a workflow step lives under its own heading and
   is referenced from the relevant step.
@@ -40,11 +40,16 @@ without hidden context.
    - identify the task the agent must complete
    - identify what successful completion looks like
    - identify common wrong paths, blockers, and premature success claims
+   - Anti-patterns: capturing preferences instead of repeatable actions,
+     missing the trigger phrase, omitting the success condition, omitting
+     explicit non-goals
 2. Decide whether the workflow deserves a skill:
    - create or update one when the process is repeated, fragile,
      domain-specific, tool-specific, or easy to execute incorrectly
    - avoid new skills for one-off preferences, ordinary coding style, or broad
      reminders that do not change execution
+   - Anti-patterns: skillifying ordinary coding style, creating a skill that
+     only says be careful, creating overlapping routing for every task
 3. Decide where the skill belongs before writing files:
    - create new skills under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>`
      by default so the user can use them immediately
@@ -54,15 +59,21 @@ without hidden context.
    - if a skill was mistakenly created in a shared repo, move or copy it to the
      local skills directory, verify the local copy, then remove the shared copy
      if appropriate
+   - Anti-patterns: using the current repo as the default placement, editing a
+     shared skill when the installed skill resolves elsewhere, declaring success
+     before installation
 4. Write the skill in the standard compact format:
    - one-line task description immediately after the title
    - `Contract Checklist` for required properties and done criteria
    - `Workflow` with numbered steps and bullets beneath each step for details
      and guidance
-   - `Step Anti-Patterns` with one bullet per workflow step and comma-separated
-     wrong paths for that step
+   - each workflow step includes an `Anti-patterns:` bullet with
+     comma-separated wrong paths for that step
    - `Anti-Patterns` for whole-skill or cross-step wrong paths
    - `Output` describing the final response or artifact shape
+   - Anti-patterns: writing a long essay, hiding required behavior in
+     background prose, skipping the standard headings, mixing step-specific and
+     global guardrails
 5. Split out bulky or shared detail:
    - create a named heading in `SKILL.md` when the detail is short and needed
      by multiple workflow steps
@@ -70,11 +81,18 @@ without hidden context.
    - `scripts/` for deterministic checks or transformations
    - `assets/` for reusable output material
    - reference each extra heading or file from the workflow step that needs it
+   - Anti-patterns: dumping a manual into `SKILL.md`, creating unused
+     resources, failing to reference extra headings or files from workflow steps
 6. Add or update `agents/openai.yaml` with human-facing display metadata:
    - keep `display_name`, `short_description`, and `default_prompt` aligned
      with the skill
    - ensure `default_prompt` includes the literal `$skill-name` token
+   - Anti-patterns: letting `agents/openai.yaml` drift from `SKILL.md`,
+     expanding `$skill-name` accidentally, using internal implementation
+     language in display metadata
 7. Add tests using `skill-testing` when the skill is more than a tiny wrapper.
+   - Anti-patterns: adding broad tests that do not check the skill contract,
+     skipping tests for fragile workflows
 8. Install the skill so it is immediately usable:
    - for local skills, create or update
      `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` with the finished skill
@@ -84,24 +102,16 @@ without hidden context.
      repo skill
    - do not stop after writing a skill in a project repo unless the installed
      Codex skill path also points at it
+   - Anti-patterns: writing a skill but leaving it undiscoverable, creating a
+     broken symlink, overwriting a user-local skill unintentionally
 9. Verify the skill is available immediately:
    - confirm `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md` exists,
      or that the installed skill symlink resolves to the intended repo skill
    - inspect the resolved `SKILL.md` path, not only the path that was written
    - run the relevant repo or skill validation command when one exists
    - report the resolved install path and any validation command results back to the user
-
-## Step Anti-Patterns
-
-- Step 1: capturing preferences instead of repeatable actions, missing the trigger phrase, omitting the success condition, omitting explicit non-goals.
-- Step 2: skillifying ordinary coding style, creating a skill that only says be careful, creating overlapping routing for every task.
-- Step 3: using the current repo as the default placement, editing a shared skill when the installed skill resolves elsewhere, declaring success before installation.
-- Step 4: writing a long essay, hiding required behavior in background prose, skipping the standard headings, mixing step-specific and global guardrails.
-- Step 5: dumping a manual into `SKILL.md`, creating unused resources, failing to reference extra headings or files from workflow steps.
-- Step 6: letting `agents/openai.yaml` drift from `SKILL.md`, expanding `$skill-name` accidentally, using internal implementation language in display metadata.
-- Step 7: adding broad tests that do not check the skill contract, skipping tests for fragile workflows.
-- Step 8: writing a skill but leaving it undiscoverable, creating a broken symlink, overwriting a user-local skill unintentionally.
-- Step 9: checking only the source path, skipping resolver or repo validation, reporting success without the resolved installed path.
+   - Anti-patterns: checking only the source path, skipping resolver or repo
+     validation, reporting success without the resolved installed path
 
 ## Anti-Patterns
 
