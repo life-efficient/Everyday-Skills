@@ -5,55 +5,101 @@ description: Create or improve agent skills.
 
 # Skillify
 
-Use this skill to design a skill another Codex session can use without hidden
-context. The output should be a small, durable skill folder, not a long essay.
+Create or update a clean, compact skill that another Codex session can execute
+without hidden context.
+
+## Contract Checklist
+
+- Skill frontmatter contains only `name` and `description`.
+- `name` is lowercase hyphen-case, under 64 characters, and matches the folder.
+- `description` says when to use the skill in one sentence.
+- The body starts with a one-line task description, not background.
+- The body includes `Contract Checklist`, `Workflow`, `Step Anti-Patterns`,
+  overall `Anti-Patterns`, and `Output`.
+- Workflow steps are ordered and executable by a fresh agent.
+- Each workflow step has bullets for details, guidance, tools, or stop
+  conditions that apply to that step.
+- Step-specific anti-patterns are comma-separated and tied to workflow steps.
+- Overall anti-patterns apply across the whole skill or every step.
+- Extra detail that would bloat a workflow step lives under its own heading and
+  is referenced from the relevant step.
+- References, scripts, and assets are included only when they reduce repeated
+  work.
+- Placement is explicit and local by default unless the skill is already
+  repo-sourced or the user asks for repo packaging.
+- Installation is explicit: the skill is copied or symlinked into the active
+  Codex skills directory before success is reported.
+- The installed skill resolves to the intended `SKILL.md` path before success is
+  reported.
 
 ## Workflow
 
 1. Capture the repeatable workflow:
-   - what a user says when they need it
-   - what the agent must do
-   - what successful completion looks like
-   - what should explicitly not happen
+   - identify what the user says when they need the skill
+   - identify the task the agent must complete
+   - identify what successful completion looks like
+   - identify common wrong paths, blockers, and premature success claims
 2. Decide whether the workflow deserves a skill:
-   - create one when the process is repeated, fragile, domain-specific, or tool-specific
-   - do not create one for a one-off preference or ordinary coding pattern
+   - create or update one when the process is repeated, fragile,
+     domain-specific, tool-specific, or easy to execute incorrectly
+   - avoid new skills for one-off preferences, ordinary coding style, or broad
+     reminders that do not change execution
 3. Decide where the skill belongs before writing files:
-   - create new skills under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` by default so the user can use them immediately
-   - do not add a new skill to a shared repo merely because the current working directory is that repo
-   - edit a skill inside a shared repo only when the existing installed skill is already sourced from that repo, or when the user explicitly asks to package or publish it there
-   - if a skill was mistakenly created in a shared repo, copy or move it to the local skills directory, verify the local copy exists, then remove the shared copy if appropriate
-4. Write a tight `SKILL.md`:
-   - frontmatter must contain only `name` and `description`
-   - description must include when to use the skill
-   - body must include contract, workflow, guardrails, and output expectations
-5. Add resources only when they reduce repeated work:
+   - create new skills under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>`
+     by default so the user can use them immediately
+   - edit a project or shared repo skill only when the installed skill already
+     resolves there, or when the user explicitly asks to package or publish it
+     there
+   - if a skill was mistakenly created in a shared repo, move or copy it to the
+     local skills directory, verify the local copy, then remove the shared copy
+     if appropriate
+4. Write the skill in the standard compact format:
+   - one-line task description immediately after the title
+   - `Contract Checklist` for required properties and done criteria
+   - `Workflow` with numbered steps and bullets beneath each step for details
+     and guidance
+   - `Step Anti-Patterns` with comma-separated, step-specific wrong paths
+   - `Anti-Patterns` for whole-skill or cross-step wrong paths
+   - `Output` describing the final response or artifact shape
+5. Split out bulky or shared detail:
+   - create a named heading in `SKILL.md` when the detail is short and needed
+     by multiple workflow steps
+   - create `references/` when detail is long, conditional, or rarely needed
    - `scripts/` for deterministic checks or transformations
-   - `references/` for details that should load only when needed
    - `assets/` for reusable output material
-6. Add or update `agents/openai.yaml` with human-facing display metadata.
+   - reference each extra heading or file from the workflow step that needs it
+6. Add or update `agents/openai.yaml` with human-facing display metadata:
+   - keep `display_name`, `short_description`, and `default_prompt` aligned
+     with the skill
+   - ensure `default_prompt` includes the literal `$skill-name` token
 7. Add tests using `skill-testing` when the skill is more than a tiny wrapper.
 8. Install the skill so it is immediately usable:
-   - for local skills, create or update `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` with the finished skill folder
-   - for repo-owned skills, create or refresh the symlink under `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` so it resolves to the repo skill
-   - do not stop after writing a skill in a project repo unless the installed Codex skill path also points at it
+   - for local skills, create or update
+     `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` with the finished skill
+     folder
+   - for repo-owned skills, create or refresh the symlink under
+     `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>` so it resolves to the
+     repo skill
+   - do not stop after writing a skill in a project repo unless the installed
+     Codex skill path also points at it
 9. Verify the skill is available immediately:
-   - confirm `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md` exists, or that the installed skill symlink resolves to the intended repo skill
-   - inspect the resolved `SKILL.md` path, not just the path that was written
+   - confirm `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md` exists,
+     or that the installed skill symlink resolves to the intended repo skill
+   - inspect the resolved `SKILL.md` path, not only the path that was written
+   - run the relevant repo or skill validation command when one exists
    - report the resolved install path and any validation command results back to the user
 
-## Contract Checklist
+## Step Anti-Patterns
 
-- Name is lowercase hyphen-case and under 64 characters.
-- The description is specific enough to trigger in the right situations.
-- The body starts from action, not background.
-- The workflow is ordered and can be executed by a fresh agent.
-- Guardrails include common wrong paths and premature success claims.
-- Output expectations tell the agent what to report back.
-- References are linked from `SKILL.md` and loaded only when relevant.
-- Placement is explicit and local by default.
-- Installation is explicit: the skill is copied or symlinked into the active Codex skills directory before success is reported.
-- The installed skill resolves to the intended `SKILL.md` path before success is reported.
+- Step 1: capturing preferences instead of repeatable actions, missing the trigger phrase, omitting the success condition, omitting explicit non-goals.
+- Step 2: skillifying ordinary coding style, creating a skill that only says be careful, creating overlapping routing for every task.
+- Step 3: using the current repo as the default placement, editing a shared skill when the installed skill resolves elsewhere, declaring success before installation.
+- Step 4: writing a long essay, hiding required behavior in background prose, skipping the standard headings, mixing step-specific and global guardrails.
+- Step 5: dumping a manual into `SKILL.md`, creating unused resources, failing to reference extra headings or files from workflow steps.
+- Step 6: letting `agents/openai.yaml` drift from `SKILL.md`, expanding `$skill-name` accidentally, using internal implementation language in display metadata.
+- Step 7: adding broad tests that do not check the skill contract, skipping tests for fragile workflows.
+- Step 8: writing a skill but leaving it undiscoverable, creating a broken symlink, overwriting a user-local skill unintentionally.
+- Step 9: checking only the source path, skipping resolver or repo validation, reporting success without the resolved installed path.
 
 ## Anti-Patterns
 
@@ -66,3 +112,13 @@ context. The output should be a small, durable skill folder, not a long essay.
 - Assuming a written skill is usable without checking the installed or symlink-resolved path.
 - Declaring success without a verification step.
 - Adding broad routing language that overlaps every other skill.
+
+## Output
+
+Report:
+
+- skill name and edited or created path;
+- installed or symlink-resolved `SKILL.md` path;
+- validation commands run and their results;
+- whether `agents/openai.yaml`, references, scripts, assets, or tests changed;
+- any remaining blockers, missing context, or deliberate non-changes.
