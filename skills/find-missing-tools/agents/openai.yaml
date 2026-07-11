@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Missing Tools"
+  short_description: "Resolve missing MCP tools before fallback"
+  default_prompt: "Use $find-missing-tools to resolve a missing or partially visible MCP tool through targeted discovery before using a fallback."

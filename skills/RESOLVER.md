@@ -9,6 +9,7 @@
 | Extract distinct faithful editable PPTX slide templates from a reference deck | `skills/extract-deck-templates/SKILL.md` |
 | Extract a reusable brand system from a live website or local web app | `skills/extract-brand-from-website/SKILL.md` |
 | Fan out root-level local project TODO items into Codex threads with handoff prompts | `skills/fanout-local-tasks/SKILL.md` |
+| Find a missing or partially visible MCP tool before concluding it is unavailable | `skills/find-missing-tools/SKILL.md` |
 | Split separable work across parallel Codex threads or subagents | `skills/in-parallel/SKILL.md` |
 | Summarize root-level local project TODO items as a numbered what's-next snapshot split by inferred execution mode | `skills/local-whats-next/SKILL.md` |
 | Iterate one PowerPoint slide from a selected PPTX template and content contract until rendered visual review passes | `skills/perfect-slide/SKILL.md` |

@@ -54,6 +54,8 @@ generated renders change.
   primitives.
 - `fanout-local-tasks`: Fan out root-level local project TODO items into Codex
   threads with concise handoff prompts.
+- `find-missing-tools`: Resolve missing or partially visible MCP tools through
+  targeted catalog discovery and direct server inspection before fallback.
 - `in-parallel`: Split separable work across parallel Codex threads or subagents,
   then integrate and verify the results.
 - `local-whats-next`: Summarize root-level local project TODO items as a
@@ -89,6 +91,7 @@ ln -sfn "$repo_root/skills/deckify" "$skills_dir/deckify"
 ln -sfn "$repo_root/skills/dispatch" "$skills_dir/dispatch"
 ln -sfn "$repo_root/skills/extract-brand-from-website" "$skills_dir/extract-brand-from-website"
 ln -sfn "$repo_root/skills/fanout-local-tasks" "$skills_dir/fanout-local-tasks"
+ln -sfn "$repo_root/skills/find-missing-tools" "$skills_dir/find-missing-tools"
 ln -sfn "$repo_root/skills/in-parallel" "$skills_dir/in-parallel"
 ln -sfn "$repo_root/skills/local-whats-next" "$skills_dir/local-whats-next"
 ln -sfn "$repo_root/skills/perfect-slide" "$skills_dir/perfect-slide"
