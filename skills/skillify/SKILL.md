@@ -1,6 +1,6 @@
 ---
 name: skillify
-description: Create or improve agent skills.
+description: Create or improve reusable agent skills. Use when asked to turn a repeatable workflow into a skill, write or revise SKILL.md, or improve a skill's description, instructions, or supporting resources. Do not use merely to execute an existing skill or complete a one-off task; for validation-only requests, use skill-testing.
 ---
 
 # Skillify
@@ -83,6 +83,7 @@ without hidden context.
    - `scripts/` for deterministic checks or transformations
    - `assets/` for reusable output material
    - reference each extra heading or file from the workflow step that needs it
+   - use paths relative to the skill root for local resource references in `SKILL.md`; link needed resources directly and avoid deep reference chains
    - Anti-patterns: dumping a manual into `SKILL.md`, creating unused
      resources, failing to reference extra headings or files from workflow steps
 6. Add or update `agents/openai.yaml` with human-facing display metadata:
@@ -112,6 +113,7 @@ without hidden context.
      or that the installed skill symlink resolves to the intended repo skill
    - inspect the resolved `SKILL.md` path, not only the path that was written
    - run the relevant repo or skill validation command when one exists
+   - when available, run `skills-ref validate <skill-directory>` for specification validation alongside behavioral review; if unavailable, report that and check frontmatter and naming directly rather than treating structural checks as proof of correct behavior
    - report the resolved install path and any validation command results back to the user
    - Anti-patterns: checking only the source path, skipping resolver or repo
      validation, reporting success without the resolved installed path
