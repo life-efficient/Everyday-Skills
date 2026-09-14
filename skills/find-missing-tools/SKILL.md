@@ -14,9 +14,9 @@ Resolve an expected MCP tool through targeted discovery and safe direct inspecti
 - Use only discovery and harmless read probes; do not mutate data to prove a tool exists.
 - Classify the result and return to the original workflow when the tool is found.
 - Name the attempted searches and next action when discovery does not resolve the tool.
+- Inspect local files or run the helper only through a callable file-reading or shell tool. Never open TextEdit, Finder, Terminal UI, another desktop editor, or a browser `file://` URL to inspect skills, configuration, databases, or helper scripts. Computer-use access is not a substitute for missing filesystem or command tools.
 
-When the MCP server name is known, prefer deterministic config-backed discovery
-before relying on the visible lazy-loaded tool surface:
+When the MCP server name is known and an actual shell tool is callable, use deterministic config-backed discovery after targeted catalog discovery:
 
 ```sh
 node scripts/discover-codex-mcp-tools.mjs --name <mcp-server-name> --tool <expected-tool> --names-only
@@ -44,7 +44,7 @@ expected tool appears in the direct `tools/list` result.
    - from this skill directory, run `node scripts/discover-codex-mcp-tools.mjs --name <server> --tool <tool> --names-only`
    - the helper checks Codex configuration and performs direct MCP `initialize` and `tools/list` requests for HTTP or stdio servers
    - preserve exact authentication, configuration, transport, and server errors
-   - skip this step when the server name is unknown or direct local inspection is unavailable
+   - skip this step when the server name is unknown or direct local inspection is unavailable; do not launch or control a desktop app to compensate
    - Anti-patterns: assuming configuration from visible tools, exposing credentials, converting an authentication failure into a missing-tool claim
 4. Classify the evidence:
    - `resolved`: the expected tool is visible now.
@@ -104,6 +104,7 @@ explicitly changes the target workflow.
 - Switching products or MCP servers without authorization.
 - Logging tokens, secrets, or full credential-bearing configuration.
 - Using local-file fallbacks before exhausting safe targeted discovery.
+- Opening local files in TextEdit, Finder, Terminal UI, or another desktop app because a file-reading or shell tool is missing.
 - Reporting success without the final discovery classification.
 
 ## Output
