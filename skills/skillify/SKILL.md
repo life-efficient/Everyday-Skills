@@ -12,7 +12,8 @@ without hidden context.
 
 - Skill frontmatter contains only `name` and `description`.
 - `name` is lowercase hyphen-case, under 64 characters, and matches the folder.
-- `description` says when to use the skill in one sentence.
+- `description` explains what the skill does and exactly when it should and should not trigger. Include recognizable requests, input types, and relevant keywords. Clarify boundaries with neighboring skills where confusion is likely. Keep workflow details in the body unless they affect skill selection. Be concise without sacrificing those distinctions.
+- Keep `description` within the [Agent Skills specification](https://agentskills.io/specification#description-field)'s 1–1024 character limit; do not impose a sentence count or arbitrary word limit.
 - The body starts with a one-line task description, not background.
 - The body includes `Contract Checklist`, `Workflow`, overall
   `Anti-Patterns`, and `Output`.
@@ -63,6 +64,7 @@ without hidden context.
      shared skill when the installed skill resolves elsewhere, declaring success
      before installation
 4. Write the skill in the standard compact format:
+   - write the description for skill selection using the Contract Checklist rule above; compare it with neighboring skills so shared inputs have clear routing boundaries
    - one-line task description immediately after the title
    - `Contract Checklist` for required properties and done criteria
    - `Workflow` with numbered steps and bullets beneath each step for details
@@ -91,6 +93,7 @@ without hidden context.
      expanding `$skill-name` accidentally, using internal implementation
      language in display metadata
 7. Add tests using `skill-testing` when the skill is more than a tiny wrapper.
+   - review descriptions using a positive trigger, a negative trigger, and an ambiguous request shared with a neighboring skill; use the descriptions alone to check whether the correct skill can be selected
    - Anti-patterns: adding broad tests that do not check the skill contract,
      skipping tests for fragile workflows
 8. Install the skill so it is immediately usable:
@@ -116,6 +119,8 @@ without hidden context.
 ## Anti-Patterns
 
 - Vague trigger descriptions such as "use for productivity".
+- Descriptions that summarize internal workflow steps while omitting trigger conditions or likely exclusions.
+- Forcing descriptions into a fixed sentence or word count that obscures skill-selection boundaries.
 - Duplicating a whole manual in `SKILL.md` instead of using references.
 - Creating a skill that only says "be careful".
 - Depending on local absolute paths unless the skill is intentionally personal.
