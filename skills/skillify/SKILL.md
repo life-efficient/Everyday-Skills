@@ -18,6 +18,7 @@ without hidden context.
 - The body includes `Contract Checklist`, `Workflow`, overall
   `Anti-Patterns`, and `Output`.
 - Workflow steps are ordered and executable by a fresh agent.
+- A structured, multi-step skill tells the executing agent to create and maintain a task-specific checklist unless the user asks otherwise. Use the available plan tool or a Markdown checklist in the chat. Single-action and read-only answers can stay lightweight.
 - Each workflow step has bullets for details, guidance, tools, or stop
   conditions that apply to that step.
 - Each workflow step includes an `Anti-patterns:` bullet with comma-separated
@@ -65,6 +66,7 @@ without hidden context.
      before installation
 4. Write the skill in the standard compact format:
    - write the description for skill selection using the Contract Checklist rule above; compare it with neighboring skills so shared inputs have clear routing boundaries
+   - for a structured workflow, tell the agent to start with the applicable steps, add dependent skill handoffs and post-action verification, and track completed, pending and blocked work. Check off work after evidence is available. When a stage requires judgment, the plan schedules the review and the agent makes the decision.
    - one-line task description immediately after the title
    - `Contract Checklist` for required properties and done criteria
    - `Workflow` with numbered steps and bullets beneath each step for details
@@ -95,6 +97,7 @@ without hidden context.
      language in display metadata
 7. Add tests using `skill-testing` when the skill is more than a tiny wrapper.
    - review descriptions using a positive trigger, a negative trigger, and an ambiguous request shared with a neighboring skill; use the descriptions alone to check whether the correct skill can be selected
+   - for a structured workflow, test a complete request, a scope-limited request and a failed checkpoint. Check that dependent finish passes and post-action reviews are tracked when applicable.
    - Anti-patterns: adding broad tests that do not check the skill contract,
      skipping tests for fragile workflows
 8. Install the skill so it is immediately usable:
